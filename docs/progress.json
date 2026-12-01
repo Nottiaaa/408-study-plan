@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated_at": "2026-11-19",
+  "updated_at": "2026-12-01",
   "state": {
     "question": {
       "ds-2015-T1": "done",
@@ -80,7 +80,7 @@
       "co-2025-T20": "done",
       "co-2025-T43": "done",
       "co-2025-T44": "pending",
-      "os-2015-T45": "pending",
+      "os-2015-T45": "done",
       "os-2017-T29": "pending",
       "os-2017-T45": "pending",
       "os-2017-T46": "pending",
@@ -109,7 +109,7 @@
       "os-2024-T28": "pending",
       "os-2024-T32": "done",
       "os-2024-T46": "pending",
-      "os-2025-T45": "pending",
+      "os-2025-T45": "done",
       "os-2025-T46": "pending",
       "co-2016-T12": "done",
       "co-2018-T16": "done",
@@ -188,7 +188,7 @@
       "co-k012": "pending",
       "co-k013": "pending",
       "co-k014": "pending",
-      "co-k015": "pending",
+      "co-k015": "review",
       "co-k016": "pending",
       "co-k017": "done",
       "co-k018": "done",
@@ -200,12 +200,12 @@
       "co-k024": "review",
       "co-k025": "review",
       "co-k026": "pending",
-      "os-k000": "pending",
-      "os-k001": "pending",
+      "os-k000": "review",
+      "os-k001": "done",
       "os-k002": "pending",
       "os-k003": "pending",
       "os-k004": "pending",
-      "os-k005": "pending",
+      "os-k005": "review",
       "os-k006": "pending",
       "os-k007": "pending",
       "os-k008": "pending",
@@ -218,43 +218,43 @@
       "os-k015": "pending",
       "os-k016": "pending",
       "os-k017": "pending",
-      "os-k018": "pending",
+      "os-k018": "done",
       "os-k019": "pending",
       "os-k020": "pending",
-      "os-k021": "pending",
+      "os-k021": "review",
       "os-k022": "pending",
       "os-k023": "pending",
-      "os-k024": "pending",
+      "os-k024": "review",
       "os-k025": "pending",
       "os-k026": "pending",
       "os-k027": "pending",
       "os-k028": "pending",
-      "os-k029": "pending",
+      "os-k029": "review",
       "os-k030": "pending",
-      "cn-k000": "pending",
+      "cn-k000": "review",
       "cn-k001": "pending",
-      "cn-k002": "pending",
+      "cn-k002": "review",
       "cn-k003": "pending",
-      "cn-k004": "pending",
+      "cn-k004": "review",
       "cn-k005": "pending",
-      "cn-k006": "pending",
-      "cn-k007": "pending",
+      "cn-k006": "review",
+      "cn-k007": "review",
       "cn-k008": "pending",
       "cn-k009": "pending",
-      "cn-k010": "pending",
+      "cn-k010": "review",
       "cn-k011": "pending",
       "cn-k012": "pending",
-      "cn-k013": "pending",
+      "cn-k013": "review",
       "cn-k014": "pending",
       "cn-k015": "pending",
-      "cn-k016": "pending",
+      "cn-k016": "review",
       "cn-k017": "pending",
       "cn-k018": "pending",
       "cn-k019": "pending",
       "cn-k020": "pending",
       "cn-k021": "pending",
       "cn-k022": "pending",
-      "cn-k023": "pending"
+      "cn-k023": "review"
     },
     "task": {}
   },
@@ -858,6 +858,130 @@
         "历史待完成题仍需按整题独立作答后才更新state.question"
       ],
       "record_policy": "只更新已验收的topic及本次学习说明；未变更任何原有question完成状态、HTML或其他科目进度。"
+    },
+    "sync_2026_12_01": {
+      "range": "2026-11-19—2026-12-01（另补录11月5日已验收PV真题）",
+      "policy": "保留原始错题目录、失分和旧记录。题库专项、知识点迁移与历年原题整题验收分开；宽泛知识点仅部分覆盖时标记review。未核实的成绩不纳入完成数。",
+      "subjects": {
+        "ds": {
+          "summary": "本次未检索到新独立验收记录；原状态不变。",
+          "records": [],
+          "next": [
+            "按原错题目录继续验收。"
+          ]
+        },
+        "co": {
+          "summary": "第五章RELAX1000首轮86题已做，15道错题最终复验全部正确；不计为历年真题。",
+          "records": [
+            {
+              "date": "2026-11-28",
+              "name": "RELAX1000第五章错题复验",
+              "status": "done",
+              "score": "15/15（首轮13/15）",
+              "detail": "题号24、30、45、53、55、56、60、67、69、70、71、72、76、77、82；T24二次B、T82二次A正确。分项：流水线8/8、寄存器堆2/2、微程序1/1、Cache/中断2/2；子专题可能重叠，不相加。"
+            },
+            {
+              "date": "2026-11-29",
+              "name": "CALL/RET/SP/栈帧",
+              "status": "review",
+              "score": "25/30",
+              "detail": "CALL/RET、SP、栈帧、递归、参数寄存器均4/5，内存生命周期5/5；错题3、8、15、18、21。"
+            },
+            {
+              "date": "2026-11-25",
+              "name": "2022 CO T43",
+              "status": "review",
+              "detail": "有重做与分问批改记录，整题成绩口径不一致，保持pending。"
+            },
+            {
+              "date": "2026-11-19—29",
+              "name": "条件转移、标志位、单/多周期、超标量",
+              "status": "learned",
+              "detail": "已开展讲解或题库练习，不据此新增历年真题完成状态。"
+            }
+          ],
+          "next": [
+            "CALL/RET/SP错题独立复测",
+            "2022 T43及其余原目录未完成题独立验收"
+          ]
+        },
+        "os": {
+          "summary": "内存映像和特权级专项主体完成；线程跨栈访问、对象生命周期仍保留延迟复测。",
+          "records": [
+            {
+              "date": "2026-11-29",
+              "name": "进程内存映像",
+              "status": "review",
+              "score": "30/33 → 11/12",
+              "detail": "首轮布局7/7、变量归属9/9、动态变化6/8、综合8/9；错点free、BSS、同进程共享堆；二次剩余跨线程栈访问。"
+            },
+            {
+              "date": "2026-11-29—12-01",
+              "name": "特权级与地址空间",
+              "status": "done",
+              "score": "动态4/4、选择11/12、最终8/8",
+              "detail": "区分系统调用、执行现场切换、页表切换、mmap修改地址空间。"
+            },
+            {
+              "date": "2026-11-29",
+              "name": "2025 OS T45 PV",
+              "status": "done",
+              "score": "7/7",
+              "detail": "既往批改总结确认满分；原目录题。"
+            },
+            {
+              "date": "2026-11-05",
+              "name": "2015 OS T45 PV（历史漏录）",
+              "status": "done",
+              "score": "9/9",
+              "detail": "原批改记录确认信号量初值与P/V位置正确；本次补录早于本轮日期的漏项。"
+            },
+            {
+              "date": "2026-11-29",
+              "name": "2011 OS T45 取号机",
+              "status": "learned",
+              "detail": "两版作答，未核实最终8分制成绩；不新增历史目录。"
+            },
+            {
+              "date": "2026-11-29",
+              "name": "动态分区、紧凑、重定位与mmap",
+              "status": "learned",
+              "detail": "已讨论，未核实完整独立验收。"
+            }
+          ],
+          "next": [
+            "跨线程栈访问、对象生命周期延迟复测",
+            "按原题目录继续PV与其他OS错题"
+          ]
+        },
+        "cn": {
+          "summary": "最终迁移验收10/10已确认；原始116题与7题重做成绩未找到完整证据，不录为已完成。",
+          "records": [
+            {
+              "date": "2026-12-01",
+              "name": "薄弱知识点最终迁移验收",
+              "status": "done",
+              "score": "10/10",
+              "detail": "用户确认全部通过；可见题目覆盖16进制调制、NRZ/曼彻斯特、SR/GBN窗口、以太网MAC帧/VLAN MTU、802.11地址；未取得完整10题逐项记录。"
+            },
+            {
+              "date": "2026-11-30—12-01",
+              "name": "物理层与数据链路层计算专题",
+              "status": "learned",
+              "detail": "已复习码元、奈奎斯特/香农、CRC、海明距离、异步串行、分组交换、ARQ、CSMA/CD及CA、交换机自学习、码分复用与退避；宽泛旧知识点组仅标review。"
+            }
+          ],
+          "next": [
+            "使用原目录历年CN错题逐题验收；未核对题号不标记done。"
+          ]
+        }
+      },
+      "unverified": [
+        "CN基础112/116与原题7/7无可核实原始记录",
+        "CO微程序7/7未核实，只有已确认1/1分项",
+        "CO第五章12/14历史真题总结未找到完整题号与独立验收证据",
+        "2011 OS T45最终成绩未核实"
+      ]
     }
   }
 }
