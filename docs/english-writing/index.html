@@ -202,6 +202,20 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
   .nav, .search, .mobile-nav, .search-status, .foot, .skip { display: none !important }
   .entry { break-inside: avoid }
 }
+.framework-sheet > h3 { font-size: 19px; margin-bottom: 16px }
+.framework-columns { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 30px }
+.framework-steps { margin: 0; padding-left: 1.35em }
+.framework-steps > li + li { margin-top: 12px }
+.framework-sheet dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 6px 0 10px }
+.framework-sheet dt { font-weight: 650 }
+.framework-sheet dd { margin: 0 }
+.framework-sheet h4 { margin: 0 0 6px; color: var(--accent); font-size: 14px }
+.framework-patterns { padding-left: 1.2em; margin: 0; font: 16px/1.55 var(--serif); overflow-wrap: anywhere }
+.framework-check { margin-top: 12px; color: var(--accent) }
+.framework-practice p + p { margin-top: 3px }
+@media (max-width: 720px) {
+  .framework-columns { grid-template-columns: minmax(0, 1fr) }
+}
 </style>
 </head>
 <body>
@@ -235,6 +249,7 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
 <a href="#lesson-4-5"><span>4.5</span>教育与劳动</a>
 <a href="#lesson-4-6"><span>4.6</span>文化传承</a>
 <a href="#lesson-4-7"><span>4.7</span>科技与生活</a>
+<a href="#chapter-4-framework">本章框架汇总</a>
 </div>
 <div class="nav-group"><p>第 5 章 · 英语一大作文</p>
 <a href="#lesson-5-1"><span>5.1</span>三项任务</a>
@@ -270,6 +285,7 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
 <option value="lesson-4-5">4.5 教育与劳动</option>
 <option value="lesson-4-6">4.6 文化传承</option>
 <option value="lesson-4-7">4.7 科技与生活</option>
+<option value="chapter-4-framework">第 4 章框架汇总</option>
 </optgroup>
 <optgroup label="第 5 章 · 英语一大作文">
 <option value="lesson-5-1">5.1 三项任务</option>
@@ -413,6 +429,55 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
 <article class="entry" data-index><header class="entry-head"><h3>给 AI 辅助划边界</h3><div class="entry-links"><a class="timestamp" href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=21&amp;t=588" target="_blank" rel="noopener" aria-label="B 站回看 09:48">09:48 ↗</a></div></header><div class="article-with-chart"><div class="prose"><p class="example" lang="en">Students may accept the first three uses because AI only saves them time on <mark class="hl hl-noun" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="例行工作">routine work</mark>, while the reading and writing remain their own. Letting AI write a whole assignment, <mark class="hl hl-c" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="相比之下">by contrast</mark>, means handing in work that is not their own, which may explain why only 9.3% accept it.</p><p class="example" lang="en">This line between help and replacement is a healthy one for students’ learning. Universities could publish clear rules on which uses are allowed, so that students do not have to guess.</p></div><button class="chart-mini" type="button" data-chart="ai-accept" aria-label="查看学生对 AI 不同用途的接受度图表和数据"><span class="chart-name">学生对 AI 不同用途的接受度 <small aria-hidden="true">↗</small></span><canvas class="mini-plot" data-plot="ai-accept" data-panel="0" aria-hidden="true"></canvas></button></div><div class="vocab"><span class="vocab-heading">词组</span><ul aria-label="词组与中文释义"><li><span class="hl hl-noun" lang="en">routine work</span> <span>例行工作</span></li></ul></div><div class="entry-notes"><p class="logic"><span>逻辑</span>给 AI 辅助划边界。先按是否保留学生自己的读写劳动划线，再用整份代写的反例说明接受率低。</p><p class="logic"><span>逻辑</span>划出 AI 使用边界后给学校建议。把争议落到哪些用法允许，让规则直接解决学生不知道边界的问题。</p></div></article>
 <article class="entry" data-index><header class="entry-head"><h3>线上学习保留下来的价值</h3><div class="entry-links"><a class="timestamp" href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=21&amp;t=707" target="_blank" rel="noopener" aria-label="B 站回看 11:47">11:47 ↗</a></div></header><div class="article-with-chart"><div class="prose"><p class="example" lang="en">The jump in 2020 was largely due to campus closures, which moved all classes online. After campuses reopened, students probably kept the online habits that met real needs, such as replaying <mark class="hl hl-noun" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="课程录播">recorded lectures</mark> before exams and taking courses their own university does not offer.</p><p class="example" lang="en">Online learning now seems to work <mark class="hl hl-c" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="作为课堂教学的补充，而不是替代" data-focus>as a supplement to classroom teaching rather than a replacement</mark>. Universities could keep recording key lectures, so that students can review them <mark class="hl hl-v" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="按自己的节奏">at their own pace</mark>.</p></div><button class="chart-mini" type="button" data-chart="online-learning" aria-label="查看学生线上学习时长图表和数据"><span class="chart-name">学生线上学习时长 <small aria-hidden="true">↗</small></span><canvas class="mini-plot" data-plot="online-learning" data-panel="0" aria-hidden="true"></canvas></button></div><div class="vocab"><span class="vocab-heading">词组</span><ul aria-label="词组与中文释义"><li><span class="hl hl-noun" lang="en">recorded lectures</span> <span>课程录播</span></li></ul></div><div class="entry-notes"><p class="logic"><span>逻辑</span>线上学习保留下来的价值。疫情解释线上学习普及，回放和跨校选课解释复课后为什么有些做法还值得保留。</p><p class="logic"><span>逻辑</span>区分线上学习的补充作用和替代作用。先看线上功能解决了什么需求，再判断它适合和课堂并用。</p></div></article>
 <article class="entry full-essay" id="lesson-model-21-1071" data-index><header class="entry-head"><h3>手机阅读</h3><div class="model-links"><a class="timestamp" href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=21&amp;t=1071" target="_blank" rel="noopener" aria-label="B 站回看 17:51">17:51 ↗</a></div></header><div class="article-with-chart"><div class="prose"><p class="example" lang="en">The pie chart shows why students at a university read on their phones. Learning is by far the most common purpose: 59.5% of the students read mainly to learn. Passing the time <mark class="hl hl-q" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="排名第二，但与第一名差距很大" data-focus>comes a distant second</mark> at 21.3%, closely followed by getting information at 17.0%.</p><p class="example" lang="en">Phones are always at hand, so it is natural that students read on them. Yet learning probably comes first because study takes up most of a student’s day. <mark class="hl hl-noun" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="课程资料">Course materials</mark>, e-books and exam-preparation apps are all on the phone, so a bus ride or a wait in the canteen can become a short review session.</p><p class="example" lang="en">On the whole, these figures are encouraging: for most students, the phone is first of all a tool for study. Universities could build on this by putting more <mark class="hl hl-noun" role="button" tabindex="0" aria-haspopup="dialog" data-meaning="课程资料">course materials</mark> online. They could also teach students to check whether online information is reliable, since 17.0% of them read mainly to get information.</p></div><button class="chart-mini" type="button" data-chart="phone-reading" aria-label="查看大学生手机阅读目的图表和数据"><span class="chart-name">大学生手机阅读目的 <small aria-hidden="true">↗</small></span><canvas class="mini-plot" data-plot="phone-reading" data-panel="0" aria-hidden="true"></canvas></button></div><div class="vocab"><span class="vocab-heading">词组</span><ul aria-label="词组与中文释义"><li><span class="hl hl-noun" lang="en">course materials</span> <span>课程资料</span></li></ul></div><div class="entry-notes"><p class="logic"><span>逻辑</span>手机阅读，写清为什么学习用途居首。手机上已有课程资源，零散时间可以复习，解释学习用途居首。信息阅读则引出核实能力。</p></div></article>
+</section>
+<section class="lesson" id="chapter-4-framework" data-lesson="第 4 章框架汇总">
+<header class="lesson-head">
+  <h2>第 4 章框架汇总</h2>
+  <a class="lesson-video" href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=21&amp;t=1147" target="_blank" rel="noopener">原课件 P21 · 19:07 ↗</a>
+</header>
+<article class="entry framework-sheet" data-index>
+  <h3>原因和评论：让读的人知道写的是哪张图</h3>
+  <div class="framework-columns">
+    <div>
+      <ol class="framework-steps">
+        <li><strong>先定主要特点</strong><p>共同背景只写一句。</p></li>
+        <li><strong>三问想原因</strong>
+          <dl>
+            <dt>便利</dt><dd>让什么变容易了？</dd>
+            <dt>需要</dt><dd>拿它做什么？</dd>
+            <dt>代价</dt><dd>要付出什么、担心什么、让谁用不上？</dd>
+          </dl>
+          <p>新方式用得多，从便利、需要想起。担心或用得少，从代价想起。</p>
+        </li>
+        <li><strong>评论针对数据</strong><p>对谁好？问题在哪？接着写谁做什么。</p></li>
+      </ol>
+      <p class="framework-check"><strong>自查</strong> 读的人知道你说的是哪一张图、哪一个数据？</p>
+    </div>
+    <div>
+      <h4>课上五个例子</h4>
+      <dl>
+        <dt>机器人</dt><dd>代价，安全比价格更受关注</dd>
+        <dt>手机支付</dt><dd>便利＋门槛</dd>
+        <dt>AI 工具</dt><dd>需要对代价</dd>
+        <dt>在线学习</dt><dd>确定的原因＋需要</dd>
+        <dt>手机阅读</dt><dd>需要（2020 英二）</dd>
+      </dl>
+      <h4>原课句型</h4>
+      <ul class="framework-patterns" lang="en">
+        <li>Phones are always at hand, so …</li>
+        <li>Yet … probably comes first because …</li>
+        <li>…, by contrast, …, which may explain why …</li>
+        <li>… should / could …, so that …</li>
+      </ul>
+    </div>
+  </div>
+  <div class="entry-notes framework-practice">
+    <h4>想一想</h4>
+    <p>越来越多的老人在手机上挂号看病。先从哪一问想？为什么？</p>
+    <p><strong>便利</strong> 用的人多了，因为不用一大早去医院排队。</p>
+    <p><strong>代价</strong> 有的老人不会用，可以从适老化写建议。</p>
+  </div>
+</article>
 </section>
 <section class="lesson" id="lesson-5-1" data-lesson="5.1 英语一大作文｜160—200 词、三项任务">
 <header class="lesson-head"><h2><span class="lesson-id">5.1</span>英语一大作文｜160—200 词、三项任务</h2><a class="lesson-video" href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=22" target="_blank" rel="noopener">B 站第 22 分集 ↗</a></header>
