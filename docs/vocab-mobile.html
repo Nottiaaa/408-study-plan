@@ -449,5 +449,15 @@ $('globalSearchInput').onkeydown=e=>{if(e.key==='Enter'&&globalHits.length){e.pr
 $('globalSearchResults').onclick=e=>{const b=e.target.closest('[data-global-word]');if(b)goToGlobalWord(b.dataset.globalWord)};
 $('globalSearchMore').onclick=()=>{globalLimit+=30;renderGlobalSearch()};
 $('globalSearchDialog').addEventListener('close',()=>{$('globalSearchOpen').blur()});
+// Dismiss the search only when both pointer-down and click land on its backdrop.
+(function(){
+ const dialog=$('globalSearchDialog');
+ let startedOutside=false;
+ function outside(e){const b=dialog.getBoundingClientRect();return e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)}
+ dialog.addEventListener('pointerdown',e=>{startedOutside=outside(e)});
+ dialog.addEventListener('pointercancel',()=>{startedOutside=false});
+ dialog.addEventListener('click',e=>{if(startedOutside&&outside(e))dialog.close();startedOutside=false});
+ dialog.addEventListener('close',()=>{startedOutside=false});
+})();
 
 </script></body></html>
