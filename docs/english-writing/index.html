@@ -42,13 +42,20 @@ h1 { font: 750 clamp(26px, 3vw, 39px)/1.2 "Songti SC", "Noto Serif CJK SC", "Sim
 .search input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent }
 .search input::placeholder { color: var(--muted); opacity: 1 }
 .layout { display: grid; grid-template-columns: 217px minmax(0, 1fr); gap: clamp(24px, 4vw, 58px); align-items: start; padding-top: 25px; min-height: calc(100dvh + 120px) }
-.nav { border-right: 1px solid var(--line); position: sticky; top: 18px; max-height: calc(100dvh - 40px); overflow: auto; scrollbar-width: thin; overflow-anchor: none; padding-right: 13px; }
-.nav-group { margin-bottom: 12px }
+.nav { border-right: 1px solid var(--line); position: sticky; top: 18px; padding-right: 13px; }
+.nav-primary { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.nav-chapters { display: grid; gap: 2px; }
+.nav-group { padding-top: 10px; }
 .nav-group p { color: var(--muted); font-weight: 650; font-size: 12px; margin: 3px 7px }
-.nav a { color: var(--ink); text-decoration: none; display: flex; gap: 8px; align-items: baseline; padding: 4px 7px; border-radius: 4px; font-size: 13px; line-height: 1.42 }
+.nav.is-compact .nav-group p { display: none }
+.nav a { color: var(--ink); text-decoration: none; display: flex; gap: 8px; align-items: baseline; padding: 4px 8px; border-radius: 4px; font-size: 13px; line-height: 1.42 }
+.nav-chapters a { min-height: 28px; font-weight: 650 }
 .nav a span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; min-inline-size: 2em }
-.nav a:hover, .nav a[aria-current="location"] { color: var(--accent); background: var(--tint) }
-.nav a[aria-current="location"] { font-weight: 680 }
+.nav-chapters a span { flex: 0 0 auto; font-size: 11px }
+.nav .nav-library { margin-top: 2px; font-weight: 650 }
+.nav-group a { padding-inline-start: 12px }
+.nav a:hover, .nav a[aria-current] { color: var(--accent); background: var(--tint) }
+.nav-group a[aria-current] { font-weight: 680 }
 .mobile-nav { display: none }
 main { min-width: 0; }
 .lesson { scroll-margin-top: 15px; margin-top: 36px }
@@ -172,7 +179,7 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
   .nav { padding-right: 7px }
   .nav a { gap: 4px }
 }
-@media (max-width: 650px) {
+@media (max-width: 650px), (max-height: 480px) {
   .wrap { width: calc(100% - 32px) }
   .masthead .wrap { flex-direction: column; align-items: stretch; gap: 12px; padding-block: 15px }
   .search { width: 100% }
@@ -248,14 +255,24 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
 </header>
 <div class="wrap layout">
   <nav class="nav" aria-label="章节">
-    <div class="nav-group"><p>第 3 章 · 图表描述</p>
+  <div class="nav-primary">
+    <div class="nav-chapters" hidden>
+      <a href="#lesson-3-1" data-chapter="3"><span>第 3 章</span>图表描述</a>
+      <a href="#lesson-4-1" data-chapter="4"><span>第 4 章</span>话题素材</a>
+      <a href="#lesson-5-1" data-chapter="5"><span>第 5 章</span>英语一大作文</a>
+      <a href="#lesson-6-1" data-chapter="6"><span>第 6 章</span>英语二大作文</a>
+      <a href="#lesson-7-1" data-chapter="7"><span>第 7 章</span>小作文</a>
+    </div>
+    <a href="#full-examples" class="nav-library">整篇范文</a>
+  </div>
+  <div class="nav-group" data-chapter="3"><p>第 3 章 · 图表描述</p>
 <a href="#lesson-3-1"><span>3.1</span>时间趋势图</a>
 <a href="#lesson-3-2"><span>3.2</span>多选调查</a>
 <a href="#lesson-3-3"><span>3.3</span>两时点构成对比</a>
 <a href="#lesson-3-4"><span>3.4</span>表格题</a>
 <a href="#lesson-3-5"><span>3.5</span>双图与图画加图表</a>
 </div>
-<div class="nav-group"><p>第 4 章 · 话题素材</p>
+  <div class="nav-group" data-chapter="4"><p>第 4 章 · 话题素材</p>
 <a href="#lesson-4-1"><span>4.1</span>老龄化与养老</a>
 <a href="#lesson-4-2"><span>4.2</span>健康与运动</a>
 <a href="#lesson-4-3"><span>4.3</span>消费与生活水平</a>
@@ -265,21 +282,20 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
 <a href="#lesson-4-7"><span>4.7</span>科技与生活</a>
 <a href="#chapter-4-framework">本章框架汇总</a>
 </div>
-<div class="nav-group"><p>第 5 章 · 英语一大作文</p>
+  <div class="nav-group" data-chapter="5"><p>第 5 章 · 英语一大作文</p>
 <a href="#lesson-5-1"><span>5.1</span>三项任务</a>
 <a href="#lesson-5-2"><span>5.2</span>图画作文</a>
 <a href="#lesson-5-3"><span>5.3</span>英一整篇</a>
 </div>
-<div class="nav-group"><p>第 6 章 · 英语二大作文</p>
+  <div class="nav-group" data-chapter="6"><p>第 6 章 · 英语二大作文</p>
 <a href="#lesson-6-1"><span>6.1</span>两项任务</a>
 <a href="#lesson-6-2"><span>6.2</span>英二整篇</a>
 </div>
-<div class="nav-group"><p>第 7 章 · 小作文</p>
+  <div class="nav-group" data-chapter="7"><p>第 7 章 · 小作文</p>
 <a href="#lesson-7-1"><span>7.1</span>邮件与通知</a>
 <a href="#lesson-7-2"><span>7.2</span>回信和建议</a>
 <a href="#lesson-7-3"><span>7.3</span>介绍中国文化</a>
 </div>
-<a href="#full-examples">整篇范文</a>
   </nav>
   <div class="reading-pane">
     <div class="mobile-nav" hidden>
@@ -753,7 +769,11 @@ const search = document.querySelector('#search');
 const status = document.querySelector('.search-status');
 const select = document.querySelector('.mobile-nav select');
 const lessons = [...main.querySelectorAll('[data-lesson]')];
-const links = [...document.querySelectorAll('.nav a')];
+const navigation = document.querySelector('.nav');
+const chapterMenu = navigation.querySelector('.nav-chapters');
+const chapterLinks = [...chapterMenu.querySelectorAll('a')];
+const chapterGroups = [...navigation.querySelectorAll('.nav-group')];
+const sectionLinks = [...navigation.querySelectorAll('.nav-group a, .nav-library')];
 const models = [...main.querySelectorAll('[data-model]')];
 const library = document.querySelector('#full-examples');
 const categories = [...library.querySelectorAll('.model-category')];
@@ -802,7 +822,15 @@ function render() {
     if (link.hash === '#' + category.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
-  for (const link of links) {
+  const currentGroup = chapterGroups.find(group => group.querySelector(`a[href="#${selected}"]`));
+  for (const group of chapterGroups) {
+    group.hidden = group !== currentGroup;
+  }
+  for (const link of chapterLinks) {
+    if (link.dataset.chapter === currentGroup?.dataset.chapter) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of sectionLinks) {
     if (link.hash === '#' + selected && !terms.length) {
       link.setAttribute('aria-current', 'location');
     } else {
@@ -848,6 +876,8 @@ function goToLesson(id) {
   moveTo(id);
 }
 
+chapterMenu.hidden = false;
+navigation.classList.add('is-compact');
 search.closest('label').hidden = false;
 select.parentElement.hidden = false;
 main.classList.add('reader');
@@ -856,7 +886,7 @@ search.addEventListener('input', () => {
   if (!search.value.trim()) moveTo(location.hash.slice(1) || firstLesson);
 });
 select.addEventListener('change', () => goToLesson(select.value));
-for (const link of [...links, ...libraryLinks, ...document.querySelectorAll('.inline-model')]) {
+for (const link of [...chapterLinks, ...sectionLinks, ...libraryLinks, ...document.querySelectorAll('.inline-model')]) {
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
