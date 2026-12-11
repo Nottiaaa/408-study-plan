@@ -538,7 +538,12 @@ function stats(){
   const reading=isReadingScope(),level=activeReadingLevel(),levelSelect=$('readingLevel');
   $('readingLevelControl').hidden=!reading;
   if(reading){const base=DATA.filter(x=>x.c<12&&inCategory(x,store.cat));const count=[base.length,0,0,0];for(const x of base)count[readingLevelOf(x)]++;const html=readingLevelNames.map((name,i)=>`<option value="${i}">${name}（${count[i]}）</option>`).join('');if(levelSelect.dataset.signature!==html){levelSelect.innerHTML=html;levelSelect.dataset.signature=html;}levelSelect.value=String(level);}
-  const themeOption=$('order').querySelector('option[value="theme"]');themeOption.hidden=reading;themeOption.disabled=reading;
+  const orderSelect=$('order'),orderScope=reading?'reading':'essay';
+  if(orderSelect.dataset.scope!==orderScope){
+    const choices=[['exam','考研重点'],['priority','错词优先'],...(!reading?[['theme','主题原序']]:[]),['random','打乱顺序']];
+    orderSelect.replaceChildren(...choices.map(([value,label])=>new Option(label,value)));
+    orderSelect.dataset.scope=orderScope;
+  }
   $('hotTopicControl').hidden=store.cat!==hotVocabularyCategory;
   hotTopicSelect.value=activeHotTopic()?String(store.hotTopic):'-1';
   $('essayTopicControl').hidden = store.cat !== essayVocabularyCategory;
