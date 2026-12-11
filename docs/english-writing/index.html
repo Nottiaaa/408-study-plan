@@ -237,6 +237,12 @@ mark[data-meaning]:hover { text-decoration: underline; text-underline-offset: .1
 @media (max-width: 720px) {
   .framework-sheet dt { max-width: 14ch }
 }
+.topic-link-anchor { display: block }
+@media (max-width: 650px), (max-height: 480px) {
+  #models-topic .model summary { grid-template-columns: minmax(0, 1fr) 9px; gap: 2px 10px }
+  #models-topic .model-source { grid-column: 1; grid-row: 2; white-space: normal }
+  #models-topic .model summary::after { grid-column: 2; grid-row: 1 / span 2 }
+}
 </style>
 </head>
 <body>
@@ -653,21 +659,15 @@ Li Ming</p></div><div class="entry-notes"><p class="logic"><span>逻辑</span>�
 </div>
 <div class="model-category" id="models-topic" aria-label="专题示范">
 <h3 class="model-group">专题示范</h3>
-<nav class="paper-nav" aria-label="按卷别查看">
-<a class="library-link" href="#models-topic-one">英一</a>
-<a class="library-link" href="#models-topic-two">英二</a>
-</nav>
-<section class="model-paper" id="models-topic-one" aria-label="英一">
-<details class="model" id="model-15-1050" name="models-topic-one" data-model data-from="lesson-model-15-1050"><summary><span class="model-title">Y26 养老机器人</span><span class="model-source">4.1 节</span></summary><div class="model-body"><div class="model-links"><span>原课 P15</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=15&amp;t=1050" target="_blank" rel="noopener">17:30 ↗</a></div></div></details>
-<details class="model" id="model-17-1085" name="models-topic-one" data-model data-from="lesson-model-17-1085"><summary><span class="model-title">Y25 家电拥有量</span><span class="model-source">4.3 节</span></summary><div class="model-body"><div class="model-links"><span>原课分段 P17</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=17&amp;t=1085" target="_blank" rel="noopener">18:05 ↗</a> <a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=17&amp;t=1169" target="_blank" rel="noopener">19:29 ↗</a></div></div></details>
-</section>
-<section class="model-paper" id="models-topic-two" aria-label="英二">
-<details class="model" id="model-19-889" name="models-topic-two" data-model data-from="lesson-model-19-889"><summary><span class="model-title">Y24 劳动课获得感</span><span class="model-source">4.5 节</span></summary><div class="model-body"><div class="model-links"><span>原课 P19</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=19&amp;t=889" target="_blank" rel="noopener">14:49 ↗</a></div></div></details>
-<details class="model" id="model-18-1029" name="models-topic-two" data-model data-from="lesson-model-18-1029"><summary><span class="model-title">Y22 农村快递增长</span><span class="model-source">4.4 节</span></summary><div class="model-body"><div class="model-links"><span>原课 P18</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=18&amp;t=1029" target="_blank" rel="noopener">17:09 ↗</a></div></div></details>
-<details class="model" id="model-16-994" name="models-topic-two" data-model data-from="lesson-model-16-994"><summary><span class="model-title">Y21 居民锻炼方式</span><span class="model-source">4.2 节</span></summary><div class="model-body"><div class="model-links"><span>原课分段 P16</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=16&amp;t=994" target="_blank" rel="noopener">16:34 ↗</a> <a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=16&amp;t=1057" target="_blank" rel="noopener">17:37 ↗</a> <a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=16&amp;t=1099" target="_blank" rel="noopener">18:19 ↗</a></div></div></details>
-<details class="model" id="model-21-1071" name="models-topic-two" data-model data-from="lesson-model-21-1071"><summary><span class="model-title">Y20 手机阅读</span><span class="model-source">4.7 节</span></summary><div class="model-body"><div class="model-links"><span>原课 P21</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=21&amp;t=1071" target="_blank" rel="noopener">17:51 ↗</a></div></div></details>
-<details class="model" id="model-20-1029" name="models-topic-two" data-model data-from="lesson-model-20-1029"><summary><span class="model-title">Y17 参观博物馆</span><span class="model-source">4.6 节</span></summary><div class="model-body"><div class="model-links"><span>原课 P20</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=20&amp;t=1029" target="_blank" rel="noopener">17:09 ↗</a></div></div></details>
-</section>
+<span id="models-topic-one" class="topic-link-anchor" aria-hidden="true"></span>
+<span id="models-topic-two" class="topic-link-anchor" aria-hidden="true"></span>
+<details class="model" id="model-15-1050" name="models-topic" data-model data-from="lesson-model-15-1050"><summary><span class="model-title">Y26 养老机器人</span><span class="model-source">4.1 老龄化与养老 · 英一</span></summary><div class="model-body"><div class="model-links"><span>原课 P15</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=15&amp;t=1050" target="_blank" rel="noopener">17:30 ↗</a></div></div></details>
+<details class="model" id="model-17-1085" name="models-topic" data-model data-from="lesson-model-17-1085"><summary><span class="model-title">Y25 家电拥有量</span><span class="model-source">4.3 消费与生活水平 · 英一</span></summary><div class="model-body"><div class="model-links"><span>原课分段 P17</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=17&amp;t=1085" target="_blank" rel="noopener">18:05 ↗</a> <a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=17&amp;t=1169" target="_blank" rel="noopener">19:29 ↗</a></div></div></details>
+<details class="model" id="model-19-889" name="models-topic" data-model data-from="lesson-model-19-889"><summary><span class="model-title">Y24 劳动课获得感</span><span class="model-source">4.5 教育、劳动与成长 · 英二</span></summary><div class="model-body"><div class="model-links"><span>原课 P19</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=19&amp;t=889" target="_blank" rel="noopener">14:49 ↗</a></div></div></details>
+<details class="model" id="model-18-1029" name="models-topic" data-model data-from="lesson-model-18-1029"><summary><span class="model-title">Y22 农村快递增长</span><span class="model-source">4.4 城乡发展与乡村振兴 · 英二</span></summary><div class="model-body"><div class="model-links"><span>原课 P18</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=18&amp;t=1029" target="_blank" rel="noopener">17:09 ↗</a></div></div></details>
+<details class="model" id="model-16-994" name="models-topic" data-model data-from="lesson-model-16-994"><summary><span class="model-title">Y21 居民锻炼方式</span><span class="model-source">4.2 健康、运动与公共设施 · 英二</span></summary><div class="model-body"><div class="model-links"><span>原课分段 P16</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=16&amp;t=994" target="_blank" rel="noopener">16:34 ↗</a> <a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=16&amp;t=1057" target="_blank" rel="noopener">17:37 ↗</a> <a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=16&amp;t=1099" target="_blank" rel="noopener">18:19 ↗</a></div></div></details>
+<details class="model" id="model-21-1071" name="models-topic" data-model data-from="lesson-model-21-1071"><summary><span class="model-title">Y20 手机阅读</span><span class="model-source">4.7 科技与生活 · 英二</span></summary><div class="model-body"><div class="model-links"><span>原课 P21</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=21&amp;t=1071" target="_blank" rel="noopener">17:51 ↗</a></div></div></details>
+<details class="model" id="model-20-1029" name="models-topic" data-model data-from="lesson-model-20-1029"><summary><span class="model-title">Y17 参观博物馆</span><span class="model-source">4.6 文化传承 · 英二</span></summary><div class="model-body"><div class="model-links"><span>原课 P20</span><a href="https://www.bilibili.com/video/BV1xMxH6qEqr/?p=20&amp;t=1029" target="_blank" rel="noopener">17:09 ↗</a></div></div></details>
 </div>
 <div class="model-category" id="models-letters" aria-label="小作文与通知">
 <h3 class="model-group">小作文与通知</h3>
@@ -892,7 +892,7 @@ function openModel(id) {
 function moveTo(id) {
   if (openModel(id)) return;
   const target = document.getElementById(id);
-  (target?.matches('.model-category, .model-paper') ? library : target)?.scrollIntoView({ block: 'start' });
+  (target?.matches('.model-category, .model-paper, .topic-link-anchor') ? library : target)?.scrollIntoView({ block: 'start' });
 }
 
 function goToLesson(id) {
