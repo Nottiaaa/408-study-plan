@@ -980,6 +980,23 @@ body.exercise{height:100dvh;min-height:0}
 
  .ordered .chain{padding:6px 0}
 }
+/* Keep complete Chinese clauses together when space allows. */
+#view .workArea #prompt{
+ font:500 18px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ color:#192f29;letter-spacing:normal;max-width:none;text-wrap:pretty;
+ line-break:strict;word-break:normal;margin:10px 0 12px;break-inside:avoid
+}
+#prompt .clause{display:inline-block;vertical-align:top;max-width:100%;text-wrap:balance}
+#prompt .unit{white-space:nowrap}
+#view .workArea :is(.lead,#background){line-height:1.55;color:#5d7068;margin:6px 0;text-wrap:pretty}
+#view .workbook.comparing #prompt{font-size:16px;margin:6px 0}
+#view .workbook.comparing .lead{display:none}
+@media(min-width:1150px) and (min-height:760px){#view .workArea #prompt{font-size:20px;margin:14px 0 16px}}
+@media(max-width:700px){#view .workArea #prompt{font-size:17px;margin:9px 0 10px}}
+@media(max-height:705px),(max-width:360px){
+ #view .workArea #prompt{font-size:16px;line-height:1.5;margin:5px 0 6px}
+ #view .workArea :is(.lead,#background){margin:3px 0;line-height:1.45}
+}
 </style>
 </head>
 <body class="exercise">
@@ -9437,7 +9454,7 @@ for(const [g,short,page,sec,i,role,ask,zh,cues,steps,transfer] of sceneDrills){
  const pic=extraScenes.find(x=>x.g===g),plan=picturePlan[g];
  const time=['https://www.bilibili.com/video/BV1xMxH6qEqr/?p='+page+'&t='+sec,[Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')];
  topics[g].items.push({id:'scene-'+g,sceneId:g,short,part:1,secondary:true,role,ask,zh,cues,steps,transfer,time,page,anchor:pic.anchor,
- lead:pic.scene,context:pic.scene,hi:cues.map(x=>x[0]),en:plan.lines[i],pattern:plan.rows[i][1],note:steps.join(''),transferRole:role,
+ lead:pic.scene,context:({34:"拱桥前，两艘龙舟正在竞赛。桥上和岸边的观众在欢呼。",35:"一个穿着戏服的孩子正和一名男子说话。",10:"全市公园数量从 2020 年的 406 座增至 2021 年的 532 座，2022 年达到 670 座。"})[g],hi:cues.map(x=>x[0]),en:plan.lines[i],pattern:plan.rows[i][1],note:steps.join(''),transferRole:role,
  labels:['看题','先写','再写'],thinking:[role,...steps]});
 }
 const all=topics.flatMap((t,g)=>t.items.map((q,j)=>({...q,g,j,ch:t.ch})));
@@ -10234,6 +10251,30 @@ function sketch(g){
   return `<figure class="sceneSketch"><svg viewBox="0 0 280 96" role="img" aria-label="${topics[g].context}">${scenes[g]}</svg><figcaption>根据讲义重绘的示意图</figcaption></figure>`;
 }
 
+const wordBreaks=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-CN',{granularity:'word'}):null;
+function formatPrompt(value){
+ const fragments=value.split(/(?<=[，。！？；：])/u);
+ const clauses=[];
+ for(const phrase of fragments){
+   if(!phrase)continue;
+   if(clauses.length&&(phrase.length<6||clauses.at(-1).length<5))clauses[clauses.length-1]+=phrase;
+   else clauses.push(phrase);
+ }
+ return clauses.map(text=>{
+   const span=document.createElement('span');
+   span.className='clause';
+   const tokens=text.split(/(\d+(?:[.,]\d+)*%?(?: *[年月日座台人次万亿倍个])?)/);
+   for(const token of tokens){
+     const words=wordBreaks&&!/^\d/.test(token)?Array.from(wordBreaks.segment(token),x=>x.segment):[token];
+     for(const word of words){
+       if(word.length<2||word.length>12){span.append(word);continue}
+       const unit=document.createElement('span');
+       unit.className='unit';unit.textContent=word;span.append(unit);
+     }
+   }
+   return span.outerHTML;
+ }).join('');
+}
 function practice(){
   const q=current(),t=topics[q.g],list=queue(),position=list.indexOf(q);
   const questions=review||q.optional?list:groupItems(q.ch);
@@ -10271,9 +10312,9 @@ function practice(){
       </button></div>
       <button class="flex pencil" id="flag"></button>
     </div>
-    ${!transfer&&!free?`<p class="lead">${q.lead}</p>`:''}
+    ${!transfer&&!free&&!q.sceneId?`<p class="lead">${q.lead}</p>`:''}
     ${!transfer&&free?`<div id="background" class="context">${q.context||t.context}</div>`:''}
-    <p class="prompt" id="prompt">${question}</p>
+    <p class="prompt" id="prompt">${formatPrompt(question)}</p>
     <div class="flex practiceTools">
       ${transfer?'<button class="flex" data-panel="cues" aria-expanded="false">核心句型</button>':`
       <button class="flex" data-panel="steps" aria-expanded="false">${icon('tree')}思路</button>
