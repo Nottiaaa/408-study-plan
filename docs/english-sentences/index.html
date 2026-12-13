@@ -955,9 +955,12 @@ body.exercise{height:100dvh;min-height:0}
 .ordered details{margin-top:4px}
 .ordered .orderLine:has(details[open]){break-inside:auto}
 .ordered summary{padding:2px 0;font-size:13px}
-.examplePicker{display:inline-flex;position:relative;max-width:100%;align-items:center;color:var(--green);font-weight:600}
-.examplePicker select{appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:6px 24px 6px 0;max-width:100%;font-size:16px}
-.examplePicker:after{content:"";position:absolute;right:5px;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.examplePicker{display:inline-flex;max-width:100%;padding:3px;gap:3px;background:#eef2ec;border-radius:11px;vertical-align:middle;break-inside:avoid}
+.examplePicker button{border:0;border-radius:8px;padding:7px 13px;font-size:14px;font-weight:500;color:#536961;line-height:1.45}
+.examplePicker button[aria-pressed=true]{background:white;color:var(--green);font-weight:650;box-shadow:0 1px 4px #12372b21}
+.examplePicker button:hover{color:var(--green)}
+.examplePicker button.done:before{content:"✓";color:var(--green);margin-right:2px}
+@media(max-width:480px){.examplePicker{display:flex}.examplePicker button{flex:1;padding:8px 1px}}
 .ordered .chain h3,.ordered .orderHeading{break-after:avoid}
 #steps li.voice{display:block;grid-column:1/-1;color:#52695d;font-size:13px;border-top:1px solid #d8e3db;padding-top:5px}
 @media(max-width:760px){
@@ -9339,6 +9342,95 @@ const lecture=(location.protocol==='file:'?'知经考研英语例句与写作逻
 
 $('logo').innerHTML=icon('book');
 
+const extraScenes=[
+ {ch:1,g:10,title:'公园 · 图文',anchor:'lesson-model-22-406',scene:'居民在“市民健身区”横幅下锻炼。男孩说家附近新建的小公园真不错。结合表格描述两幅图。',answer:'In the picture, people are exercising in a small park under a banner reading “Citizens’ Fitness Zone,” and a boy says, “The new little park near my home is really nice!” The bar chart puts this scene in a wider context: the number of parks in a certain city rose from 406 in 2020 to 532 in 2021 and 670 in 2022, an increase of about 65% in two years.'},
+ {ch:5,g:34,title:'龙舟 · 场景',anchor:'source-23-944',scene:'拱桥前两艘龙舟竞赛，桥上和岸边的观众欢呼，两位老人感叹村里的龙舟赛越来越热闹。写出同时发生的动作和对话。',answer:'In the picture, two dragon boats are racing on a river in front of an arched bridge, while crowds of people cheer on the bridge and along the bank. Watching from the riverside, two elderly villagers smile and say, “How wonderful! Our village’s dragon boat race is getting livelier and livelier.”'},
+ {ch:5,g:35,title:'戏曲 · 对话',anchor:'source-23-832',scene:'穿戏服的孩子告诉爸爸，许多同学觉得学戏没趣。爸爸反问孩子自己是否喜欢，并说喜欢就够了。写出画面和对话。',answer:'In the picture, a child dressed in an opera costume is talking with a man. “Dad,” the child says, “many of my classmates think learning opera is no fun.” The father replies, “Don’t you like it yourself? Then that’s enough.”'}
+];
+const picturePlan={
+  "10": {
+    "type": "按画面顺序写",
+    "rows": [
+      [
+        "先写画面",
+        "In the picture, [人物] are [动作], and [人物] says, “[原话]”",
+        "先写居民锻炼、横幅和男孩的话。"
+      ],
+      [
+        "再接图表",
+        "The bar chart puts this scene in a wider context: [总体变化].",
+        "从家附近的小公园过渡到全市公园数量，按年份报数。"
+      ]
+    ],
+    "lines": [
+      "In the picture, people are exercising in a small park under a banner reading “Citizens’ Fitness Zone,” and a boy says, “The new little park near my home is really nice!”",
+      "The bar chart puts this scene in a wider context: the number of parks in a certain city rose from 406 in 2020 to 532 in 2021 and 670 in 2022, an increase of about 65% in two years."
+    ]
+  },
+  "34": {
+    "type": "按画面顺序写",
+    "rows": [
+      [
+        "并列两个场景",
+        "In the picture, [人物或事物] are [动作], while [另一组人] [动作].",
+        "用 while 连接河上赛龙舟和岸上观众欢呼。"
+      ],
+      [
+        "补人物反应",
+        "Watching from [地点], [人物] smile and say, “[原话]”",
+        "再写两位老人的神态，引用他们的感叹。"
+      ]
+    ],
+    "lines": [
+      "In the picture, two dragon boats are racing on a river in front of an arched bridge, while crowds of people cheer on the bridge and along the bank.",
+      "Watching from the riverside, two elderly villagers smile and say, “How wonderful! Our village’s dragon boat race is getting livelier and livelier.”"
+    ]
+  },
+  "35": {
+    "type": "按画面顺序写",
+    "rows": [
+      [
+        "交代人物",
+        "In the picture, a child dressed in [服装] is talking with [人物].",
+        "先写孩子的穿着和谈话对象。"
+      ],
+      [
+        "写孩子的困惑",
+        "“Dad,” the child says, “[孩子的话]”",
+        "交代同学觉得戏曲没趣。"
+      ],
+      [
+        "写父亲的回应",
+        "The father replies, “[父亲的原话]”",
+        "保留父亲的反问，下一段再解释寓意。"
+      ]
+    ],
+    "lines": [
+      "In the picture, a child dressed in an opera costume is talking with a man.",
+      "“Dad,” the child says, “many of my classmates think learning opera is no fun.”",
+      "The father replies, “Don’t you like it yourself? Then that’s enough.”"
+    ]
+  }
+};
+const chartIds=['5-2','c2-5','c3-6-1','c4-5-1','c5-5-1','c6-5-1','c7-4'];
+const sceneDrills=[
+ [10,'城市公园',22,406,1,'衔接图表','用柱状图补充画面信息，写出公园数量的变化和总增幅。','该市公园从 2020 年的 406 座增至 2021 年的 532 座和 2022 年的 670 座，两年增长约 65%。',
+ [['in a wider context','放在更广的背景下'],['an increase of','增加了']],['先用 this scene 承接画面。','按年份写三组数据，最后概括增幅。'],
+ ['The bar chart puts this scene in a wider context: [指标] rose from [起点] to [终点].','画面是读者借书。用柱状图补充图书馆数量从 2020 年的 10 座增加到 2023 年的 15 座。','The bar chart puts this scene in a wider context: the number of libraries rose from 10 in 2020 to 15 in 2023.']],
+ [34,'龙舟赛',23,896,0,'并列动作','用 while 把河上赛龙舟和观众欢呼写成一句。','画中两艘龙舟正在拱桥前的河上竞赛，桥上和岸边的观众在欢呼。',
+ [['in front of','在……前面'],['along the bank','沿着河岸']],['先写龙舟的位置和动作。','用 while 接观众的位置和动作。'],
+ ['[人物] are [动作], while [另一组人] [动作].','学生在操场跑步，老师在一旁加油。','Students are running on the playground, while their teachers cheer them on.']],
+ [35,'学戏曲',23,816,0,'交代人物','用过去分词短语交代孩子的穿着，再写他正在和谁说话。','画中一个穿着戏服的孩子正和一名男子说话。',
+ [['dressed in','穿着'],['is talking with','正在和……交谈']],['先写 a child，用 dressed in 补充穿着。','用 is talking with 写动作和对象。'],
+ ['In the picture, [人物] dressed in [服装] is [动作].','画中一名身穿校服的女孩正在读书。','In the picture, a girl dressed in a school uniform is reading a book.']]
+];
+for(const [g,short,page,sec,i,role,ask,zh,cues,steps,transfer] of sceneDrills){
+ const pic=extraScenes.find(x=>x.g===g),plan=picturePlan[g];
+ const time=['https://www.bilibili.com/video/BV1xMxH6qEqr/?p='+page+'&t='+sec,[Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')];
+ topics[g].items.push({id:'scene-'+g,sceneId:g,short,part:1,secondary:true,role,ask,zh,cues,steps,transfer,time,page,anchor:pic.anchor,
+ lead:pic.scene,context:pic.scene,hi:cues.map(x=>x[0]),en:plan.lines[i],pattern:plan.rows[i][1],note:steps.join(''),transferRole:role,
+ labels:['看题','先写','再写'],thinking:[role,...steps]});
+}
 const all=topics.flatMap((t,g)=>t.items.map((q,j)=>({...q,g,j,ch:t.ch})));
 const course=all.filter(q=>!q.optional);
 const core=course.filter(q=>!q.secondary);
@@ -9390,12 +9482,11 @@ const patterns=[null,[
  ['建议和效果','[行动者] could [措施], so that [受益者] can [具体收获].'],
  ['界定作用','[人群] should see [事物] as a supplement to, rather than a substitute for, [对象].']
 ]];
-const extraScenes=[
- {ch:1,g:10,title:'公园 · 图文',anchor:'lesson-model-22-406',scene:'居民在“市民健身区”横幅下锻炼。男孩说家附近新建的小公园真不错。结合表格描述两幅图。',answer:'In the picture, people are exercising in a small park under a banner reading “Citizens’ Fitness Zone,” and a boy says, “The new little park near my home is really nice!” The bar chart puts this scene in a wider context: the number of parks in a certain city rose from 406 in 2020 to 532 in 2021 and 670 in 2022, an increase of about 65% in two years.'},
- {ch:5,g:34,title:'龙舟 · 场景',anchor:'source-23-944',scene:'拱桥前两艘龙舟竞赛，桥上和岸边的观众欢呼，两位老人感叹村里的龙舟赛越来越热闹。写出同时发生的动作和对话。',answer:'In the picture, two dragon boats are racing on a river in front of an arched bridge, while crowds of people cheer on the bridge and along the bank. Watching from the riverside, two elderly villagers smile and say, “How wonderful! Our village’s dragon boat race is getting livelier and livelier.”'},
- {ch:5,g:35,title:'戏曲 · 对话',anchor:'source-23-832',scene:'穿戏服的孩子告诉爸爸，许多同学觉得学戏没趣。爸爸反问孩子自己是否喜欢，并说喜欢就够了。写出画面和对话。',answer:'In the picture, a child dressed in an opera costume is talking with a man. “Dad,” the child says, “many of my classmates think learning opera is no fun.” The father replies, “Don’t you like it yourself? Then that’s enough.”'}
-];
 function startSection(n){
+  if(n===0&&active.part===1&&[3,4,5].includes(section)&&[1,5].includes(active.ch)){
+    const pic=extraScenes.find(x=>x.ch===active.ch&&x.g===scene);
+    section=0;review=false;state.full=true;jump(byId.get(pic?'scene-'+pic.g:chartIds[active.ch]));return;
+  }
   section=n;transfer=false;review=false;if(active.secondary)state.full=true;save();render();
 }
 function changePart(p,ch=active.ch,n=p===4?6:3){
@@ -9407,6 +9498,7 @@ function changePart(p,ch=active.ch,n=p===4?6:3){
   const list=subset.length?subset:choices;
   const next=list.find(q=>q===active)||list.find(q=>q.id===remembered)||list.find(q=>!state.done[q.id])||list[0];
   active=next;
+  if(p===1&&n===0)scene=next.sceneId??null;
   if(next.secondary)state.full=true;
   rememberQuestion();save();render();
 }
@@ -9794,71 +9886,7 @@ const plans=[
       ]
     ]
   }
-],picturePlan={
-  "10": {
-    "type": "按画面顺序写",
-    "rows": [
-      [
-        "先写画面",
-        "In the picture, [人物] are [动作], and [人物] says, “[原话]”",
-        "先写居民锻炼、横幅和男孩的话。"
-      ],
-      [
-        "再接图表",
-        "The bar chart puts this scene in a wider context: [总体变化].",
-        "从家附近的小公园过渡到全市公园数量，按年份报数。"
-      ]
-    ],
-    "lines": [
-      "In the picture, people are exercising in a small park under a banner reading “Citizens’ Fitness Zone,” and a boy says, “The new little park near my home is really nice!”",
-      "The bar chart puts this scene in a wider context: the number of parks in a certain city rose from 406 in 2020 to 532 in 2021 and 670 in 2022, an increase of about 65% in two years."
-    ]
-  },
-  "34": {
-    "type": "按画面顺序写",
-    "rows": [
-      [
-        "并列两个场景",
-        "In the picture, [人物或事物] are [动作], while [另一组人] [动作].",
-        "用 while 连接河上赛龙舟和岸上观众欢呼。"
-      ],
-      [
-        "补人物反应",
-        "Watching from [地点], [人物] smile and say, “[原话]”",
-        "再写两位老人的神态，引用他们的感叹。"
-      ]
-    ],
-    "lines": [
-      "In the picture, two dragon boats are racing on a river in front of an arched bridge, while crowds of people cheer on the bridge and along the bank.",
-      "Watching from the riverside, two elderly villagers smile and say, “How wonderful! Our village’s dragon boat race is getting livelier and livelier.”"
-    ]
-  },
-  "35": {
-    "type": "按画面顺序写",
-    "rows": [
-      [
-        "交代人物",
-        "In the picture, a child dressed in [服装] is talking with [人物].",
-        "先写孩子的穿着和谈话对象。"
-      ],
-      [
-        "写孩子的困惑",
-        "“Dad,” the child says, “[孩子的话]”",
-        "交代同学觉得戏曲没趣。"
-      ],
-      [
-        "写父亲的回应",
-        "The father replies, “[父亲的原话]”",
-        "保留父亲的反问，下一段再解释寓意。"
-      ]
-    ],
-    "lines": [
-      "In the picture, a child dressed in an opera costume is talking with a man.",
-      "“Dad,” the child says, “many of my classmates think learning opera is no fun.”",
-      "The father replies, “Don’t you like it yourself? Then that’s enough.”"
-    ]
-  }
-};
+];
 function lineCard(label,body,original=''){
  return `<div class="orderLine"><strong>${label}</strong><div>${body}${original?`<details><summary>讲义原句</summary><p class="english" lang="en">${original}</p></details>`:''}</div></div>`;
 }
@@ -9866,14 +9894,9 @@ function exampleTitle(ch,pic){
  const title=plans[ch].title+' · '+descriptions[ch].type;
  const choices=extraScenes.filter(x=>x.ch===ch);
  if(!choices.length)return title;
- const names={10:'城市公园 · 图文结合',34:'龙舟赛 · 图画题',35:'学戏曲 · 图画题'};
- return `<label class="examplePicker"><select aria-label="切换本专题例题"><option value="-1">${title}</option>${choices.map(x=>`<option value="${x.g}" ${x===pic?'selected':''}>${names[x.g]}</option>`).join('')}</select></label>`;
+ const options=[[-1,ch===5?'博物馆':'居民锻炼',chartIds[ch]],...choices.map(x=>[x.g,byId.get('scene-'+x.g).short,'scene-'+x.g])];
+ return `<div class="examplePicker" role="group" aria-label="本专题例题">${options.map(([g,name,id])=>`<button data-pick="${g}" aria-pressed="${g===(pic?.g??-1)}" class="${state.done[id]?'done':''}">${name}</button>`).join('')}</div>`;
 }
-document.addEventListener('change',e=>{
- if(!e.target.matches('.examplePicker select'))return;
- scene=Number(e.target.value);
- save();render();
-});
 function lesson(){
  const {part:p,ch}=active,m=models[ch],a=guide[ch],method=section===3;
  if(p===3){commentLesson();return}
@@ -9882,8 +9905,8 @@ function lesson(){
  const name=pic?pic.title:plan.title;
  const source=pic?pic.answer:m.paras[p-1];
  const lines=source.split(/(?<=[.!?]”?)\s+(?=[A-Z“])/);
- const goId=(isDesc?['5-0','c2-5','c3-6-1','c4-5-1','c5-5-1','c6-5-1','c7-4']:['5-3','c2-5-1','c3-6','c4-5','c5-5',null,'c7-4-1'])[ch];
- const cta=method?pager(4,'看句型'):pic||!goId?pager(5,'写整段'):`<button class="button primary" data-start="${goId}">练这题 ${icon('right')}</button>`;
+ const goId=isDesc?(pic?'scene-'+pic.g:chartIds[ch]):['5-3','c2-5-1','c3-6','c4-5','c5-5',null,'c7-4-1'][ch];
+ const cta=method?pager(4,'看句型'):!goId?pager(5,'写整段'):`<button class="button primary" data-start="${goId}">练这题 ${icon('right')}</button>`;
  let body='';
  if(isDesc){
    body=`<div class="orderHeading">${exampleTitle(ch,pic)}</div>
@@ -10020,7 +10043,8 @@ function renderShortcuts(){
 function renderMenu(){
   const ch=current().ch;
   paintScene(ch);
-  const items=section===6?course:active.optional?extraBank():selected();
+  const examples=active.part===1&&[3,4,5].includes(section);
+  const items=examples?[...chartIds,...extraScenes.map(x=>'scene-'+x.g)].map(id=>byId.get(id)):section===6?course:active.optional?extraBank():selected();
   const count=mastered(items)+' / '+items.length;
   $('heading').innerHTML='<em>4.'+(ch+1)+'</em>'+chapters[ch][0];
   document.querySelector('.hero').classList.toggle('long',chapters[ch][0].length>7);
@@ -10031,13 +10055,14 @@ function renderMenu(){
   $('sideTitle').textContent=section===6?'整篇实战':partLabel(active.part);
   $('count').textContent=count+' 已掌握';
   if(section===6)$('count').textContent='7 篇';
-  if(active.optional&&section!==6)$('count').textContent='选练 '+count;
+  if(examples)$('count').textContent=count+' 例题已掌握';
+  else if(active.optional&&section!==6)$('count').textContent='选练 '+count;
   $('progress').hidden=section===6;
   $('progress').max=items.length;
   $('progress').value=mastered(items);
   const counts=chapters.map((chapter,i)=>{
     if(section===6)return state.drafts["essay:"+i]?.trim()?"有草稿":"整篇";
-    const set=active.optional&&i===0?extraBank():groupItems(i);
+    const set=examples?items.filter(q=>q.ch===i):active.optional&&i===0?extraBank():groupItems(i);
     if(!set.length)return bank(active.part,i)[0].optional?"选练":"专题";
     return mastered(set)+' / '+set.length;
   });
@@ -10069,6 +10094,7 @@ function showPage(){
 
 }
 function jump(q){
+  if(q.part===1)scene=q.sceneId??null;
   transfer=false;
   if(!review&&q.secondary)state.full=true;
   active=q;
@@ -10091,7 +10117,7 @@ function tables(t){
   return `<div class="context">${t.caption}</div><div class="table">${t.tables.map(table=>'<table>'+table.map((row,i)=>'<tr>'+row.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>').join('')}</div>`;
 }
 function links(q){
-  return `<div class="source"><a href="${lecture+topics[q.g].anchor}" target="_blank" rel="noopener">查看讲义 ↗</a><a href="${q.time[0]}" target="_blank" rel="noopener">P${15+q.ch} · ${q.time[1]} ↗</a></div>`;
+  return `<div class="source"><a href="${lecture+(q.anchor||topics[q.g].anchor)}" target="_blank" rel="noopener">查看讲义 ↗</a><a href="${q.time[0]}" target="_blank" rel="noopener">P${q.page||15+q.ch} · ${q.time[1]} ↗</a></div>`;
 }
 function rating(q){
   return (q.transfer&&!transfer?'<button class="button" id="imitate">换题仿写 '+icon('right')+'</button>':'')+
@@ -10197,7 +10223,7 @@ function practice(){
   <article class="paper workbook">
     <div class="workArea">
     <div class="line barline">
-      <div class="flex"><h2>${transfer?'换题仿写':t.title}</h2></div>
+      <div class="flex"><h2>${transfer?'换题仿写':q.sceneId?q.short:t.title}</h2></div>
       ${transfer?'<button id="transferBack">← 回到原题</button>':`<div class="tabs" role="group" aria-label="提示程度">
         <button data-mode="1" aria-pressed="${!free}">中译英</button><button data-mode="2" aria-pressed="${free}">独立造句</button>
       </div>`}
@@ -10209,7 +10235,7 @@ function practice(){
       <button class="flex pencil" id="flag"></button>
     </div>
     ${!transfer&&!free?`<p class="lead">${q.lead}</p>`:''}
-    ${!transfer&&free?`<div id="background" class="context">${t.context}</div>`:''}
+    ${!transfer&&free?`<div id="background" class="context">${q.context||t.context}</div>`:''}
     <p class="prompt" id="prompt">${question}</p>
     <div class="flex practiceTools">
       ${transfer?'<button class="flex" data-panel="cues" aria-expanded="false">核心句型</button>':`
@@ -10375,6 +10401,10 @@ document.addEventListener('click',e=>{
     if(p===4||section===6||p!==active.part||review)changePart(p);
     else startSection(3);
   }
+  else if(d.pick!==undefined){
+    if(button.getAttribute('aria-pressed')==='true')return;
+    scene=Number(d.pick);save();render();
+  }
   else if(d.example!==undefined)changePart(2,Number(d.example),section);
   else if(d.section!==undefined){
     if(section===Number(d.section)&&!review&&!$('view').querySelector('.summary'))return;
@@ -10389,7 +10419,7 @@ document.addEventListener('click',e=>{
     jump(list.includes(active)?active:groupItems(active.ch)[0]||list.find(q=>!state.done[q.id])||list[0]);
   }
   else if(d.mode!==undefined){state.mode=Number(d.mode);save();practice()}
-  else if(d.start){review=false;section=0;jump(byId.get(d.start))}
+  else if(d.start){if([3,4].includes(section)&&active.part===1&&[1,5].includes(active.ch))state.full=true;review=false;section=0;jump(byId.get(d.start))}
   else if(d.choose){
     directory.close();
     if(d.choose!==current().id)jump(byId.get(d.choose));
