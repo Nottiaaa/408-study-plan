@@ -672,6 +672,40 @@ nav button{font-weight:650}
   #listBody .sceneChoices{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
   #listBody .sceneChoices button{font-size:12px}
 }
+.workbook.comparing #syntax{display:none}
+#syntax,#steps,#dataPanel{margin:6px 0 10px;background:#f1f6f0;padding:10px 14px;border-radius:8px}
+#steps{list-style:none}
+#steps li{display:grid;grid-template-columns:3.6em 1fr;gap:6px;line-height:1.5}
+#steps li+li{margin-top:5px}
+#steps b,.route{color:var(--green);font-weight:600}
+.route{margin-top:6px;font-size:14px}
+.formula{font:19px/1.65 Georgia,serif;color:#184e40;margin-bottom:5px}
+.slot{display:inline-block;vertical-align:middle;padding:1px 6px;margin:1px;color:#76501d;border-radius:5px;background:#f9eac7;font:500 14px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+.how{margin-top:4px}
+.how ol{margin:3px 0;padding-left:21px;font-size:14px}
+.sceneSketch{margin:0 auto;max-width:365px;text-align:center;font-size:12px;color:var(--muted)}
+.sceneSketch svg{width:100%;fill:var(--ink)}
+#dataPanel .context{margin-top:2px}
+#dataPanel th,#dataPanel td{padding:3px 6px}
+@media(max-width:760px){
+ .workArea .practiceTools{justify-content:space-between;gap:3px}
+ .practiceTools .dataLink{margin-left:0}
+ .workArea .practiceTools .icon{display:none}
+ #steps,#syntax,#dataPanel{padding:8px 10px;font-size:13px}
+ .formula{font-size:17px}
+ .slot{font-size:13px}
+}
+
+@media(max-width:760px){
+ .workArea:has(.practiceTools [aria-expanded=true]) .writing{padding-block:3px}
+ .workArea:has(.practiceTools [aria-expanded=true]) textarea{min-height:64px;height:64px}
+ .workArea:has(.practiceTools [aria-expanded=true]) .writefoot{display:none}
+ .workArea:not(:has([data-panel="dataPanel"][aria-expanded=true])):has(.practiceTools [aria-expanded=true]) :is(.lead,#background){font-size:12px;line-height:1.35}
+ .workArea:has(.practiceTools [aria-expanded=true]) .prompt{font-size:17px}
+ .workArea:has(.practiceTools [aria-expanded=true]) #syntax{margin-block:3px;padding:6px 9px}
+ .how{margin:0}
+ .how summary{font-size:13px}
+}
 </style>
 </head>
 <body class="exercise">
@@ -736,7 +770,7 @@ const topics=[
           "04:54"
         ],
         "transfer": [
-          "One likely reason is that …, leaving …",
+          "One likely reason is that [原因], leaving [人群] little time to [动作].",
           "大学生没时间锻炼。用课业占时解释，并写出结果。",
           "One likely reason is that students spend long hours on coursework, leaving them little time to exercise."
         ],
@@ -750,7 +784,13 @@ const topics=[
         "short": "独居老人",
         "part": 2,
         "lead": "上段写独居老人占比从 18% 升至 34%。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "独居比例上升",
+          "子女进城工作，父母留在原地",
+          "用 One likely reason is that 引出可能原因"
+        ],
+        "pattern": "One likely reason is that [原因], leaving [人] to [结果]."
       },
       {
         "role": "补充原因",
@@ -787,7 +827,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "已写子女外出工作，再补充家庭规模的变化。"
+        "lead": "已写子女外出工作，再补充家庭规模的变化。",
+        "thinking": [
+          "子女不在身边",
+          "家庭子女少，留在本地的人也少",
+          "often 限定频率，避免说每家都如此"
+        ],
+        "pattern": "Since [原因], [主语] often [动作]."
       },
       {
         "role": "提出建议",
@@ -830,7 +876,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 3,
-        "lead": "已分析独居原因，结尾回应无人及时发现的风险。"
+        "lead": "已分析独居原因，结尾回应无人及时发现的风险。",
+        "thinking": [
+          "独居老人跌倒难被发现",
+          "社区人员定期探访",
+          "让老人及时得到帮助"
+        ],
+        "pattern": "Because [风险], [主体] could [措施], so that [效果]."
       }
     ],
     "words": [
@@ -1047,7 +1099,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "上段写选择社区养老的比例从 6% 升至 19%。"
+        "lead": "上段写选择社区养老的比例从 6% 升至 19%。",
+        "thinking": [
+          "社区养老比例上升",
+          "日间照护、助餐服务开到家门口",
+          "may reflect 表示从趋势推测原因"
+        ],
+        "pattern": "The sharp rise in [项目] may reflect [变化]."
       },
       {
         "role": "说明好处",
@@ -1088,7 +1146,18 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "前句已介绍社区日间照护，接着写它方便在哪里。"
+        "lead": "前句已介绍社区日间照护，接着写它方便在哪里。",
+        "thinking": [
+          "白天需要帮助，晚上想回家",
+          "日间有人照料，晚上与家人团聚",
+          "说明服务功能，用 lets 接两个动作"
+        ],
+        "pattern": "Such [服务] lets [人] [动作一] and [动作二].",
+        "labels": [
+          "找特点",
+          "具体化",
+          "下判断"
+        ]
       },
       {
         "role": "提出建议",
@@ -1130,7 +1199,13 @@ const topics=[
         "secondary": true,
         "short": "社区照护",
         "part": 3,
-        "lead": "上段分析了日间照护中心给家庭带来的好处。"
+        "lead": "上段分析了日间照护中心给家庭带来的好处。",
+        "thinking": [
+          "家附近缺少照护服务",
+          "社区增设日间照护中心",
+          "让更多家庭就近获得帮助"
+        ],
+        "pattern": "[主体] could [措施], so that [服务] is within reach of [人群]."
       }
     ],
     "words": [
@@ -1335,7 +1410,18 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "上段写老人最怕操作复杂、字太小。"
+        "lead": "上段写老人最怕操作复杂、字太小。",
+        "thinking": [
+          "操作复杂、字小排在前两位",
+          "从界面设计找共同点",
+          "归纳两项已知困难，用 both"
+        ],
+        "pattern": "The two most common [问题] both come from [来源].",
+        "labels": [
+          "找特点",
+          "具体化",
+          "下判断"
+        ]
       },
       {
         "role": "分析原因",
@@ -1377,7 +1463,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "已指出困难来自手机本身，接着解释设计问题。"
+        "lead": "已指出困难来自手机本身，接着解释设计问题。",
+        "thinking": [
+          "老人看不清、操作步骤多",
+          "设计时优先考虑年轻用户",
+          "many 限定范围，can 表示可能结果"
+        ],
+        "pattern": "[产品] are designed with [人群] in mind, so [后果]."
       },
       {
         "role": "补充细节",
@@ -1414,7 +1506,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "前句说操作步骤多，再举一个使用困难。"
+        "lead": "前句说操作步骤多，再举一个使用困难。",
+        "thinking": [
+          "老人找不到熟悉的按钮",
+          "更新后按钮位置改变",
+          "may 表示更新可能造成的变化"
+        ],
+        "pattern": "[变化] may also [动作] that [人群] have just [动作]."
       },
       {
         "role": "提出建议",
@@ -1447,7 +1545,7 @@ const topics=[
           "08:45"
         ],
         "transfer": [
-          "A could …, so that B can …",
+          "[主体] could offer [方案] with [特点], so that [效果].",
           "帮不会使用预约软件的老人看病。医院可以保留什么服务？",
           "Hospitals could keep their registration desks open so that older patients can book appointments in person."
         ],
@@ -1461,7 +1559,13 @@ const topics=[
         "short": "手机适老",
         "part": 3,
         "lead": "上段指出手机操作复杂且字体太小。",
-        "transferRole": "提出建议"
+        "transferRole": "提出建议",
+        "thinking": [
+          "老人需要独立操作手机",
+          "开发者提供大字、少步骤的模式",
+          "让老人不必总向别人求助"
+        ],
+        "pattern": "[主体] could offer [方案] with [特点], so that [效果]."
       }
     ],
     "words": [
@@ -1665,7 +1769,7 @@ const topics=[
           "10:30"
         ],
         "transfer": [
-          "A, with …, may have both B and C.",
+          "[人群] with [经历] may have both [能力] and [信心] to [动作].",
           "写有实习经历的毕业生在求职时可能兼具技能和信心。",
           "Graduates with internship experience may have both the skills and the confidence to apply for these jobs."
         ],
@@ -1678,7 +1782,13 @@ const topics=[
         "short": "银发旅游",
         "part": 2,
         "lead": "上段写老年人文娱旅游支出增加。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "老人文旅支出增加",
+          "养老金提供财力，健康提供体力",
+          "用 may have 同时带出两项条件"
+        ],
+        "pattern": "[人群], with [条件], may have both [资源一] and [资源二] to [动作]."
       },
       {
         "role": "补充原因",
@@ -1715,7 +1825,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "已分析退休人员的出游条件，再看旅行社的变化。"
+        "lead": "已分析退休人员的出游条件，再看旅行社的变化。",
+        "thinking": [
+          "老年人出游增加",
+          "旅行社提供更慢的行程",
+          "用 have probably also done 补充推测"
+        ],
+        "pattern": "[主体] have probably also [过去分词] [内容] for [对象]."
       },
       {
         "role": "提出建议",
@@ -1757,7 +1873,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 3,
-        "lead": "上段写旅行社推出慢节奏旅游线路。"
+        "lead": "上段写旅行社推出慢节奏旅游线路。",
+        "thinking": [
+          "老年游客需要合适的服务",
+          "行程宽松，价格透明",
+          "保护游客利益"
+        ],
+        "pattern": "As [趋势], [服务] should come with [条件], so that [效果]."
       }
     ],
     "words": [
@@ -1943,7 +2065,13 @@ const topics=[
         "secondary": true,
         "short": "休闲偏好",
         "part": 2,
-        "lead": "上段写看电视在老人休闲方式中排第一。"
+        "lead": "上段写看电视在老人休闲方式中排第一。",
+        "thinking": [
+          "看电视占比最高",
+          "不费体力，也不需要同伴",
+          "can 表示具备条件，区别于实际选择"
+        ],
+        "pattern": "[活动] requires little [资源] and no [条件], so [人群] can [动作]."
       }
     ],
     "words": [
@@ -2097,7 +2225,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 1,
-        "lead": "开篇先交代两张图分别调查什么。"
+        "lead": "开篇先交代两张图分别调查什么。",
+        "thinking": [
+          "两张调查图",
+          "一张问接受度，一张问主要顾虑",
+          "用 and 并列两个调查内容"
+        ],
+        "pattern": "The two charts show [对象的态度] and [主要顾虑]."
       },
       {
         "role": "概括比例",
@@ -2135,7 +2269,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 1,
-        "lead": "已引出接受度，先合计，再写各组比例。"
+        "lead": "已引出接受度，先合计，再写各组比例。",
+        "thinking": [
+          "接受程度分三类",
+          "先合并完全接受和部分接受",
+          "再用 while 对照不接受者"
+        ],
+        "pattern": "Over [比例] of [人群] [态度], while [比例] [另一态度]."
       },
       {
         "role": "比较数据",
@@ -2177,7 +2317,13 @@ const topics=[
         "secondary": true,
         "short": "安全顾虑",
         "part": 1,
-        "lead": "从接受度转到顾虑，把首位和另外两项比较。"
+        "lead": "从接受度转到顾虑，把首位和另外两项比较。",
+        "thinking": [
+          "比较三项顾虑",
+          "先写安全，再分别和价格、便利比较",
+          "用 nearly 和 more than 限定倍数"
+        ],
+        "pattern": "As for [主题], [首位] is named most often, by [比例], nearly twice the figure for [对照项]."
       },
       {
         "role": "解释接受度",
@@ -2220,7 +2366,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "上段写超过七成受访者至少部分接受养老机器人。"
+        "lead": "上段写超过七成受访者至少部分接受养老机器人。",
+        "thinking": [
+          "七成以上至少部分接受",
+          "家庭需要照护，子女忙或住得远",
+          "may 限定对子女处境的推测"
+        ],
+        "pattern": "As [背景], [人群] need help [动名词], while [另一人群] may [情况]."
       },
       {
         "role": "解释用途",
@@ -2257,7 +2409,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "前句提到成年子女忙于工作或住得远。"
+        "lead": "前句提到成年子女忙于工作或住得远。",
+        "thinking": [
+          "忙碌家庭需要帮手",
+          "让机器人照看老人",
+          "may seem 表示从家庭角度推测"
+        ],
+        "pattern": "For [对象], [事物] that can [功能] may seem [评价]."
       },
       {
         "role": "转入顾虑",
@@ -2295,7 +2453,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 2,
-        "lead": "刚写完机器人能帮什么忙，转向最大的顾虑。"
+        "lead": "刚写完机器人能帮什么忙，转向最大的顾虑。",
+        "thinking": [
+          "安全问题最受关注",
+          "照护出错会造成严重后果",
+          "用 perhaps because 引出推测"
+        ],
+        "pattern": "[问题], however, is [特点], perhaps because [原因]."
       },
       {
         "role": "举出风险",
@@ -2327,7 +2491,7 @@ const topics=[
           "15:31"
         ],
         "transfer": [
-          "A that fails to … could put B at risk.",
+          "A [设备] that fails to [动作] could put [人] at risk.",
           "手机银行如果没能识别诈骗交易，谁会有损失？",
           "A banking app that fails to detect a fraudulent payment could put users’ savings at risk."
         ],
@@ -2341,7 +2505,13 @@ const topics=[
         "optional": true,
         "part": 2,
         "lead": "前句说照护失误后果严重，给一个具体例子。",
-        "transferRole": "举例说明"
+        "transferRole": "举例说明",
+        "thinking": [
+          "安全风险如何发生",
+          "机器人没有发现老人跌倒",
+          "could 表示潜在危险"
+        ],
+        "pattern": "A [设备] that fails to [动作] could put [人] at risk."
       },
       {
         "role": "表明立场",
@@ -2378,7 +2548,18 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 3,
-        "lead": "上段已举出机器人漏报跌倒的风险。"
+        "lead": "上段已举出机器人漏报跌倒的风险。",
+        "thinking": [
+          "安全是首要顾虑",
+          "明确安全优先",
+          "把安全与广泛接受联系起来"
+        ],
+        "pattern": "In my view, if [事物] are to be [目标], [条件] must come first.",
+        "labels": [
+          "找顾虑",
+          "表明立场",
+          "说明条件"
+        ]
       },
       {
         "role": "提出措施",
@@ -2419,7 +2600,13 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 3,
-        "lead": "前句提出安全第一，接着写谁应采取什么行动。"
+        "lead": "前句提出安全第一，接着写谁应采取什么行动。",
+        "thinking": [
+          "照护设备存在风险",
+          "厂家测试，行业制定标准",
+          "让安全要求能被执行"
+        ],
+        "pattern": "[主体] should carry out [措施], and [标准] should be set for [行业]."
       },
       {
         "role": "界定作用",
@@ -2461,7 +2648,18 @@ const topics=[
         "secondary": true,
         "optional": true,
         "part": 3,
-        "lead": "已写企业和行业的责任，最后回到家庭。"
+        "lead": "已写企业和行业的责任，最后回到家庭。",
+        "thinking": [
+          "老人也需要家人陪伴",
+          "明确家庭与设备各自的作用",
+          "避免机器取代亲情"
+        ],
+        "pattern": "[主体] should see [事物] as a supplement to, rather than a substitute for, [对象].",
+        "labels": [
+          "看需求",
+          "分清作用",
+          "表明立场"
+        ]
       }
     ],
     "words": [
@@ -2831,7 +3029,7 @@ const topics=[
           "04:19"
         ],
         "transfer": [
-          "As …, more of … goes to …",
+          "As [变化], more of [预算] goes to [用途].",
           "随着收入增加，家庭预算中有更多钱花在旅游和休闲上。",
           "As incomes rise, more of the household budget goes to travel and leisure."
         ],
@@ -2845,7 +3043,13 @@ const topics=[
         "part": 2,
         "lead": "上段写年级越高，每天锻炼满一小时的人越少。",
         "transferPart": 1,
-        "transferRole": "描述趋势"
+        "transferRole": "描述趋势",
+        "thinking": [
+          "年级越高，达标率越低",
+          "课程与作业挤占锻炼时间",
+          "One likely reason 引出推测"
+        ],
+        "pattern": "One likely reason is [因素]: as [变化], more of [资源] goes to [用途]."
       }
     ],
     "words": [
@@ -2939,7 +3143,13 @@ const topics=[
         "secondary": true,
         "short": "健康素养",
         "part": 2,
-        "lead": "前文提到居民健康素养在 2016 年后上升更快。"
+        "lead": "前文提到居民健康素养在 2016 年后上升更快。",
+        "thinking": [
+          "2016 年后增速加快",
+          "同年发布规划，提出加强健康教育",
+          "用 may be linked to 表示关联"
+        ],
+        "pattern": "[变化] may also be linked to [政策], which called for [措施]."
       }
     ],
     "words": [
@@ -3026,7 +3236,7 @@ const topics=[
           "08:17"
         ],
         "transfer": [
-          "A may find B hard to …, but …",
+          "[人群] may find [事物] hard to [动作], but some simply prefer to [其他选择].",
           "老人很少网购。有人觉得应用难用，也有人喜欢亲自挑选食品。",
           "Older shoppers may find shopping apps hard to use, but some simply prefer to choose fresh food in person."
         ],
@@ -3040,7 +3250,13 @@ const topics=[
         "short": "健身软件",
         "part": 2,
         "lead": "上段写老年人使用健身软件的比例只有 9%。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "老年人使用率低",
+          "区分学不会和散步时用不上",
+          "may find 表示部分人的困难"
+        ],
+        "pattern": "[人群] may find [事物] hard to [动作], but [另一解释]."
       }
     ],
     "words": [
@@ -3141,7 +3357,13 @@ const topics=[
         "secondary": true,
         "short": "场地选择",
         "part": 2,
-        "lead": "上段写多数居民在小区或公园锻炼。"
+        "lead": "上段写多数居民在小区或公园锻炼。",
+        "thinking": [
+          "学校操场只有 8%",
+          "居民放学后也进不了校园",
+          "perhaps because 提出场地限制"
+        ],
+        "pattern": "Only [比例] choose [选项], perhaps because [原因]."
       },
       {
         "id": "c2-3-1",
@@ -3175,7 +3397,13 @@ const topics=[
         "secondary": true,
         "short": "操场开放",
         "part": 3,
-        "lead": "上段提出操场不对外开放可能限制居民锻炼。"
+        "lead": "上段提出操场不对外开放可能限制居民锻炼。",
+        "thinking": [
+          "附近居民缺场地",
+          "学校在晚间和周末开放操场",
+          "回应全民健身对场地的需求"
+        ],
+        "pattern": "[主体] could open [场地] to [人群], which is also what [政策] encourages."
       }
     ],
     "words": [
@@ -3284,7 +3512,7 @@ const topics=[
           "11:54"
         ],
         "transfer": [
-          "Together, … suggest that … not only … but also …",
+          "Together, the picture and the chart suggest that [主语] are not only [现在分词短语] but also [现在分词短语].",
           "画面里有人排队看展，图表中博物馆数量增长。概括两项信息。",
           "Together, the picture and the chart suggest that museums are not only growing in number but also attracting large crowds."
         ],
@@ -3298,7 +3526,18 @@ const topics=[
         "part": 2,
         "lead": "第 1 段已写公园增多和居民在家附近健身。两幅图合起来说明什么？",
         "transferPart": 2,
-        "transferRole": "解释图意"
+        "transferRole": "解释图意",
+        "thinking": [
+          "图表写数量，画面写距离",
+          "公园增多，健身地点靠近住宅",
+          "用 suggest 连接图文和推断"
+        ],
+        "pattern": "Together, the picture and the chart suggest that [主语] are not only [现在分词短语] but also [现在分词短语].",
+        "labels": [
+          "找线索",
+          "具体化",
+          "点题"
+        ]
       },
       {
         "id": "c2-4-1",
@@ -3337,7 +3576,13 @@ const topics=[
         "secondary": true,
         "short": "设施维护",
         "part": 3,
-        "lead": "上段介绍了家门口的健身设施，接着谈维护和覆盖。"
+        "lead": "上段介绍了家门口的健身设施，接着谈维护和覆盖。",
+        "thinking": [
+          "老旧小区也需要健身设施",
+          "市里维护设备并照顾老小区",
+          "让新增设施持续可用"
+        ],
+        "pattern": "[主体] could keep [设施] in good repair and make sure that [对象] are not left out."
       }
     ],
     "words": [
@@ -3445,7 +3690,7 @@ const topics=[
           "16:34"
         ],
         "transfer": [
-          "A and B …, chosen by X and Y respectively.",
+          "[方式一] and [方式二] are the two most common ways to [目的], chosen by [比例一] and [比例二] of [人群] respectively.",
           "受访学生最常通过短视频和学校课程了解传统文化，比例为 72.4% 和 58.6%。",
           "Short videos and school courses are the two most common ways to learn about traditional culture, chosen by 72.4% and 58.6% of the students surveyed respectively."
         ],
@@ -3458,7 +3703,13 @@ const topics=[
         "short": "锻炼方式",
         "part": 1,
         "lead": "已引出居民锻炼调查，先写最常见的两种方式。",
-        "transferRole": "描述数据"
+        "transferRole": "描述数据",
+        "thinking": [
+          "多选调查",
+          "先选出锻炼方式中的前两项",
+          "项目和比例保持相同顺序"
+        ],
+        "pattern": "[甲] and [乙] are the two most common [类别], chosen by [比例一] and [比例二] of [人群] respectively."
       },
       {
         "id": "c2-5-1",
@@ -3495,14 +3746,20 @@ const topics=[
         ],
         "note": "need 后列出组织者、时间、地点三个条件。which 回指这些条件，so few 指很少有人，them 指集体活动。",
         "transfer": [
-          "A needs …, which may explain why …",
+          "[活动] takes [时间] and often requires [条件], which may explain why [现象].",
           "为什么较少学生参加校外志愿活动？考虑时间和交通。",
           "Volunteering off campus takes time and often requires a long bus ride, which may explain why relatively few students take part."
         ],
         "short": "组团门槛",
         "part": 2,
         "lead": "前句写独自锻炼时间自由，再看集体活动的限制。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "集体活动占比低",
+          "需要组织者、固定时间和地点",
+          "which may explain why 回扣低占比"
+        ],
+        "pattern": "[复数主语], on the other hand, need [条件], which may explain why [现象]."
       }
     ],
     "words": [
@@ -3616,7 +3873,7 @@ const topics=[
           "02:39"
         ],
         "transfer": [
-          "All … rose, but the figure for … increased much faster.",
+          "All three figures rose, but the figure for [项目] increased much faster than the other two.",
           "假设三类课程的选课人数都增加了，实践课的增速明显更快。",
           "All three figures rose, but the figure for practical courses increased much faster than the other two."
         ],
@@ -3629,7 +3886,13 @@ const topics=[
         "short": "家电增速",
         "part": 1,
         "lead": "表格列出了三种家电，先概括共同趋势。",
-        "transferRole": "描述数据"
+        "transferRole": "描述数据",
+        "thinking": [
+          "每百户拥有量",
+          "三项都上升，空调涨得最快",
+          "先写共性，再用 but 突出差异"
+        ],
+        "pattern": "All three figures rose over [时期], but the figure for [项目] increased much faster than the other two."
       }
     ],
     "words": [
@@ -3744,7 +4007,13 @@ const topics=[
         "secondary": true,
         "short": "餐饮价格",
         "part": 2,
-        "lead": "上段写消费者更看重餐厅特色，价格排名靠后。"
+        "lead": "上段写消费者更看重餐厅特色，价格排名靠后。",
+        "thinking": [
+          "价格排在后面",
+          "外出用餐对多数人负担得起",
+          "probably because 表示一种解释"
+        ],
+        "pattern": "Only [比例] of [人群] cared most about [因素], probably because [原因]."
       },
       {
         "id": "c3-1-1",
@@ -3787,7 +4056,13 @@ const topics=[
         "secondary": true,
         "short": "餐厅特色",
         "part": 2,
-        "lead": "前文提到受访者选餐厅时很少把价格放在首位。"
+        "lead": "前文提到受访者选餐厅时很少把价格放在首位。",
+        "thinking": [
+          "特色比价格更受重视",
+          "价格相近时，菜品、环境和服务拉开差异",
+          "用 with 交代这条解释成立的条件"
+        ],
+        "pattern": "With [主体] charging similar prices, what makes [对象] stand out is [优势]."
       }
     ],
     "words": [
@@ -3914,7 +4189,7 @@ const topics=[
           "09:20"
         ],
         "transfer": [
-          "A saves B a trip to …",
+          "[服务] saves [人] a trip to [地点] just to [目的].",
           "线上预约怎样帮患者少跑一趟？",
           "Online booking saves patients a trip to the hospital just to make an appointment."
         ],
@@ -3928,7 +4203,18 @@ const topics=[
         "short": "网购便利",
         "part": 2,
         "lead": "前句已提到老年人网购更频繁。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "老人网购更频繁",
+          "送到家门口，省去提重物的路程",
+          "说明服务带来的实际便利"
+        ],
+        "pattern": "[服务] also saves [人] a [形容词] trip with [物品].",
+        "labels": [
+          "找特点",
+          "具体化",
+          "下判断"
+        ]
       }
     ],
     "words": [
@@ -4034,7 +4320,13 @@ const topics=[
         "secondary": true,
         "short": "节日礼物",
         "part": 3,
-        "lead": "上段写春节送礼给一些家庭带来经济压力。"
+        "lead": "上段写春节送礼给一些家庭带来经济压力。",
+        "thinking": [
+          "送礼给家庭带来负担",
+          "挑选有心意的礼物",
+          "把节日重心放在团聚上"
+        ],
+        "pattern": "[人群] could choose [品质] rather than [品质] presents, so that [效果]."
       }
     ],
     "words": [
@@ -4126,7 +4418,7 @@ const topics=[
           "13:39"
         ],
         "transfer": [
-          "Yet … still rose by …, because …",
+          "Yet [项目] still rose by [增幅] because [原因].",
           "假设某市图书支出占比下降，但购书金额从 100 元增至 120 元，原因是总支出增长更快。",
           "Yet spending on books still rose by 20% because total spending grew much faster."
         ],
@@ -4139,7 +4431,18 @@ const topics=[
         "short": "食品支出",
         "part": 2,
         "lead": "前句写食品占比从 33% 降至 27%，再看实际金额。",
-        "transferRole": "解释数据"
+        "transferRole": "解释数据",
+        "thinking": [
+          "食品占比降，金额却涨",
+          "总支出增长更快，食品金额增长约 31%",
+          "数字可计算，用 because 直接说明"
+        ],
+        "pattern": "Yet [支出] still rose by [增幅], because [原因].",
+        "labels": [
+          "找特点",
+          "具体化",
+          "下判断"
+        ]
       }
     ],
     "words": [
@@ -4236,7 +4539,7 @@ const topics=[
           "15:03"
         ],
         "transfer": [
-          "A may prefer to …, which could explain why …",
+          "[人群] may prefer to [动作], which could explain why [变化].",
           "游客更愿意尝试当地菜肴。用这一偏好解释餐饮支出占比上升。",
           "Visitors may prefer to try local dishes, which could explain why food now accounts for a larger share of travel spending."
         ],
@@ -4249,7 +4552,13 @@ const topics=[
         "short": "旅游消费",
         "part": 2,
         "lead": "前句解释了购物占比下降，再看体验类消费。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "体验类支出占比翻倍有余",
+          "旅行时愿意吃当地菜、看演出",
+          "may 表偏好，could explain 表推断"
+        ],
+        "pattern": "[人群] may prefer to spend on [项目], which could explain why [变化]."
       }
     ],
     "words": [
@@ -4324,7 +4633,7 @@ const topics=[
       {
         "role": "对比原因",
         "zh": "相比之下，空调通常是每个房间分别安装的，所以数量还能继续增加。",
-        "ask": "同样是收入上升，为什么空调比洗衣机和冰箱增长得更快？",
+        "ask": "为什么空调比洗衣机和冰箱增长得快？从每户需要几台来解释。",
         "cues": [
           [
             "by contrast",
@@ -4348,14 +4657,14 @@ const topics=[
           "are often installed room by room",
           "can keep climbing"
         ],
-        "note": "主语是被安装的空调，用被动语态。room by room 把“一家可能需要多台”的原因说具体了。",
+        "note": "用 by contrast 对比两类需求，room by room 说明为什么一户可以买多台。Rising incomes 是复数，后接 help explain。",
         "en": "Air conditioners, by contrast, are often installed room by room, so their number can keep climbing.",
         "time": [
           "https://www.bilibili.com/video/BV1xMxH6qEqr/?p=17&t=1085",
           "18:05"
         ],
         "transfer": [
-          "A, by contrast, …, so …",
+          "[活动], by contrast, requires no [条件], so [结果].",
           "对比必须定时集合的团体活动，独自锻炼在时间安排上有什么优势？",
           "Exercising alone, by contrast, requires no fixed schedule, so people can work out whenever they have time."
         ],
@@ -4367,8 +4676,18 @@ const topics=[
         "original": true,
         "short": "空调需求",
         "part": 2,
-        "lead": "前句说一个家庭通常只需要一台洗衣机和冰箱。",
-        "transferRole": "分析原因"
+        "lead": "前句写一个家庭通常只需要一台洗衣机和一台冰箱。",
+        "transferRole": "分析原因",
+        "thinking": [
+          "三类都涨，空调增速最快",
+          "洗衣机和冰箱一般一户一台，空调可以一屋一台。",
+          "often 表示常见情况，can 表示增长空间。"
+        ],
+        "pattern": "[复数主语], by contrast, are often [过去分词短语], so [结果].",
+        "bridge": [
+          "Rising [复数名词] help explain why [共同趋势].",
+          "The difference in growth, however, may partly reflect [需求差异]."
+        ]
       },
       {
         "id": "c3-6-1",
@@ -4407,7 +4726,13 @@ const topics=[
         "secondary": true,
         "short": "增幅比较",
         "part": 1,
-        "lead": "已交代每百户拥有量，接着突出增幅最大的一项。"
+        "lead": "已交代每百户拥有量，接着突出增幅最大的一项。",
+        "thinking": [
+          "每百户家电拥有量",
+          "空调从 75.2 台升到 145.9 台",
+          "用 nearly doubling 写接近翻倍"
+        ],
+        "pattern": "All three figures rose, but the figure for [项目] grew much faster, nearly doubling from [起点] to [终点]."
       }
     ],
     "words": [
@@ -4546,7 +4871,13 @@ const topics=[
         "secondary": true,
         "short": "城镇人口",
         "part": 2,
-        "lead": "上段写城镇人口增量远超全国人口增量。"
+        "lead": "上段写城镇人口增量远超全国人口增量。",
+        "thinking": [
+          "城镇人口增量超过全国人口增量",
+          "进城务工和村庄并入城市都会改变统计结果",
+          "用 may have done 和 probably 推测过去"
+        ],
+        "pattern": "[人群] may have moved to [地点] for [工作], and as [变化], [另一解释]."
       }
     ],
     "words": [
@@ -4638,7 +4969,7 @@ const topics=[
           "05:50"
         ],
         "transfer": [
-          "… fell from X to Y, but this does not necessarily mean that …",
+          "The share of [人群] fell from [起点] to [终点], but this does not necessarily mean that [结论].",
           "在家团聚的比例从 68% 降到 45%，能说明家庭团聚减少了吗？",
           "The share of people celebrating at home fell from 68% to 45%, but this does not necessarily mean that fewer families got together."
         ],
@@ -4652,7 +4983,18 @@ const topics=[
         "part": 2,
         "lead": "前文写农村家庭收入来源增多。接着区分收入占比和实际金额。",
         "transferPart": 2,
-        "transferRole": "解释数据"
+        "transferRole": "解释数据",
+        "thinking": [
+          "农业收入占比从 58% 降到 30%，图中没有给出金额。",
+          "其他收入涨得更快，务农收入仍能增长",
+          "用 does not necessarily mean 限制结论"
+        ],
+        "pattern": "The share of [项目] fell from [起点] to [终点], but this does not necessarily mean that [结论].",
+        "labels": [
+          "找特点",
+          "具体化",
+          "下判断"
+        ]
       },
       {
         "id": "c4-1-1",
@@ -4691,7 +5033,13 @@ const topics=[
         "secondary": true,
         "short": "增收条件",
         "part": 2,
-        "lead": "上段写乡村旅游和农产品网销带来新的收入。"
+        "lead": "上段写乡村旅游和农产品网销带来新的收入。",
+        "thinking": [
+          "旅游和网销收入占比上升",
+          "公路带来游客，网络与物流带走农产品",
+          "may have brought 表过去的可能影响"
+        ],
+        "pattern": "[条件] may have brought [人] to [地方], and [条件] now allow [人] to [动作]."
       }
     ],
     "words": [
@@ -4821,7 +5169,13 @@ const topics=[
         "secondary": true,
         "short": "城乡差距",
         "part": 1,
-        "lead": "前句写城乡收入比从 2.5 降至约 2.2。"
+        "lead": "前句写城乡收入比从 2.5 降至约 2.2。",
+        "thinking": [
+          "城乡收入差距",
+          "前句写倍数下降，这句改看金额差",
+          "用 however 突出相反方向"
+        ],
+        "pattern": "In yuan, however, the gap widened from [起点] to [终点]."
       }
     ],
     "words": [
@@ -4922,7 +5276,7 @@ const topics=[
           "09:27"
         ],
         "transfer": [
-          "… partly because doing so requires A, B and C.",
+          "Few [人群] [动作], partly because doing so requires [条件一], [条件二] and [条件三].",
           "为什么很少有学生组织大型校园活动？列出三项条件。",
           "Few students organize large campus events, partly because doing so requires time, money and a team of volunteers."
         ],
@@ -4936,7 +5290,13 @@ const topics=[
         "part": 2,
         "lead": "前句写农村受访者常用网络与家人视频通话。",
         "rewrite": "Only 19% of rural respondents sell produce online, partly because doing so requires a steady supply of produce, marketing skills and reliable delivery services.",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "网上卖货比视频通话少",
+          "卖货还需货源、营销能力与物流",
+          "partly because 表示仅解释部分原因"
+        ],
+        "pattern": "Only [比例] of [人群] [动作], partly because doing so requires [条件一], [条件二] and [条件三]."
       }
     ],
     "words": [
@@ -5053,7 +5413,7 @@ const topics=[
           "11:05"
         ],
         "transfer": [
-          "A could … and …, which would address …",
+          "[主体] could [措施一] and [措施二], which would address [问题].",
           "手机字体小、操作复杂。请用两项改进回应这两个问题。",
           "App developers could enlarge the text and simplify the menus, which would address the two most common complaints."
         ],
@@ -5066,7 +5426,13 @@ const topics=[
         "short": "游客投诉",
         "part": 3,
         "lead": "游客投诉停车难、公厕不足。写出县里能采取的两项措施。",
-        "transferRole": "提出建议"
+        "transferRole": "提出建议",
+        "thinking": [
+          "旅客停车难、公厕少",
+          "县里增设停车位、增建公厕",
+          "分别解决投诉最多的两个问题"
+        ],
+        "pattern": "[主体] could [措施一] and [措施二], which would address [问题]."
       },
       {
         "id": "c4-4-1",
@@ -5105,7 +5471,18 @@ const topics=[
         "secondary": true,
         "short": "旅游增收",
         "part": 3,
-        "lead": "前句已写增设车位和公厕。结尾说明游客回访对村民有什么好处。"
+        "lead": "前句已写增设车位和公厕。结尾说明游客回访对村民有什么好处。",
+        "thinking": [
+          "民宿经营者依靠回头客",
+          "把改善体验和再次到访联系起来",
+          "说明客流如何转化为长期收入"
+        ],
+        "pattern": "If [条件], [产业] can become a steady source of income for [人群].",
+        "labels": [
+          "看对象",
+          "找联系",
+          "说明收益"
+        ]
       }
     ],
     "words": [
@@ -5216,7 +5593,7 @@ const topics=[
           "16:20"
         ],
         "transfer": [
-          "A may explain …, but not why …",
+          "[共同原因] may explain [总体变化], but not why [特殊变化].",
           "收入提高能解释家电普遍增加，却说明不了空调增速为什么更快。",
           "Rising incomes may explain the overall increase, but not why the number of air conditioners grew so much faster."
         ],
@@ -5230,7 +5607,13 @@ const topics=[
         "part": 2,
         "lead": "上段写全国快递量上升，农村增速更快。",
         "rewrite": "Online shopping may explain part of the overall rise, but not why rural deliveries grew so much faster.",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "农村快递增速比全国快",
+          "网购普及能解释普涨，农村还多了配送网点",
+          "may explain 只承认能解释的部分"
+        ],
+        "pattern": "[共同原因] may explain [总体变化], but not why [特殊变化]."
       },
       {
         "id": "c4-5-1",
@@ -5269,7 +5652,13 @@ const topics=[
         "secondary": true,
         "short": "增量对比",
         "part": 1,
-        "lead": "前句已说农村快递量增长更快，接着给出证据。"
+        "lead": "前句已说农村快递量增长更快，接着给出证据。",
+        "thinking": [
+          "全国与农村件数",
+          "农村增加 150 亿，全国增加 190 亿",
+          "用 while 对比农村翻倍与其余地区增量"
+        ],
+        "pattern": "In [年份] alone, [项目] doubled from [起点] to [终点], while [对照项] rose by only [增量]."
       }
     ],
     "words": [
@@ -5384,7 +5773,7 @@ const topics=[
           "03:09"
         ],
         "transfer": [
-          "The sharp rise in … probably has more to do with …",
+          "The sharp rise in [指标] probably has more to do with [原因一] than with [原因二].",
           "临近考试，学生回看录播课的次数陡增。试从备考需要解释。",
           "The sharp rise in the number of lecture replays probably has more to do with exam preparation than with a preference for online classes."
         ],
@@ -5397,7 +5786,13 @@ const topics=[
         "short": "兼职求职",
         "part": 2,
         "lead": "前句解释了普遍的兼职动机，再看大四的突增。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "大四兼职比例突然升高",
+          "临近求职，课程更少，经验对应聘有用",
+          "probably has more to do with 突出特有原因"
+        ],
+        "pattern": "The sharp rise in [时期] probably has more to do with [因素]: [具体解释]."
       }
     ],
     "words": [
@@ -5498,7 +5893,13 @@ const topics=[
         "secondary": true,
         "short": "升学选择",
         "part": 2,
-        "lead": "上段写本科毕业生继续升学的比例提高。"
+        "lead": "上段写本科毕业生继续升学的比例提高。",
+        "thinking": [
+          "继续深造的毕业生增多",
+          "求职竞争加剧，本科学历可能不够",
+          "may no longer have been 推测过去"
+        ],
+        "pattern": "As [变化], [条件] may no longer have been enough for [目标], so [结果]."
       }
     ],
     "words": [
@@ -5599,7 +6000,13 @@ const topics=[
         "secondary": true,
         "short": "作业减负",
         "part": 2,
-        "lead": "上段写每天作业超一小时的学生比例大幅下降。"
+        "lead": "上段写每天作业超一小时的学生比例大幅下降。",
+        "thinking": [
+          "2021 年后长时间作业比例骤降",
+          "同年出台的政策限制书面作业时长",
+          "probably linked to 避免断言唯一原因"
+        ],
+        "pattern": "The sudden drop after [年份] is probably linked to [政策], which limits [对象]."
       }
     ],
     "words": [
@@ -5691,7 +6098,7 @@ const topics=[
           "07:28"
         ],
         "transfer": [
-          "It is worrying that …, because …",
+          "It is worrying that [现象], because [人群] may [后果].",
           "学生直接提交由 AI 代写的作文，可能失去哪种练习机会？",
           "It is worrying that some students submit essays written by AI, because they may miss the chance to develop their own arguments."
         ],
@@ -5705,7 +6112,18 @@ const topics=[
         "part": 3,
         "lead": "前文写近四分之一的小学生不做家务。结尾点出这对独立生活的影响。",
         "transferPart": 3,
-        "transferRole": "评价影响"
+        "transferRole": "评价影响",
+        "thinking": [
+          "近四分之一的学生不做家务",
+          "说明他们缺少哪些练习机会",
+          "点出长大后独立生活的风险"
+        ],
+        "pattern": "It is worrying that [现象], because [人群] may grow up without [能力].",
+        "labels": [
+          "指出问题",
+          "联系生活",
+          "评价影响"
+        ]
       }
     ],
     "words": [
@@ -5797,7 +6215,7 @@ const topics=[
           "08:59"
         ],
         "transfer": [
-          "A could work with B to …, so that …",
+          "[学校] could work with [机构] to [措施], so that [学生] can [收获].",
           "学校与博物馆合作，让学生亲手体验传统技艺。",
           "Schools could work with local museums to offer workshops so that students can try traditional crafts themselves."
         ],
@@ -5810,7 +6228,13 @@ const topics=[
         "short": "校企合作",
         "part": 3,
         "lead": "上段分析了毕业生为什么希望获得实习机会。",
-        "transferRole": "提出建议"
+        "transferRole": "提出建议",
+        "thinking": [
+          "毕业生最需要实习机会",
+          "校企合作提供岗位",
+          "让学生毕业前体验职场"
+        ],
+        "pattern": "[学校] could work with [机构] to [措施], so that [学生] can [收获]."
       },
       {
         "id": "c5-4-1",
@@ -5849,7 +6273,13 @@ const topics=[
         "secondary": true,
         "short": "实习需求",
         "part": 1,
-        "lead": "已介绍毕业生需求调查，写出最受重视的一项。"
+        "lead": "已介绍毕业生需求调查，写出最受重视的一项。",
+        "thinking": [
+          "毕业生需求调查",
+          "实习以 71.5% 排在第一",
+          "用 which suggests that 概括偏好"
+        ],
+        "pattern": "The strongest demand is for [项目], chosen by [比例] of [人群], which suggests that [含义]."
       }
     ],
     "words": [
@@ -5960,7 +6390,7 @@ const topics=[
           "14:49"
         ],
         "transfer": [
-          "A may rank low simply because …",
+          "[项目] may rank low simply because [原因].",
           "调查中家庭锻炼排名靠后，试从家人的时间安排解释。",
           "Exercising with family members may rank low simply because their schedules rarely match."
         ],
@@ -5973,7 +6403,13 @@ const topics=[
         "short": "团队合作",
         "part": 2,
         "lead": "动手能力提升占 84.8%，合作能力提升仅占 32.6%。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "合作能力提升的比例最低",
+          "很多任务一个人就能完成，缺少分工",
+          "may rank low 表示推测排名原因"
+        ],
+        "pattern": "[项目] may rank low simply because [原因]."
       },
       {
         "id": "c5-5-1",
@@ -6010,7 +6446,7 @@ const topics=[
         ],
         "note": "两项比例对应两组回答。用 while 连接两个分句，各自写清比例和收获，避免让人误以为这两个比例说的是同一组学生。",
         "transfer": [
-          "X% said they had …, while Y% said they had …",
+          "Of the students surveyed, [比例一] said they had [过去分词短语], while [比例二] said they had [过去分词短语].",
           "在一项志愿服务调查中，92% 的学生表示结识了朋友，85% 表示学会了合作。用一句话写出两项收获。",
           "Of the students surveyed, 92% said they had made friends, while 85% said they had learned to work with others."
         ],
@@ -6018,7 +6454,13 @@ const topics=[
         "part": 1,
         "lead": "图表列出劳动课的收获，先写占比最高的两项。",
         "rewrite": "Of the students surveyed, 91.3% said they had acquired relevant knowledge, while 84.8% said they had improved their practical skills.",
-        "transferRole": "描述数据"
+        "transferRole": "描述数据",
+        "thinking": [
+          "学生自述收获",
+          "按知识、技能的顺序取前两项",
+          "用 while 连接两组比例和对应动作"
+        ],
+        "pattern": "Of the students surveyed, [比例一] said they had [过去分词短语], while [比例二] said they had [过去分词短语]."
       },
       {
         "id": "c5-5-2",
@@ -6057,7 +6499,13 @@ const topics=[
         "secondary": true,
         "short": "课堂分工",
         "part": 3,
-        "lead": "上段指出任务多由个人完成，学生缺少合作机会。"
+        "lead": "上段指出任务多由个人完成，学生缺少合作机会。",
+        "thinking": [
+          "学生合作练习少",
+          "教师安排分工明确的小组活动",
+          "通过共同做饭学会合作"
+        ],
+        "pattern": "[主体] could design [活动], such as [动名词短语], so that [效果]."
       }
     ],
     "words": [
@@ -6203,7 +6651,7 @@ const topics=[
           "04:19"
         ],
         "transfer": [
-          "A may top the list because …",
+          "[活动] may top the list because [原因].",
           "手机阅读的首要目的是学习。用课程资料随手可得来解释。",
           "Studying may top the list because students can access course materials on their phones at any time."
         ],
@@ -6216,7 +6664,13 @@ const topics=[
         "short": "短视频",
         "part": 2,
         "lead": "上段写了解传统文化的渠道中，短视频排第一。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "通过短视频接触文化的人最多",
+          "课间就能看剪纸或戏曲片段",
+          "may top the list 表示对首位的解释"
+        ],
+        "pattern": "[项目] may top the list because [原因]: [具体场景]."
       },
       {
         "id": "c6-0-1",
@@ -6255,7 +6709,13 @@ const topics=[
         "secondary": true,
         "short": "亲身体验",
         "part": 3,
-        "lead": "上段解释了短视频为何受欢迎，结尾引向亲手实践。"
+        "lead": "上段解释了短视频为何受欢迎，结尾引向亲手实践。",
+        "thinking": [
+          "看过视频不等于学会手艺",
+          "学校和博物馆邀请学生参加工作坊",
+          "把兴趣变成亲身实践"
+        ],
+        "pattern": "[媒介] can [好处] but rarely [局限], so [主体] could [措施]."
       }
     ],
     "words": [
@@ -6378,7 +6838,7 @@ const topics=[
           "06:21"
         ],
         "transfer": [
-          "Doing A often takes …, so few …",
+          "[活动] often takes [准备工作], so few [人群] can [动作].",
           "参加集体锻炼需要提前协调时间。因此，忙碌的上班族很难定期参加。",
           "Organizing group exercise often takes careful planning, so few busy office workers can take part regularly."
         ],
@@ -6391,7 +6851,13 @@ const topics=[
         "short": "学艺成本",
         "part": 2,
         "lead": "上段写非遗传承人中年轻人占比很低。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "年轻传承人占比低",
+          "学艺周期长，初期收入少",
+          "may be able to 表示负担能力的推测"
+        ],
+        "pattern": "[动名词短语] often takes [时间] and pays little at first, so few [人群] may be able to afford it."
       },
       {
         "id": "c6-1-1",
@@ -6430,7 +6896,13 @@ const topics=[
         "secondary": true,
         "short": "学徒补贴",
         "part": 3,
-        "lead": "上段指出学艺耗时长、初期收入低。"
+        "lead": "上段指出学艺耗时长、初期收入低。",
+        "thinking": [
+          "学徒难以维持生活",
+          "政府发补贴，网店帮助销售",
+          "让年轻人靠手艺谋生"
+        ],
+        "pattern": "[主体一] could [措施一], and [主体二] could [措施二], so that [效果]."
       }
     ],
     "words": [
@@ -6539,7 +7011,7 @@ const topics=[
           "08:17"
         ],
         "transfer": [
-          "… may …, in which case …",
+          "[人群] may have [过去分词短语], in which case [推论].",
           "读者可能改用电子书了。如果是这样，纸质书借阅量下降未必说明阅读减少。",
           "Readers may have switched to e-books, in which case a drop in print loans does not necessarily mean that people are reading less."
         ],
@@ -6552,7 +7024,13 @@ const topics=[
         "short": "春节团圆",
         "part": 2,
         "lead": "上段写春节在家团聚的比例下降，出游比例上升。",
-        "transferRole": "解释变化"
+        "transferRole": "解释变化",
+        "thinking": [
+          "在家团聚减少，出游增加",
+          "一家人可能在旅途中团聚",
+          "用 may 提出情形，再用 in which case 限定判断"
+        ],
+        "pattern": "[人群] may [行为], in which case [推论]."
       }
     ],
     "words": [
@@ -6645,7 +7123,7 @@ const topics=[
           "09:55"
         ],
         "transfer": [
-          "A … because B … instead of just doing C.",
+          "[人群] develop [能力] because they [动作] themselves instead of just [动名词短语].",
           "为什么劳动课有助于培养动手能力？对比自己动手和只看老师示范。",
           "Students develop practical skills because they make things themselves instead of just watching the teacher."
         ],
@@ -6658,7 +7136,18 @@ const topics=[
         "short": "龙舟习俗",
         "part": 2,
         "lead": "上段画面中，年轻村民正在划龙舟。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "龙舟赛越来越热闹",
+          "年轻人亲自上船而非只在岸上看",
+          "画面能看到的动作可直接写"
+        ],
+        "pattern": "[传统] stays alive because [人群] [动作] themselves instead of only [动名词].",
+        "labels": [
+          "找线索",
+          "具体化",
+          "点题"
+        ]
       }
     ],
     "words": [
@@ -6737,7 +7226,18 @@ const topics=[
         "secondary": true,
         "short": "学戏兴趣",
         "part": 2,
-        "lead": "上段画中，父亲鼓励孩子坚持学戏曲。"
+        "lead": "上段画中，父亲鼓励孩子坚持学戏曲。",
+        "thinking": [
+          "孩子怕同学议论，父亲询问他的兴趣",
+          "把父亲的回答推广到个人选择",
+          "用 carries the message 引出寓意"
+        ],
+        "pattern": "[人物]’s answer carries the message: if [条件], [观点].",
+        "labels": [
+          "找线索",
+          "具体化",
+          "点题"
+        ]
       }
     ],
     "words": [
@@ -6820,7 +7320,13 @@ const topics=[
         "secondary": true,
         "short": "预约参观",
         "part": 3,
-        "lead": "前句提到热门博物馆节假日可能拥挤。"
+        "lead": "前句提到热门博物馆节假日可能拥挤。",
+        "thinking": [
+          "节假日博物馆拥挤",
+          "预约分流，延长开放时间",
+          "让游客更舒适地看展"
+        ],
+        "pattern": "[机构] could [措施一] and [措施二], so that [人群] can [收益]."
       },
       {
         "id": "c6-5-1",
@@ -6859,7 +7365,13 @@ const topics=[
         "secondary": true,
         "short": "参观增幅",
         "part": 1,
-        "lead": "前句写博物馆数量增长约一成，再写参观人次。"
+        "lead": "前句写博物馆数量增长约一成，再写参观人次。",
+        "thinking": [
+          "数量和人次单位不同",
+          "场馆增约一成，参观人次增约两成",
+          "用 a rise of 补出相对增幅"
+        ],
+        "pattern": "[指标] grew faster, from about [起点] to about [终点], a rise of over [增幅]."
       }
     ],
     "words": [
@@ -6983,7 +7495,13 @@ const topics=[
         "secondary": true,
         "short": "安全顾虑",
         "part": 2,
-        "lead": "上段写安全是消费者对养老机器人的首要顾虑。"
+        "lead": "上段写安全是消费者对养老机器人的首要顾虑。",
+        "thinking": [
+          "安全比价格更受关注",
+          "照护体弱老人时，一次故障就可能漏报险情",
+          "probably because 解释排名，could 写风险"
+        ],
+        "pattern": "[因素] tops the list probably because [原因], and [意外] could cause [后果]."
       }
     ],
     "words": [
@@ -7094,7 +7612,7 @@ const topics=[
           "07:28"
         ],
         "transfer": [
-          "A may lag behind because …",
+          "[地区] may lag behind in [领域] because [原因].",
           "为什么偏远村庄的网购普及速度可能较慢？考虑物流条件。",
           "Remote villages may lag behind in online shopping because deliveries take longer and cost more."
         ],
@@ -7108,7 +7626,13 @@ const topics=[
         "short": "支付门槛",
         "part": 2,
         "lead": "前句解释了手机支付的普及，再看老年人为何落后。",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "老年人使用率较低",
+          "小屏绑卡、输密码有困难，还怕受骗",
+          "may still lag behind 保留推测语气"
+        ],
+        "pattern": "[人群] may still lag behind because [操作] and [操作] are hard for them."
       },
       {
         "id": "c7-1-1",
@@ -7147,7 +7671,13 @@ const topics=[
         "secondary": true,
         "short": "扫码普及",
         "part": 2,
-        "lead": "上段写各年龄段都有越来越多人使用移动支付。"
+        "lead": "上段写各年龄段都有越来越多人使用移动支付。",
+        "thinking": [
+          "各年龄段都使用手机支付",
+          "从商店到路边摊都能扫码",
+          "probably because 引出共同原因"
+        ],
+        "pattern": "[方式] has spread to [范围], probably because [原因]."
       }
     ],
     "words": [
@@ -7271,7 +7801,7 @@ const topics=[
           "09:48"
         ],
         "transfer": [
-          "Doing A means doing B, which may explain why …",
+          "[动名词短语] means [动名词短语], which may explain why [现象].",
           "参加固定时间的团体锻炼需要调整个人安排，这如何影响参与人数？",
           "Joining a regular exercise group means adjusting one’s schedule, which may explain why relatively few residents take part."
         ],
@@ -7285,7 +7815,13 @@ const topics=[
         "part": 2,
         "lead": "前句已解释学生为何接受用 AI 查资料和翻译。",
         "rewrite": "By contrast, letting AI write an entire assignment means submitting work that is not one’s own, which may explain why only 9.3% of students accept this practice.",
-        "transferRole": "分析原因"
+        "transferRole": "分析原因",
+        "thinking": [
+          "整篇代写的接受度最低",
+          "查资料保留本人劳动，代写替代本人劳动",
+          "which may explain why 回到 9.3%"
+        ],
+        "pattern": "By contrast, [动名词短语] means [动名词短语], which may explain why [现象]."
       },
       {
         "id": "c7-2-1",
@@ -7322,14 +7858,20 @@ const topics=[
         ],
         "note": "on 后接 which 引导的从句，交代规定涉及哪些用途。so that 的主语换成学生，说明规则解决了谁的问题。",
         "transfer": [
-          "A could publish clear rules on …, so that …",
+          "[机构] could publish clear rules on which [场地] can be booked so that [效果].",
           "图书馆公布哪些自习室可以预约，方便学生提前安排。",
           "The library could publish clear rules on which study rooms can be booked so that students can plan ahead."
         ],
         "short": "使用规范",
         "part": 3,
         "lead": "上段讨论了 AI 辅助学习和代写的区别。",
-        "transferRole": "提出建议"
+        "transferRole": "提出建议",
+        "thinking": [
+          "学生难判断允许哪些用途",
+          "高校公布明确的使用规则",
+          "让学生清楚界限"
+        ],
+        "pattern": "[机构] could publish clear rules on which [事物] are allowed, so that [效果]."
       }
     ],
     "words": [
@@ -7460,7 +8002,7 @@ const topics=[
           "11:47"
         ],
         "transfer": [
-          "A seems to work as a supplement to B rather than a replacement.",
+          "[事物] can serve as a supplement to [对象] rather than a replacement for it.",
           "用一句话说明短视频能辅助传统手艺教学，却代替不了亲手练习。",
           "Short videos can serve as a supplement to hands-on practice rather than a replacement for it."
         ],
@@ -7473,7 +8015,18 @@ const topics=[
         "short": "网课定位",
         "part": 3,
         "lead": "上段已解释线下复课后仍有人选择网课的原因。",
-        "transferRole": "评价作用"
+        "transferRole": "评价作用",
+        "thinking": [
+          "复课后网课仍有价值",
+          "界定线上和课堂教学的关系",
+          "点明它能补充课堂，无法取代课堂"
+        ],
+        "pattern": "[事物] seems to work as a supplement to [对象] rather than a replacement.",
+        "labels": [
+          "看现象",
+          "分清作用",
+          "表明立场"
+        ]
       },
       {
         "id": "c7-3-1",
@@ -7512,7 +8065,13 @@ const topics=[
         "secondary": true,
         "short": "复课之后",
         "part": 2,
-        "lead": "前句写线下复课后，网课时长仍高于 2019 年。"
+        "lead": "前句写线下复课后，网课时长仍高于 2019 年。",
+        "thinking": [
+          "复课后时长仍高于从前",
+          "考前可回放，也能选本校没有的课",
+          "probably kept 推测保留习惯的原因"
+        ],
+        "pattern": "After [变化], [人群] probably kept [习惯] that met real needs, such as [动名词] and [动名词]."
       }
     ],
     "words": [
@@ -7631,7 +8190,7 @@ const topics=[
           "17:51"
         ],
         "transfer": [
-          "A comes a distant second at X, closely followed by B at Y.",
+          "[项目二] comes a distant second at [比例], closely followed by [项目三] at [比例].",
           "假设读书偏好调查中，小说占 56%，历史占 22%，科普占 20%。比较后两项。",
           "History comes a distant second at 22%, closely followed by popular science at 20%."
         ],
@@ -7644,7 +8203,13 @@ const topics=[
         "short": "阅读目的",
         "part": 1,
         "lead": "前句已说学习排第一，占 59.5%。接着写二、三名。",
-        "transferRole": "描述数据"
+        "transferRole": "描述数据",
+        "thinking": [
+          "手机阅读目的占比",
+          "第二名远落后于首位，第三名接近第二名",
+          "用 distant 和 closely 区分两个差距"
+        ],
+        "pattern": "[项目二] comes a distant second at [比例], closely followed by [项目三] at [比例]."
       },
       {
         "id": "c7-4-1",
@@ -7681,14 +8246,20 @@ const topics=[
         ],
         "note": "把抽象的“方便”写成具体动作。a bus ride 和 a wait 都是名词短语，可以直接作 become 的主语。",
         "transfer": [
-          "A is available on …, so B can become …",
+          "[资源] are available on [设备], so [场景] can become [用途].",
           "手机里有外语播客，上学路上就能练习听力。",
           "English podcasts are available on students’ phones, so the bus ride to school can become a short listening exercise."
         ],
         "short": "碎片学习",
         "part": 2,
         "lead": "前句说学习占用学生大量时间，举个手机学习场景。",
-        "transferRole": "举例说明"
+        "transferRole": "举例说明",
+        "thinking": [
+          "学习是手机阅读的首要目的",
+          "课程资料随身带，坐车排队时能复习",
+          "can 表示可以利用这段时间"
+        ],
+        "pattern": "[资源] are all on [设备], so [场景] can become [用途]."
       }
     ],
     "words": [
@@ -8082,7 +8653,7 @@ const core=course.filter(q=>!q.secondary);
 const supplements=all.filter(q=>q.optional);
 const byId=new Map(all.map(q=>[q.id,q]));
 const storageKey='zhijing.4.1.workbook.v1';
-const state={lastQuestion:{},mode:1,full:false,drafts:{},retries:{},activeRetries:{},done:{},flags:{},review:false};
+const state={lastQuestion:{},mode:2,full:false,drafts:{},retries:{},activeRetries:{},done:{},flags:{},review:false};
 let active=core[0];
 try{
   const data=JSON.parse(localStorage.getItem(storageKey));
@@ -8282,6 +8853,21 @@ function passage(t,q){
   return `<details class="passage"><summary>${t.paras.length===3?'看范文第'+q.part+'段':'看讲义片段'}</summary>${paragraphs}${toggle}</details>`;
 }
 
+function templateHTML(text){
+  return text.replace(/\[([^\]]+)\]/g,'<span class="slot">$1</span>');
+}
+function sketch(g){
+  if(![10,34,35].includes(g))return '';
+  const person=(x,y,col,pose)=>`<g transform="translate(${x} ${y})" stroke="#25483f" stroke-width="3" stroke-linecap="round" fill="none">
+    <circle cy="-24" r="6" fill="#ebc094" stroke-width="1.5"/><path d="M0 -15V0" stroke="${col}" stroke-width="10"/><path d="${pose}"/></g>`;
+  const scenes={
+    10:`<path d="M10 73V32H65V73M25 32V16H55V32M235 73V29H274V73M87 73V32H142V73" stroke="#99ada1" fill="#dbe7dc" stroke-width="2"/><path d="M97 85V46H123V85M175 85V46H208V85" stroke="#477566" fill="none" stroke-width="4"/>${person(111,66,'#ce8053','M-1 -10L-14 -20M2 -10L12 -20M0 1L-9 18M0 1L11 18')}${person(191,66,'#367c68','M0 -10L-16 -19M0 -10L17 -20M0 2L9 16M0 2L-15 13')}`,
+    34:`<g transform="translate(70 13) scale(.52)">${person(32,33,"#284e54","M0 0L-6 21M0 0L7 20")}${person(66,32,"#bd7934","M0 0L-5 18M0 0L7 17")}</g><path d="M0 62Q135 -8 280 62M0 69Q135 -1 280 69" stroke="#a5bfae" fill="none" stroke-width="5"/><path fill="#c77447" d="M26 59Q115 70 217 60L221 43L245 48L229 55L221 73Q133 88 39 74Z"/>${[67,110,153,196].map(x=>person(x,61,'#317a67','M0 -12L14 -5M9 -12L25 25')).join('')}<path d="M6 88H267M35 92H226" stroke="#7db5b3" stroke-width="2"/>`,
+    35:`<path d="M15 85H263" stroke="#a5bfae"/>${person(56,65,'#c67942','M0 -12L-9 -18M0 -12L9 -18M0 1L-5 19M0 1L6 19')}${person(219,56,'#34735e','M0 -10L-26 -5M0 -10L10 -4M0 1L-7 27M0 1L9 27')}<text x="10" y="20">担心同学议论</text><text x="165" y="17">鼓励孩子坚持</text><text x="106" y="64">学戏曲</text>`
+  };
+  return `<figure class="sceneSketch"><svg viewBox="0 0 280 96" role="img" aria-label="${topics[g].context}">${scenes[g]}</svg><figcaption>根据讲义重绘的示意图</figcaption></figure>`;
+}
+
 function practice(){
   const q=current(),t=topics[q.g],list=queue(),position=list.indexOf(q);
   const questions=review||q.optional?list:groupItems(q.ch);
@@ -8293,11 +8879,17 @@ function practice(){
   const free=state.mode===2;
   let marked=q.rewrite||q.en;
   q.hi.forEach(part=>{marked=marked.replace(part,'<mark>'+part+'</mark>')});
+  const syntax=templateHTML(transfer?q.transfer[0]:q.pattern);
+  const labels=q.labels||[null,['看图型','找特点','选句式'],['找特点','具体化','推测性'],['找问题','谁来做','写效果']][q.part];
   const question=transfer?q.transfer[1]:free?q.ask:q.zh;
-  const hints=transfer?`<div id="cues" class="pattern" hidden>${q.transfer[0]}</div>`:
+  const hints=transfer?`<div id="cues" class="pattern" hidden>${syntax}</div>`:
     `<div id="cues" hidden><div class="tags">${q.cues.map(([en,zh],i)=>`<button class="chunk" data-gloss="${i}" lang="en" title="${zh}">${en}</button>`).join('')}</div>
       <div class="gloss" aria-live="polite" hidden id="gloss"></div></div>
-      <ol id="steps" hidden>${q.steps.map(step=>'<li>'+step+'</li>').join('')}</ol>`;
+      <div id="syntax" hidden><div class="formula">${syntax}</div>
+        <details class="how"><summary>分步写</summary><ol>${q.steps.map(step=>'<li>'+step+'</li>').join('')}</ol></details>
+        ${q.bridge?`<details class="how"><summary>连成一段 · 共同原因 → 增速差异 → 具体解释</summary>${[...q.bridge,q.pattern].map(line=>'<p class="formula">'+templateHTML(line)+'</p>').join('')}</details>`:''}
+      </div>
+      <ol id="steps" hidden>${q.thinking.map((step,i)=>'<li><b>'+labels[i]+'</b><span>'+step+'</span></li>').join('')}</ol>`;
   $('view').innerHTML=`
   <article class="paper workbook">
     <div class="workArea">
@@ -8317,12 +8909,14 @@ function practice(){
     ${!transfer&&free?`<div id="background" class="context">${t.context}</div>`:''}
     <p class="prompt" id="prompt">${question}</p>
     <div class="flex practiceTools">
-      <button class="flex" data-panel="cues" aria-expanded="false">${icon('bulb')}${transfer?'句型提示':'搭配提示'}</button>
-      ${transfer?'':`<button class="flex" data-panel="steps" aria-expanded="false">${icon('tree')}分步写</button>`}
-      ${!transfer&&free?'<button data-panel="idea" aria-expanded="false">中文思路</button>':''}
-      ${transfer?'':`<button class="flex dataLink" data-panel="dataPanel" aria-expanded="false">${icon('plot')}${t.tables.length?'题目数据':'画面信息'}</button>`}
+      ${transfer?'<button class="flex" data-panel="cues" aria-expanded="false">核心句型</button>':`
+      <button class="flex" data-panel="steps" aria-expanded="false">${icon('tree')}思路</button>
+      <button class="flex" data-panel="syntax" aria-expanded="false">核心句型</button>
+      <button class="flex" data-panel="cues" aria-expanded="false">${icon('bulb')}搭配</button>
+      ${free?'<button data-panel="idea" aria-expanded="false">看中文</button>':''}
+      <button class="flex dataLink" data-panel="dataPanel" aria-expanded="false">${icon('plot')}${t.tables.length?'图表':'画面'}</button>`}
     </div>
-    ${transfer?'':`<div id="dataPanel" hidden>${tables(t)}</div>`}
+    ${transfer?'':`<div id="dataPanel" hidden>${sketch(q.g)}${tables(t)}</div>`}
     ${!transfer&&free?`<p id="idea" class="context" hidden>${q.zh}</p>`:''}
     ${hints}
     <div class="writing"><textarea id="draft" aria-labelledby="prompt" lang="en" spellcheck="false" autocorrect="off" autocomplete="off" placeholder="在这里写英文，也可以写在纸上…"></textarea>
@@ -8334,7 +8928,7 @@ function practice(){
       <div><div class="line"><h3>${transfer?'仿写参考 · 补充':q.rewrite?'考场写法 · 改写':'知经原句'}</h3>${links(q)}</div>
       <p class="english" lang="en">${transfer?q.transfer[2]:marked}</p>
       </div></div>
-      <div class="explain">${q.transfer?`<p class="pattern" lang="en">${q.transfer[0]}</p>`:''}${transfer?q.en:q.note}</div>
+      <div class="explain"><p class="formula">${syntax}</p>${transfer?'原题例句　'+(q.rewrite||q.en):q.note}</div>
       ${previous?'<details><summary>'+(review?'查看初次作答':'查看最近一次再练')+'</summary><p id="comparison" lang="en" class="english"></p></details>':''}
       ${oldDraft?'<details><summary>旧版给词造句草稿</summary><p id="oldDraft" class="english"></p></details>':''}
       ${!transfer&&q.simple?`<details><summary>换个简单写法 · 补充</summary><p class="english" lang="en">${q.simple}</p></details>`:''}
@@ -8455,10 +9049,11 @@ function framework(){
   const ch=current().ch;
   const points=chapters[ch].slice(1);
   const labels=['描述图表与画面','解释数据与原因','评论与建议'];
+  const paths=['看图型 → 找特点 → 选句式','找特点 → 具体化 → 推测性','找问题 → 谁来做 → 写效果'];
   const items=groupItems(ch);
   $('view').innerHTML=`<article class="paper reference">
     <div class="line"><h2>写作框架</h2><a class="small" href="${lecture}framework-4-${ch+1}" target="_blank" rel="noopener">知经 4.${ch+1} 节末框架 ↗</a></div>
-    ${points.map((text,i)=>`<section><h3>第${i+1}段 · ${labels[i]}</h3><p>${text}</p>
+    ${points.map((text,i)=>`<section><h3>第${i+1}段 · ${labels[i]}</h3><div class="route">${paths[i]}</div><p>${text}</p>
       <div class="partLinks">${items.filter(q=>q.part===i+1).map(q=>`<button data-start="${q.id}">${q.short} · ${q.role} ${icon('right')}</button>`).join('')}</div>
     </section>`).join('')}
   </article>`;
@@ -8503,6 +9098,11 @@ document.addEventListener('click',e=>{
     }
     target.hidden=!target.hidden;
     button.setAttribute('aria-expanded',!target.hidden);
+    if(!target.hidden){
+      const area=target.closest('.workArea');
+      const needed=target.getBoundingClientRect().bottom+58-area.getBoundingClientRect().bottom;
+      if(needed>0)area.scrollTop+=Math.max(0,Math.min(needed,button.getBoundingClientRect().top-area.getBoundingClientRect().top-6));
+    }
   }
   else if(d.gloss!==undefined){
     const info=$('gloss');
