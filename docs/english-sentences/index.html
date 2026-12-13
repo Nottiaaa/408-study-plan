@@ -953,7 +953,13 @@ body.exercise{height:100dvh;min-height:0}
 .ordered .chain .orderLine{border:0;padding:2px 0;grid-template-columns:4.5em minmax(0,1fr)}
 .ordered .formula{margin:2px 0 0;line-height:1.5}
 .ordered details{margin-top:4px}
-.ordered .orderLine:has(details[open]){break-inside:auto}
+.ordered .leaves .orderLine .english{font-size:17px;line-height:1.43;color:#354c46;margin:5px 0 0;grid-column:2;overflow-wrap:anywhere}
+.ordered .orderLine:has(.english){row-gap:0}
+.ordered .chain .orderLine:has(.english){padding-bottom:7px}
+.ordered .chain{break-inside:avoid}
+.ordered .leaves .orderLine .formula{font-size:17px}
+.ordered .leaves .orderLine:has(.formula) .english{border-left:2px solid #b9d4c8;padding-left:10px;margin-top:7px}
+.ordered .leaves .orderLine .orderLabel{color:var(--green);font-weight:600}
 .ordered summary{padding:2px 0;font-size:13px}
 .examplePicker{display:inline-flex;max-width:100%;padding:3px;gap:3px;background:#eef2ec;border-radius:11px;vertical-align:middle;break-inside:avoid}
 .examplePicker button{border:0;border-radius:8px;padding:7px 13px;font-size:14px;font-weight:500;color:#536961;line-height:1.45}
@@ -967,7 +973,10 @@ body.exercise{height:100dvh;min-height:0}
  .ordered .orderHeading{font-size:15px}
  .ordered .orderLine{font-size:14px;grid-template-columns:4em minmax(0,1fr);gap:5px;padding-block:7px}
  .ordered .chain .orderLine{grid-template-columns:4.2em minmax(0,1fr)}
- .ordered .orderLine:has(details[open]){display:block}
+ .ordered .leaves .orderLine .english{grid-column:1/-1;font-size:16px}
+ .ordered .orderLine:has(.formula){display:block}
+ .ordered .orderLine:has(.formula) strong,.ordered .orderLine .orderLabel{display:inline;margin-right:6px}
+ .ordered .leaves .orderLine .formula{font-size:16px}
 
  .ordered .chain{padding:6px 0}
 }
@@ -9888,7 +9897,7 @@ const plans=[
   }
 ];
 function lineCard(label,body,original=''){
- return `<div class="orderLine"><strong>${label}</strong><div>${body}${original?`<details><summary>讲义原句</summary><p class="english" lang="en">${original}</p></details>`:''}</div></div>`;
+ return `<div class="orderLine"><strong>${label}</strong><div>${body}</div>${original?`<p class="english" lang="en">${original}</p>`:''}</div>`;
 }
 function exampleTitle(ch,pic){
  const title=plans[ch].title+' · '+descriptions[ch].type;
@@ -9916,10 +9925,13 @@ function lesson(){
    const sentences=plan.blocks.map((x,i)=>{
     const [tag,feature,cause,detail,syntax,expand,nums]=x;
     const number=nums.length===1?'第 '+(nums[0]+1)+' 句':'第 '+(nums[0]+1)+'–'+(nums.at(-1)+1)+' 句';
-    return `<section class="chain"><h3>${tag}<small>${number}</small></h3>${method?
-       lineCard('要解释',feature)+lineCard('原因',cause)+lineCard('展开',detail):
-       lineCard(expand?'先说原因':'合成一句',`<div class="formula">${templateHTML(syntax)}</div>`)+(expand?lineCard('具体展开',`<div class="formula">${templateHTML(expand)}</div>`):'')}
-       <details><summary>对照${number}</summary><p class="english" lang="en">${nums.map(n=>lines[n]).join(' ')}</p></details></section>`;
+    const split=ch===0&&i===0?2:1;
+    const first=nums.slice(0,split).map(n=>lines[n]).join(' ');
+    const rest=nums.slice(split).map(n=>lines[n]).join(' ');
+    const row=(label,idea,pattern,example)=>lineCard(label,method?idea:`<div class="formula">${templateHTML(pattern)}</div>`,example);
+    return `<section class="chain"><h3>${tag}<small>${number}</small></h3>${method?lineCard('要解释',feature):''}
+      ${row(expand?'原因':'合成一句',expand?cause:cause+'。'+detail,syntax,first)}
+      ${expand?row('展开',detail,expand,rest):''}</section>`;
    });
    body=`<div class="orderHeading">${plan.title} · ${plan.kind}</div>
     <p class="orderLead">${plan.question}</p>
@@ -9932,20 +9944,45 @@ function lesson(){
     <div class="partLinks">${[[6,'一个特点 · 一个主因'],[3,'一个特点 · 两个原因'],[4,'两个特点 · 各自解释']].map(([n,title])=>`<button data-example="${n}">${title} · ${guide[n][0]}</button>`).join('')}</div></details>`;
  }
  $('view').innerHTML=`<article class="paper reference lessonCard ordered"><div class="line"><h2>${partLabel(p)}</h2>${cta}</div>${body}
-   <details><summary>看${name}完整第${p}段</summary><p class="english" lang="en">${source}</p></details></article>`;
+   </article>`;
 }
 
+const commentPairs=[
+ [
+ ['作评价','机器人要获得广泛认可，安全必须放在第一位。','In my view, if [事物] are to be widely accepted, [条件] must come first.'],
+ ['提措施','厂家严格测试，行业明确标准。','[主体] should [行动], and [标准] should be set for [行业].'],
+ ['定边界','机器人只能补充家人的照护和陪伴。','[人群] should see [事物] as a supplement to, rather than a substitute for, [对象].']
+ ],[
+ ['作评价','独自锻炼适合很多人，无需强求集体锻炼。','[做法] suits many people, so there is no need to [行动].'],
+ ['补充需求','有些人结伴更容易坚持。','However, [人群] find it easier to [行动] with company.'],
+ ['提措施','为这些居民组织定期散步，呼应全民健身。','For them, [主体] could [措施], which is in line with [政策].']
+ ],[
+ ['说好处','肯定生活改善，用夏天纳凉说明。','In my view, this is a welcome change: [具体好处].'],
+ ['说代价','空调增多也可能增加用电量。','However, [变化] may also mean [具体代价].'],
+ ['措施与效果','选择节能机型、以旧换新，控制用电增幅。','[主体] could therefore [措施一], and [政策] can help them [措施二], so that [效果].']
+ ],[
+ ['说好处','村民购物更便利，农户多了销路。','This change is good news for [人群一], who [好处一], and for [人群二], who [好处二].'],
+ ['点意义','把村里的配送改善与乡村振兴联系起来。','[具体改善] is one concrete part of [发展目标].'],
+ ['问题与措施','包裹增多带来包装浪费，建议在取件点回收纸箱。','However, [变化] mean [问题], so [主体] could [措施].']
+ ],[
+ ['作评价','从知识和技能的收获判断，课程基本达成目标。','As a form of [教育类型], [课程] seems to achieve its main aim, since [依据].'],
+ ['点短板','合作是短板，而几乎每份工作都需要合作。','Its weak point is [问题], which matters in [场景].'],
+ ['措施与效果','让学生分工做饭，在实践中学会配合。','[主体] could [措施], such as [具体例子], so that [效果].']
+ ],[
+ ['说好处','更多人能亲眼了解历史，因此值得肯定。','This trend is encouraging, because [具体好处].'],
+ ['说隐忧','热门场馆在假日可能拥挤。','However, [场所] may become [问题] on [时间].'],
+ ['措施与效果','预约和夜间开放，改善参观体验。','[主体] could [措施一] and [措施二], so that [人群] can [收获].']
+ ],[
+ ['作评价','肯定手机阅读，依据是学习用途占首位。','On the whole, these figures are encouraging: for [人群], [事物] is first of all [主要用途].'],
+ ['提措施','顺应学习需求，高校可增加在线课程资料。','[主体] could build on this by [动名词短语].'],
+ ['补充措施','针对获取信息的学生，补充核实信息来源的训练。','They could also teach [人群] to [技能], since [数据依据].']
+ ]
+];
 function commentLesson(){
- const {part:p,ch}=active,m=models[ch],a=guide[ch],isMethod=section===3;
- const rows=['作评价','说影响','提措施','写效果'].map((name,i)=>[name,a[i+3]]);
- const focus='先判断这个变化对谁有何影响，再决定要不要提建议。写措施时交代谁来做、怎么做、能改善什么。';
- $('view').innerHTML=`<article class="paper reference lessonCard"><div class="line"><h2>${partLabel(p)}</h2>${pager(isMethod?4:0,isMethod?'看句型':'去造句')}</div>
- ${isMethod?`<p class="focus">${routes[p]}</p><p>${focus}</p><div class="caseTitle">4.${ch+1}　${a[0]}</div><p class="caseInfo">${m.context}</p>
- ${rows.map(([k,v],i)=>`<div class="lessonRow"><strong>${i+1}　${k}</strong><span>${v}</span></div>`).join('')}
- ${p===3?'<p class="small">四步可以合并成两三句。评价已经说清时，可以直接收尾。</p>':''}`:
- `<p class="small">黄色部分换成题目里的内容。以下句型按讲义归纳。</p>${patterns[p].map(([k,v])=>`<div class="lessonRow"><strong>${k}</strong><div class="formula">${templateHTML(v)}</div></div>`).join('')}`}
- <details><summary>看${a[0]}范文第${p}段</summary><p class="english" lang="en">${m.paras[p-1]}</p></details>
-</article>`;
+ const {ch}=active,method=section===3,rows=commentPairs[ch],lines=models[ch].paras[2].split(/(?<=[.!?])\s+(?=[A-Z])/);
+ $('view').innerHTML=`<article class="paper reference lessonCard ordered"><div class="line"><h2>${partLabel(3)}</h2>${pager(method?4:0,method?'看句型':'去造句')}</div>
+ <div class="orderHeading">${guide[ch][0]}</div><p class="orderLead">${rows.map(r=>r[0]).join(' → ')}</p>
+ ${rows.map(([label,idea,syntax],i)=>lineCard('第'+(i+1)+'句',`<div class="orderLabel">${label}</div>`+(method?idea:`<div class="formula">${templateHTML(syntax)}</div>`),lines[i])).join('')}</article>`;
 }
 let scene=state.scene??null;
 function composition(){
