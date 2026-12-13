@@ -706,6 +706,68 @@ nav button{font-weight:650}
  .how{margin:0}
  .how summary{font-size:13px}
 }
+.exercise nav button{gap:5px;font-weight:600;white-space:nowrap}
+nav button span{font-size:12px;font-weight:450}
+#scope .pathNav,#scope .resNav,#range{display:flex;align-items:center;gap:5px}
+#scope .pathNav{background:#e8eee7;border-radius:9px;padding:4px}
+.pathNav button,.resNav button,#range button{font-size:14px;color:#52685d;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.pathNav i{font:italic 14px Georgia;margin-right:6px}
+.pathNav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #25483816;color:var(--green);font-weight:650}
+.resNav button[aria-pressed=true],#range button[aria-pressed=true]{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:5px}
+#range{margin:0 0 7px;gap:14px}
+#range button{font-size:13px;padding:3px 0 6px}
+#quick{margin-bottom:9px}
+#quick button:only-child{grid-column:1/-1}
+.lessonCard .caseTitle{margin:18px 0 5px;font-weight:650;font-size:18px}
+.lessonCard .caseInfo{font-size:14px;color:#586c64}
+.lessonCard .lessonRow{display:grid;grid-template-columns:7em 1fr;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--rule)}
+.lessonRow strong,.longWrite b{color:var(--green);font-size:14px}
+.lessonCard .formula{margin:0}
+.lessonCard .lessonLinks{display:flex;gap:12px;flex-wrap:wrap}
+.lessonCard>.line button,.longWrite .actions button{margin:0}
+.longWrite .taskLine{margin:12px 0;font-weight:600}
+.longWrite textarea{height:clamp(135px,24dvh,380px)}
+.longWrite .partLinks{margin:10px 0}
+.longWrite .partLinks [aria-pressed=true]{color:white;background:var(--green)}
+#longAnswer .english{white-space:pre-wrap}
+#outlineBtn{color:var(--green);font-size:14px}
+#outline{margin-top:8px}
+#longAnswer h3{margin:10px 0 5px}
+@media(min-width:761px) and (max-height:799px){
+ .exercise nav{gap:12px}
+ .exercise nav button{font-size:14px}
+ .exercise nav button span{display:none}
+}
+@media(max-width:970px){
+ .pathNav button,.resNav button{padding:6px 7px}
+ .pathNav i{display:none}
+}
+@media(max-width:760px){
+ .exercise nav{justify-content:space-between;gap:0}
+ .exercise nav button{font-size:14px;gap:3px}
+ .exercise nav button span{font-size:11px}
+ .exercise #scope:not(:empty){gap:3px}
+ #scope .pathNav,#scope .resNav{gap:0}
+ .pathNav button,.resNav button{font-size:13px;padding:7px clamp(5px,1.95vw,11px)}
+ #range{margin-bottom:5px}
+ #range button{padding-block:1px 5px}
+ .lessonCard .lessonRow{grid-template-columns:5.6em 1fr;gap:6px;padding:10px 0;font-size:14px}
+ .lessonCard .line h2,.longWrite h2{font-size:17px}
+ .lessonCard>.line button{font-size:13px;padding:6px 9px}
+ .lessonCard .caseTitle{margin:10px 0 3px}
+ .lessonCard .lessonRow:has(.formula){display:block}
+ .exercise #quick[data-size="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .exercise #quick[data-size="5"] button{font-size:12px}
+}
+@media(max-width:350px){
+ .exercise nav button span{display:none}
+ .pathNav button,.resNav button{padding-inline:5px}
+}
+#steps .focusLegend{display:block;font-size:12px;color:#5a6d62}
+#steps:has(.focusStep) li:not(.focusStep) b{color:#66796e;font-weight:400}
+#steps .focusStep span{font-weight:600;color:#135743}
+#steps .focusStep b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.lessonCard .lessonLinks button:first-child{display:none}.lessonCard .lessonLinks button{margin:0}}
 </style>
 </head>
 <body class="exercise">
@@ -719,12 +781,13 @@ nav button{font-weight:650}
 <nav aria-label="学习内容"></nav>
 </div></div>
 <main class="wrap">
-<aside><div class="line"><h2 id="sideTitle">第四章专题</h2><span class="fine" id="count"></span></div>
+<aside><div class="line"><h2 id="sideTitle">写作专题</h2><span class="fine" id="count"></span></div>
 <progress aria-label="已掌握题数" id="progress"></progress><div id="menu"></div></aside>
 <div id="surface">
 <div id="mobile" role="group" aria-label="选择专题"></div>
 <p id="warning" hidden>浏览器无法保存进度，本次练习仍可继续。</p>
 <div id="scope"></div>
+<div id="range" hidden></div>
 <div id="quick" role="group" aria-label="本专题选题" hidden></div>
 <div id="view"></div>
 </div>
@@ -878,11 +941,23 @@ const topics=[
         "part": 3,
         "lead": "已分析独居原因，结尾回应无人及时发现的风险。",
         "thinking": [
-          "独居老人跌倒难被发现",
+          "独居安全值得关注",
+          "老人摔倒后可能无人发现",
           "社区人员定期探访",
           "让老人及时得到帮助"
         ],
-        "pattern": "Because [风险], [主体] could [措施], so that [效果]."
+        "pattern": "Because [风险], [主体] could [措施], so that [效果].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          1,
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -1201,11 +1276,22 @@ const topics=[
         "part": 3,
         "lead": "上段分析了日间照护中心给家庭带来的好处。",
         "thinking": [
-          "家附近缺少照护服务",
-          "社区增设日间照护中心",
-          "让更多家庭就近获得帮助"
+          "就近照护值得推广",
+          "家离中心太远，服务就难用上",
+          "更多社区增设日间照护中心",
+          "让更多家庭在附近得到帮助"
         ],
-        "pattern": "[主体] could [措施], so that [服务] is within reach of [人群]."
+        "pattern": "[主体] could [措施], so that [服务] is within reach of [人群].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -1561,11 +1647,22 @@ const topics=[
         "lead": "上段指出手机操作复杂且字体太小。",
         "transferRole": "提出建议",
         "thinking": [
-          "老人需要独立操作手机",
-          "开发者提供大字、少步骤的模式",
-          "让老人不必总向别人求助"
+          "手机设计应照顾老人",
+          "字小、步骤多，老人难以独立操作",
+          "开发者提供大字、少步骤的简洁模式",
+          "让老人能自己完成操作"
         ],
-        "pattern": "[主体] could offer [方案] with [特点], so that [效果]."
+        "pattern": "[主体] could offer [方案] with [特点], so that [效果].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -1875,11 +1972,22 @@ const topics=[
         "part": 3,
         "lead": "上段写旅行社推出慢节奏旅游线路。",
         "thinking": [
-          "老年游客需要合适的服务",
-          "行程宽松，价格透明",
-          "保护游客利益"
+          "老年旅游服务应当公平",
+          "赶行程和收费不透明会给老人带来负担",
+          "旅行社放慢节奏，标明价格",
+          "保障老年游客的权益"
         ],
-        "pattern": "As [趋势], [服务] should come with [条件], so that [效果]."
+        "pattern": "As [趋势], [服务] should come with [条件], so that [效果].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -2550,15 +2658,20 @@ const topics=[
         "part": 3,
         "lead": "上段已举出机器人漏报跌倒的风险。",
         "thinking": [
-          "安全是首要顾虑",
-          "明确安全优先",
-          "把安全与广泛接受联系起来"
+          "安全应当优先",
+          "照护出错可能危及老人",
+          "厂家在推广前充分测试",
+          "让更多家庭放心接受机器人"
         ],
         "pattern": "In my view, if [事物] are to be [目标], [条件] must come first.",
         "labels": [
-          "找顾虑",
-          "表明立场",
-          "说明条件"
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          0
         ]
       },
       {
@@ -2602,11 +2715,21 @@ const topics=[
         "part": 3,
         "lead": "前句提出安全第一，接着写谁应采取什么行动。",
         "thinking": [
-          "照护设备存在风险",
-          "厂家测试，行业制定标准",
-          "让安全要求能被执行"
+          "安全不能只靠承诺",
+          "机器故障会给老人带来危险",
+          "厂家严格测试，行业制定明确标准",
+          "让安全要求可以检查和执行"
         ],
-        "pattern": "[主体] should carry out [措施], and [标准] should be set for [行业]."
+        "pattern": "[主体] should carry out [措施], and [标准] should be set for [行业].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2
+        ]
       },
       {
         "role": "界定作用",
@@ -2650,15 +2773,20 @@ const topics=[
         "part": 3,
         "lead": "已写企业和行业的责任，最后回到家庭。",
         "thinking": [
-          "老人也需要家人陪伴",
-          "明确家庭与设备各自的作用",
-          "避免机器取代亲情"
+          "机器人只能补充家庭照护",
+          "老人除了日常照护也需要亲人陪伴",
+          "家人用设备协助照看，自己继续探望",
+          "避免把陪伴完全交给机器"
         ],
         "pattern": "[主体] should see [事物] as a supplement to, rather than a substitute for, [对象].",
         "labels": [
-          "看需求",
-          "分清作用",
-          "表明立场"
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          0
         ]
       }
     ],
@@ -3399,11 +3527,22 @@ const topics=[
         "part": 3,
         "lead": "上段提出操场不对外开放可能限制居民锻炼。",
         "thinking": [
-          "附近居民缺场地",
-          "学校在晚间和周末开放操场",
-          "回应全民健身对场地的需求"
+          "闲置场地可以更好利用",
+          "学校附近的居民缺少锻炼空间",
+          "学校在晚间和周末向居民开放操场",
+          "让居民就近锻炼"
         ],
-        "pattern": "[主体] could open [场地] to [人群], which is also what [政策] encourages."
+        "pattern": "[主体] could open [场地] to [人群], which is also what [政策] encourages.",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -3578,11 +3717,21 @@ const topics=[
         "part": 3,
         "lead": "上段介绍了家门口的健身设施，接着谈维护和覆盖。",
         "thinking": [
-          "老旧小区也需要健身设施",
-          "市里维护设备并照顾老小区",
-          "让新增设施持续可用"
+          "健身设施要长期可用",
+          "设备损坏或分布不均会影响老小区居民",
+          "市里维护设备并补足老小区的设施",
+          "让更多居民在家附近锻炼"
         ],
-        "pattern": "[主体] could keep [设施] in good repair and make sure that [对象] are not left out."
+        "pattern": "[主体] could keep [设施] in good repair and make sure that [对象] are not left out.",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2
+        ]
       }
     ],
     "words": [
@@ -4322,11 +4471,22 @@ const topics=[
         "part": 3,
         "lead": "上段写春节送礼给一些家庭带来经济压力。",
         "thinking": [
-          "送礼给家庭带来负担",
-          "挑选有心意的礼物",
-          "把节日重心放在团聚上"
+          "过节送礼不应成为负担",
+          "礼物太贵会给部分家庭带来压力",
+          "选择有心意的礼物，不攀比价格",
+          "把重心放回家人团聚"
         ],
-        "pattern": "[人群] could choose [品质] rather than [品质] presents, so that [效果]."
+        "pattern": "[人群] could choose [品质] rather than [品质] presents, so that [效果].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -5428,11 +5588,22 @@ const topics=[
         "lead": "游客投诉停车难、公厕不足。写出县里能采取的两项措施。",
         "transferRole": "提出建议",
         "thinking": [
-          "旅客停车难、公厕少",
-          "县里增设停车位、增建公厕",
-          "分别解决投诉最多的两个问题"
+          "两项主要投诉值得优先解决",
+          "停车难、公厕少会让游客不愿再来",
+          "县里周末加开停车位，增建公厕",
+          "逐项解决最常见的两类投诉"
         ],
-        "pattern": "[主体] could [措施一] and [措施二], which would address [问题]."
+        "pattern": "[主体] could [措施一] and [措施二], which would address [问题].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       },
       {
         "id": "c4-4-1",
@@ -5473,15 +5644,20 @@ const topics=[
         "part": 3,
         "lead": "前句已写增设车位和公厕。结尾说明游客回访对村民有什么好处。",
         "thinking": [
-          "民宿经营者依靠回头客",
-          "把改善体验和再次到访联系起来",
-          "说明客流如何转化为长期收入"
+          "游客体验也关系村民收入",
+          "回头客少，民宿经营者的收入就难稳定",
+          "改善停车和公厕等配套设施",
+          "让游客愿意再来，村民有持续收入"
         ],
         "pattern": "If [条件], [产业] can become a steady source of income for [人群].",
         "labels": [
-          "看对象",
-          "找联系",
-          "说明收益"
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          3
         ]
       }
     ],
@@ -6114,15 +6290,21 @@ const topics=[
         "transferPart": 3,
         "transferRole": "评价影响",
         "thinking": [
-          "近四分之一的学生不做家务",
-          "说明他们缺少哪些练习机会",
-          "点出长大后独立生活的风险"
+          "近四分之一的学生不做家务，值得担忧",
+          "缺少练习可能影响长大后独立生活",
+          "父母给孩子安排一项固定家务",
+          "让孩子在日常生活中练习自理"
         ],
         "pattern": "It is worrying that [现象], because [人群] may grow up without [能力].",
         "labels": [
-          "指出问题",
-          "联系生活",
-          "评价影响"
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          0,
+          1
         ]
       }
     ],
@@ -6230,11 +6412,22 @@ const topics=[
         "lead": "上段分析了毕业生为什么希望获得实习机会。",
         "transferRole": "提出建议",
         "thinking": [
-          "毕业生最需要实习机会",
-          "校企合作提供岗位",
-          "让学生毕业前体验职场"
+          "学校应优先回应实习需求",
+          "学生希望在毕业前接触真实工作",
+          "学校与本地企业合作增加实习岗位",
+          "让学生提前了解职场"
         ],
-        "pattern": "[学校] could work with [机构] to [措施], so that [学生] can [收获]."
+        "pattern": "[学校] could work with [机构] to [措施], so that [学生] can [收获].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       },
       {
         "id": "c5-4-1",
@@ -6501,11 +6694,22 @@ const topics=[
         "part": 3,
         "lead": "上段指出任务多由个人完成，学生缺少合作机会。",
         "thinking": [
-          "学生合作练习少",
-          "教师安排分工明确的小组活动",
-          "通过共同做饭学会合作"
+          "劳动课有收获，但合作练习不足",
+          "仅 32.6% 的学生说合作能力提高了",
+          "教师安排分工明确的小组任务，如合作做饭",
+          "让学生在完成任务时学会配合"
         ],
-        "pattern": "[主体] could design [活动], such as [动名词短语], so that [效果]."
+        "pattern": "[主体] could design [活动], such as [动名词短语], so that [效果].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -6711,11 +6915,23 @@ const topics=[
         "part": 3,
         "lead": "上段解释了短视频为何受欢迎，结尾引向亲手实践。",
         "thinking": [
-          "看过视频不等于学会手艺",
-          "学校和博物馆邀请学生参加工作坊",
-          "把兴趣变成亲身实践"
+          "短视频能激发兴趣，但难以教会手艺",
+          "只看视频的学生缺少动手机会",
+          "学校和博物馆通过视频邀请学生参加工作坊",
+          "把观看变成亲手实践"
         ],
-        "pattern": "[媒介] can [好处] but rarely [局限], so [主体] could [措施]."
+        "pattern": "[媒介] can [好处] but rarely [局限], so [主体] could [措施].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          0,
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -6898,11 +7114,22 @@ const topics=[
         "part": 3,
         "lead": "上段指出学艺耗时长、初期收入低。",
         "thinking": [
-          "学徒难以维持生活",
-          "政府发补贴，网店帮助销售",
-          "让年轻人靠手艺谋生"
+          "传承手艺要考虑学徒的生计",
+          "学习周期长、初期收入低，年轻人很难坚持",
+          "政府发放生活补贴，网店帮助销售作品",
+          "让年轻人能靠手艺谋生"
         ],
-        "pattern": "[主体一] could [措施一], and [主体二] could [措施二], so that [效果]."
+        "pattern": "[主体一] could [措施一], and [主体二] could [措施二], so that [效果].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -7322,11 +7549,22 @@ const topics=[
         "part": 3,
         "lead": "前句提到热门博物馆节假日可能拥挤。",
         "thinking": [
-          "节假日博物馆拥挤",
-          "预约分流，延长开放时间",
-          "让游客更舒适地看展"
+          "参观增长是好事，也要关注拥挤",
+          "假日客流集中，影响参观体验",
+          "博物馆开放网上预约并延长开放时间",
+          "分散客流，让游客舒适看展"
         ],
-        "pattern": "[机构] could [措施一] and [措施二], so that [人群] can [收益]."
+        "pattern": "[机构] could [措施一] and [措施二], so that [人群] can [收益].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       },
       {
         "id": "c6-5-1",
@@ -7867,11 +8105,22 @@ const topics=[
         "lead": "上段讨论了 AI 辅助学习和代写的区别。",
         "transferRole": "提出建议",
         "thinking": [
-          "学生难判断允许哪些用途",
-          "高校公布明确的使用规则",
-          "让学生清楚界限"
+          "学校应明确 AI 使用边界",
+          "规则不清时，学生难判断哪些用途合规",
+          "高校公布允许的具体用途",
+          "学生可以照规则操作，无需猜测"
         ],
-        "pattern": "[机构] could publish clear rules on which [事物] are allowed, so that [效果]."
+        "pattern": "[机构] could publish clear rules on which [事物] are allowed, so that [效果].",
+        "labels": [
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          2,
+          3
+        ]
       }
     ],
     "words": [
@@ -8017,15 +8266,20 @@ const topics=[
         "lead": "上段已解释线下复课后仍有人选择网课的原因。",
         "transferRole": "评价作用",
         "thinking": [
-          "复课后网课仍有价值",
-          "界定线上和课堂教学的关系",
-          "点明它能补充课堂，无法取代课堂"
+          "网课能补充课堂教学",
+          "录像便于回放，但不能替代全部课堂体验",
+          "学校保留重点课程录像",
+          "让学生按自己的进度复习"
         ],
         "pattern": "[事物] seems to work as a supplement to [对象] rather than a replacement.",
         "labels": [
-          "看现象",
-          "分清作用",
-          "表明立场"
+          "作评价",
+          "说影响",
+          "提措施",
+          "写效果"
+        ],
+        "focusStep": [
+          0
         ]
       },
       {
@@ -8646,7 +8900,7 @@ const $=id=>document.getElementById(id);
 const lecture=(location.protocol==='file:'?'知经考研英语例句与写作逻辑.html':'https://nottiaaa.github.io/408-study-plan/english-writing/')+'#';
 
 $('logo').innerHTML=icon('book');
-const sections=['造句练习','主题词与搭配','写作框架'];
+
 const all=topics.flatMap((t,g)=>t.items.map((q,j)=>({...q,g,j,ch:t.ch})));
 const course=all.filter(q=>!q.optional);
 const core=course.filter(q=>!q.secondary);
@@ -8654,7 +8908,7 @@ const supplements=all.filter(q=>q.optional);
 const byId=new Map(all.map(q=>[q.id,q]));
 const storageKey='zhijing.4.1.workbook.v1';
 const state={lastQuestion:{},mode:2,full:false,drafts:{},retries:{},activeRetries:{},done:{},flags:{},review:false};
-let active=core[0];
+let active=byId.get('c5-5-2');
 try{
   const data=JSON.parse(localStorage.getItem(storageKey));
   if(data&&[0,1,2].includes(data.mode)){
@@ -8666,27 +8920,134 @@ try{
     }
   }
 }catch{$('warning').hidden=false}
-let section=0,cover=false,transfer=false;
+let section=[0,1,2,3,4,5,6].includes(state.section)?state.section:(state.questionId||state.index!=null?0:3),cover=false,transfer=false;
+const models=topics.filter(t=>t.paras.length===3);
+const parts=['','描述','分析','评论','整篇'];
+const routes=['','看图型 → 找特点 → 选句式','找特点 → 具体化 → 推测性','作评价 → 说影响 → 提措施 → 写效果'];
+const guide=[
+ ['养老机器人','先合并两类接受者，再比较安全、价格和便利。','家庭需要帮手，但照护失误会有什么后果？','安全优先','老人跌倒时，漏报可能延误救助。','厂家严格测试，行业明确标准。','让家属放心使用，同时保留家人的照护和陪伴。'],
+ ['居民锻炼方式','先写最常见的两项，再概括不足四分之一的两项。','比较一个人锻炼和集体活动的时间、场地及组织要求。','尊重个人选择','独自锻炼方便，有些人却需要同伴才能坚持。','社区为想结伴的人组织定期散步。','让需要陪伴的人更容易坚持，不强求所有人参加。'],
+ ['家电拥有量','写明每百户台数，先写三项都增长，再突出空调接近翻倍。','收入提高能解释三项普涨。再比较各类家电一户需要几台。','肯定生活改善','夏天纳凉更容易，但空调多了也会增加耗电。','家庭选择节能机型，以旧换新项目帮助淘汰耗电旧机。','在改善舒适度的同时，控制用电增幅。'],
+ ['农村快递','从全国总量转到农村增速，再对比农村和其他地区的增量。','网购能解释普涨。农村配送覆盖扩大后，哪些包裹进村，哪些包裹出村？','肯定双向便利','村民买日用品更容易，农户多了销路，但包装垃圾增多。','快递公司在村里的取件点回收纸箱。','减少新增包裹带来的包装浪费。'],
+ ['劳动实践','先报知识和技能的高比例，再点出合作能力只有 32.6%。','哪些任务需要亲手完成？为什么学生能掌握技能，却很少练到合作？','肯定收获，指出短板','知识和技能都有提升，但工作中常用的合作能力提升较少。','教师设计有明确分工的小组任务，例如合作做饭。','让每个学生在完成任务时练习配合。'],
+ ['博物馆参观','分别写场馆数和参观人次，比较增长百分比。','公共投入影响场馆数量。展览内容和家庭出游怎样影响参观人次？','肯定参观增加','更多人能亲眼了解历史，热门场馆却可能在假日拥挤。','博物馆实行网上预约并延长开放时间。','分散客流，让游客更舒适地看展。'],
+ ['手机阅读','写学习遥遥领先，再写第二、三名相差很小。','手机随身携带能解释阅读方便。再举一个学生利用零碎时间学习的场景。','肯定学习用途','学习占首位，另有 17% 的学生主要用手机获取信息。','高校增加在线课程资料，并教学生核实信息来源。','既方便学习，也帮助学生判断信息是否可靠。']
+];
+const patterns=[null,[
+ ['引出图表','The chart shows [统计对象] from [起点] to [终点].'],
+ ['比较数据','[甲] and [乙] accounted for [比例一] and [比例二] respectively.'],
+ ['描述变化','[指标] rose from [起点] to [终点], an increase of [增幅].'],
+ ['对照画面','In the picture, [人物] are [动作], while [另一组人物] [动作].'],
+ ['图文结合','The bar chart puts this scene in a wider context: [数据变化].']
+],[
+ ['解释共同趋势','[原因] may help explain why [共同变化].'],
+ ['突出差异','[原因] may explain [总体变化], but not why [特殊变化].'],
+ ['给出具体原因','One likely reason is that [具体的人做了什么].'],
+ ['回扣数据','[具体条件], which may explain why [图中现象].']
+],[
+ ['肯定变化','This trend is encouraging, because [谁得到什么好处].'],
+ ['说明受益者','This change is good news for [人群], who [具体收获].'],
+ ['指出隐忧','However, [变化] may also mean [具体代价].'],
+ ['点出短板','Its weak point is [问题], which matters in [场景].'],
+ ['建议和效果','[行动者] could [措施], so that [受益者] can [具体收获].'],
+ ['界定作用','[人群] should see [事物] as a supplement to, rather than a substitute for, [对象].']
+]];
+const extraScenes=[
+ {ch:1,g:10,title:'公园 · 图文',anchor:'lesson-model-22-406',scene:'居民在“市民健身区”横幅下锻炼。男孩说家附近新建的小公园真不错。结合表格描述两幅图。',answer:'In the picture, people are exercising in a small park under a banner reading “Citizens’ Fitness Zone,” and a boy says, “The new little park near my home is really nice!” The bar chart puts this scene in a wider context: the number of parks in a certain city rose from 406 in 2020 to 532 in 2021 and 670 in 2022, an increase of about 65% in two years.'},
+ {ch:5,g:34,title:'龙舟 · 场景',anchor:'source-23-944',scene:'拱桥前两艘龙舟竞赛，桥上和岸边的观众欢呼，两位老人感叹村里的龙舟赛越来越热闹。写出同时发生的动作和对话。',answer:'In the picture, two dragon boats are racing on a river in front of an arched bridge, while crowds of people cheer on the bridge and along the bank. Watching from the riverside, two elderly villagers smile and say, “How wonderful! Our village’s dragon boat race is getting livelier and livelier.”'},
+ {ch:5,g:35,title:'戏曲 · 对话',anchor:'source-23-832',scene:'穿戏服的孩子告诉爸爸，许多同学觉得学戏没趣。爸爸反问孩子自己是否喜欢，并说喜欢就够了。写出画面和对话。',answer:'In the picture, a child dressed in an opera costume is talking with a man. “Dad,” the child says, “many of my classmates think learning opera is no fun.” The father replies, “Don’t you like it yourself? Then that’s enough.”'}
+];
+function startSection(n){
+  section=n;transfer=false;review=false;if(active.secondary)state.full=true;save();render();
+}
+function changePart(p,ch=active.ch,n=p===4?6:3){
+  if(p===4){startSection(6);return}
+  review=false;section=n;transfer=false;
+  const choices=bank(p,ch);
+  const remembered=state.lastQuestion[(state.full?'all:':'core:')+p+':'+ch];
+  const subset=state.full?choices:choices.filter(q=>!q.secondary);
+  const list=subset.length?subset:choices;
+  const next=list.find(q=>q===active)||list.find(q=>q.id===remembered)||list.find(q=>!state.done[q.id])||list[0];
+  active=next;
+  if(next.secondary)state.full=true;
+  rememberQuestion();save();render();
+}
+function bank(p,ch){
+  const inScope=q=>q.part===p&&q.ch===ch;
+  const base=course.filter(inScope);
+  return base.length?base:supplements.filter(inScope);
+}
+function partLabel(p){return p===4?'整篇实战':'第'+p+'段 · '+parts[p]}
+function stepBar(){
+ const steps=section===6?[[6,'整篇实战']]:[[3,'方法'],[4,'句型'],[0,'造句'],[5,'整段']];
+ return '<div class="pathNav">'+steps.map(([n,l],i)=>`<button data-section="${n}" aria-pressed="${section===n}">${steps.length>1?'<i>'+(i+1)+'</i>':''}${l}</button>`).join('')+'</div><div class="resNav"><button data-section="1" aria-pressed="'+(section===1)+'">词表</button><button data-section="2" aria-pressed="'+(section===2)+'">框架</button></div>';
+}
+function pager(n,label){return `<button class="button primary" data-section="${n}">${label} ${icon('right')}</button>`}
+function lesson(){
+ const {part:p,ch}=active,m=models[ch],a=guide[ch],isMethod=section===3;
+ const rows=p===3?['作评价','说影响','提措施','写效果'].map((name,i)=>[name,a[i+3]]):p===1?[
+ ['看图型',m.caption+'。先交代调查对象或统计单位。'],['找特点',a[1]],['选句式','先概括，再用关键数字证明。画面题先写人物动作和对话，图文题再接数据。']]:
+ [['找特点',a[1]],['具体化',a[2]],['推测性','图上能读出的事实直接写。解释图外原因，用 may、probably 或 One likely reason is that，别把推测当成事实。']];
+ const focus=p===3?'先判断这个变化对谁有何影响，再决定要不要提建议。写措施时交代谁来做、怎么做、能改善什么。':p===2?'先解释共同现象，再找能解释差异的具体条件。推测语气直接放在原因句中。':'图表先看统计口径和差异，图画先看人物、动作和对话。图文结合时用图表补充画面的背景。';
+ $('view').innerHTML=`<article class="paper reference lessonCard"><div class="line"><h2>${partLabel(p)}</h2>${pager(isMethod?4:0,isMethod?'看句型':'去造句')}</div>
+ ${isMethod?`<p class="focus">${routes[p]}</p><p>${focus}</p><div class="caseTitle">4.${ch+1}　${a[0]}</div><p class="caseInfo">${m.context}</p>
+ ${rows.map(([k,v],i)=>`<div class="lessonRow"><strong>${i+1}　${k}</strong><span>${v}</span></div>`).join('')}
+ ${p===3?'<p class="small">四步可以合并成两三句。评价已经说清时，可以直接收尾。</p>':''}`:
+ `<p class="small">黄色部分换成题目里的内容。以下句型按讲义归纳。</p>${patterns[p].map(([k,v])=>`<div class="lessonRow"><strong>${k}</strong><div class="formula">${templateHTML(v)}</div></div>`).join('')}`}
+ <details><summary>看${a[0]}范文第${p}段</summary><p class="english" lang="en">${m.paras[p-1]}</p></details>
+ <div class="lessonLinks">${pager(isMethod?4:0,isMethod?'看核心句型':'开始造句')}<button class="button" data-section="5">写这一段</button></div></article>`;
+}
+let scene=state.scene??null;
+function composition(){
+ const {part:p,ch}=active,m=models[ch],whole=section===6,a=guide[ch];
+ const options=!whole&&p===1?extraScenes.filter(x=>x.ch===ch):[];
+ const pic=options.find(x=>x.g===scene);
+ const key=whole?'essay:'+ch:'part:'+ch+':'+p+':'+(pic?pic.g:'main');
+ const title=whole?'整篇实战':partLabel(p);
+ const task=whole?'根据图表写一篇完整短文。描述主要特点，解释原因，并作评论。':pic?pic.scene:['','用一段话描述图表，突出最重要的差异。','解释图表的主要特点，给出具体原因。','评价图中现象，说明它对谁有何影响，写出有针对性的建议。'][p];
+ const reference=whole?m.paras:[pic?pic.answer:m.paras[p-1]];
+ $('view').innerHTML=`<article class="paper workbook longWrite"><div class="workArea"><div class="line"><h2>${title}</h2><span class="fine">${pic?pic.title:a[0]}</span></div>
+ ${options.length?`<div class="partLinks"><button data-scene="-1" aria-pressed="${!pic}">图表</button>${options.map(x=>`<button data-scene="${x.g}" aria-pressed="${pic===x}">${x.title}</button>`).join('')}</div>`:''}
+ <p class="taskLine">${task}</p>
+ <div id="material">${pic?sketch(pic.g)+(pic.g===10?tables(topics[10]):''):tables(m)}</div>
+ <div class="writing"><textarea id="longDraft" aria-label="英文作答" lang="en" spellcheck="false" placeholder="在这里写英文，草稿自动保存在本机"></textarea><div class="flex writefoot"><span id="longCount"></span>${whole?'':`<button id="outlineBtn" aria-expanded="false">看思路</button>`}</div></div>
+ <div id="outline" hidden class="explain">${pic?'写清人物和动作，再补对话或图表。':p===3?a.slice(3).join('　'):a[p]}</div>
+ <div id="longAnswer" hidden><div class="myDraft" hidden><h3>我的作答</h3><p class="english" id="mine"></p></div><div class="line"><h3>知经范文${whole?'':' · 第'+p+'段'}</h3><a class="small" href="${lecture+(pic?pic.anchor:m.anchor)}" target="_blank" rel="noopener">查看讲义 ↗</a></div>
+ ${reference.map((line,i)=>`<p class="english" lang="en">${whole?'<b>'+parts[i+1]+'　</b>':''}${line}</p>`).join('')}</div></div>
+ <div class="actions"><button class="button primary" id="compareLong">对照范文</button><button class="button" id="continueLong">${whole?'下一专题':p===3?'整篇实战':'写第'+(p+1)+'段'} ${icon('right')}</button></div></article>`;
+ const draft=$('longDraft');
+ draft.value=state.drafts[key]||'';
+ const count=()=>$('longCount').textContent=(draft.value.trim()?draft.value.trim().split(/\s+/).length:0)+' 词';
+ count();draft.oninput=()=>{state.drafts[key]=draft.value;count();save()};
+ if(!whole)$('outlineBtn').onclick=()=>{$('outline').hidden=!$('outline').hidden;$('outlineBtn').setAttribute('aria-expanded',!$('outline').hidden);if(!$('outline').hidden)$('outline').scrollIntoView({block:'nearest'})};
+ $('compareLong').onclick=()=>{
+   const open=$('longAnswer').hidden;
+   $('longAnswer').hidden=!open;
+   $('material').hidden=open;draft.parentElement.hidden=open;$('outline').hidden=true;
+   $('mine').textContent=draft.value;$('mine').parentElement.hidden=!draft.value.trim();
+   $('compareLong').textContent=open?'返回修改':'对照范文';
+   draft.closest('.workArea').scrollTop=0;
+ };
+ $('continueLong').onclick=()=>whole?group((ch+1)%7):changePart(p+1,ch,5);
+}
+
 const current=()=>active;
 const flagged=()=>all.filter(q=>state.flags[q.id]);
 let review=Boolean(state.review&&state.flags[active.id]);
 const mastered=items=>items.filter(q=>state.done[q.id]).length;
-const selected=()=>state.full?course:core;
+const selected=()=> (state.full?course:core).filter(q=>q.part===active.part);
 const groupItems=ch=>selected().filter(q=>q.ch===ch);
+const extraBank=()=>supplements.filter(q=>q.part===active.part);
 function queue(){
-  if(review)return flagged();
-  if(active.optional)return supplements;
-  return selected();
+  if(review)return flagged().sort((a,b)=>a.part-b.part);
+  return active.optional?extraBank():selected();
 }
 const chapterName=ch=>'4.'+(ch+1)+' '+chapters[ch][0];
 if(state.mode===0)state.mode=1;
-if(!review&&!state.full&&active.secondary){
-  const hasDraft=Object.keys(state.drafts).some(key=>key.startsWith(active.id+':'));
-  if(hasDraft)state.full=true;
-  else active=groupItems(active.ch).find(q=>!state.done[q.id])||groupItems(active.ch)[0];
-}
+if(!review&&active.secondary)state.full=true;
+if(review)section=0;
 function save(){
-  state.review=review;
+  state.scene=scene;state.section=section;state.review=review;
   state.questionId=active.id;
   try{localStorage.setItem(storageKey,JSON.stringify(state))}
   catch{$('warning').hidden=false}
@@ -8702,7 +9063,7 @@ function entries(ch){
   });
 }
 const chapterLinks=['养老','运动','消费','城乡','教育','文化','科技'];
-const positionKey=ch=>(state.full?'all:':'core:')+ch;
+const positionKey=ch=>(state.full?'all:':'core:')+active.part+':'+ch;
 function rememberQuestion(){
   if(!review&&!active.optional)state.lastQuestion[positionKey(active.ch)]=active.id;
 }
@@ -8719,34 +9080,38 @@ function renderShortcuts(){
     quick.replaceChildren();
     return;
   }
-  const questions=groupItems(active.ch);
+  const questions=active.optional?extraBank():groupItems(active.ch);
   quick.dataset.size=questions.length;
   quick.innerHTML=questions.map(item=>{
     const status=state.done[item.id]?'已掌握':state.flags[item.id]?'再练':'';
     const label=topics[item.g].title+' · '+stage(item);
     const style=state.done[item.id]?'done':state.flags[item.id]?'retry':'';
     return `<button data-jump="${item.id}" class="${style}" title="${label}"
-      aria-label="${item.short}，${stage(item)} ${status}" aria-current="${item===active}">${item.short}</button>`;
+      aria-label="${item.short||item.role}，${stage(item)} ${status}" aria-current="${item===active}">${item.short||item.role}</button>`;
   }).join('');
 }
 function renderMenu(){
   const ch=current().ch;
   paintScene(ch);
-  const items=selected();
+  const items=section===6?course:active.optional?extraBank():selected();
   const count=mastered(items)+' / '+items.length;
   $('heading').innerHTML='<em>4.'+(ch+1)+'</em>'+chapters[ch][0];
   document.querySelector('.hero').classList.toggle('long',chapters[ch][0].length>7);
   $('lecture').href=lecture+'lesson-4-'+(ch+1);
   $('lecture').innerHTML='<span>4.'+(ch+1)+'</span>讲义 ↗';
   const nav=document.querySelector('nav');
-  if(!nav.childElementCount)nav.innerHTML=sections.map((name,i)=>
-    `<button data-section="${i}">${icon(['pen','words','tree'][i])}${name}</button>`).join('');
-  Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',section===i));
+  nav.innerHTML=[1,2,3,4].map(p=>`<button data-part="${p}" aria-pressed="${section===6?p===4:p===active.part}">${p===4?'整篇实战':`<span>第${p}段</span>${parts[p]}`}</button>`).join('');
+  $('sideTitle').textContent=section===6?'整篇实战':partLabel(active.part);
   $('count').textContent=count+' 已掌握';
+  if(section===6)$('count').textContent='7 篇';
+  if(active.optional&&section!==6)$('count').textContent='选练 '+count;
+  $('progress').hidden=section===6;
   $('progress').max=items.length;
   $('progress').value=mastered(items);
   const counts=chapters.map((chapter,i)=>{
-    const set=groupItems(i);
+    if(section===6)return state.drafts["essay:"+i]?.trim()?"有草稿":"整篇";
+    const set=active.optional&&i===0?extraBank():groupItems(i);
+    if(!set.length)return bank(active.part,i)[0].optional?"选练":"专题";
     return mastered(set)+' / '+set.length;
   });
   const countFlag=flagged().length;
@@ -8755,11 +9120,13 @@ function renderMenu(){
   $('mobile').innerHTML=chapterLinks.map((name,i)=>
     `<button data-ch="${i}" aria-current="${!review&&ch===i}" aria-label="${chapterName(i)}">${name}</button>`).join('');
   renderShortcuts();
-  $('scope').innerHTML=section===0?`<div class="tabs" role="group" aria-label="练习范围">
-    <button data-scope="core" aria-pressed="${!review&&!state.full}">重点 ${core.length} 题</button>
-    <button data-scope="all" aria-pressed="${!review&&state.full}">专题 ${course.length} 题</button>
-    ${countFlag?`<button data-ch="review" aria-pressed="${review}">再练 ${countFlag}</button>`:''}
-    </div><span class="fine">${review?'只练已标记的句子':active.optional?'4.1 选练 · 不计入专题进度':'本专题已掌握 '+counts[ch]}</span>`:'';
+  $('scope').innerHTML=stepBar();
+  const total=list=>list.filter(x=>x.part===active.part).length;
+  $('range').hidden=section!==0;
+  $('range').innerHTML=`<button data-scope="core" aria-pressed="${!review&&!state.full}">重点 ${total(core)}</button>
+   <button data-scope="all" aria-pressed="${!review&&state.full&&!active.optional}">专题 ${total(course)}</button>
+   ${ch===0?`<button data-extra="yes" aria-pressed="${active.optional&&!review}">选练 ${extraBank().length}</button>`:''}
+   ${countFlag?`<button data-ch="review" aria-pressed="${review}">再练 ${countFlag}</button>`:''}`;
 }
 function showPage(){
   render();
@@ -8774,14 +9141,14 @@ function jump(q){
   showPage();
 }
 function group(value){
-  if(value==='review')section=0;
-  if(value==='review'&&!review)state.activeRetries={};
-  review=value==='review';
+  if(value==='review'){
+    if(!flagged().length)return;
+    if(!review)state.activeRetries={};
+    section=0;review=true;jump(queue()[0]);return;
+  }
   const ch=Number(value);
-  const questions=review?flagged():groupItems(ch);
-  if(!questions.length)return;
-  const recent=review?null:questions.find(q=>q.id===state.lastQuestion[positionKey(ch)]);
-  jump(recent||questions.find(q=>!state.done[q.id])||questions[0]);
+  if(ch!==active.ch)scene=null;
+  changePart(active.part,ch,section);
 }
 function tables(t){
   if(!t.tables.length)return '<p class="context">'+t.context+'</p>';
@@ -8825,7 +9192,7 @@ function openDirectory(questions,q){
     }
     $('listBody').innerHTML=sceneList(groupItems(q.ch))+(q.ch===0?`
       <details class="optionalList" ${q.optional?'open':''}>
-        <summary>养老选练 · ${supplements.length} 题</summary>${sceneList(supplements)}
+        <summary>养老选练 · ${supplements.length} 题</summary>${sceneList(extraBank())}
       </details>`:'');
   }else{
     $('listBody').innerHTML=questions.map(choice).join('');
@@ -8880,7 +9247,7 @@ function practice(){
   let marked=q.rewrite||q.en;
   q.hi.forEach(part=>{marked=marked.replace(part,'<mark>'+part+'</mark>')});
   const syntax=templateHTML(transfer?q.transfer[0]:q.pattern);
-  const labels=q.labels||[null,['看图型','找特点','选句式'],['找特点','具体化','推测性'],['找问题','谁来做','写效果']][q.part];
+  const labels=q.labels||[null,['看图型','找特点','选句式'],['找特点','具体化','推测性'],['作评价','说影响','提措施','写效果']][q.part];
   const question=transfer?q.transfer[1]:free?q.ask:q.zh;
   const hints=transfer?`<div id="cues" class="pattern" hidden>${syntax}</div>`:
     `<div id="cues" hidden><div class="tags">${q.cues.map(([en,zh],i)=>`<button class="chunk" data-gloss="${i}" lang="en" title="${zh}">${en}</button>`).join('')}</div>
@@ -8889,7 +9256,7 @@ function practice(){
         <details class="how"><summary>分步写</summary><ol>${q.steps.map(step=>'<li>'+step+'</li>').join('')}</ol></details>
         ${q.bridge?`<details class="how"><summary>连成一段 · 共同原因 → 增速差异 → 具体解释</summary>${[...q.bridge,q.pattern].map(line=>'<p class="formula">'+templateHTML(line)+'</p>').join('')}</details>`:''}
       </div>
-      <ol id="steps" hidden>${q.thinking.map((step,i)=>'<li><b>'+labels[i]+'</b><span>'+step+'</span></li>').join('')}</ol>`;
+      <ol id="steps" hidden>${q.focusStep?'<li class="small focusLegend">本句练习深绿色标出的步骤</li>':''}${q.thinking.map((step,i)=>'<li class="'+(q.focusStep?.includes(i)?'focusStep':'')+'"><b>'+labels[i]+'</b><span>'+step+'</span></li>').join('')}</ol>`;
   $('view').innerHTML=`
   <article class="paper workbook">
     <div class="workArea">
@@ -8940,7 +9307,7 @@ function practice(){
       <div class="flex" id="ratings" hidden>${rating(q)}</div>
       <div class="flex">
         <button class="button previous" id="prev" ${position===0?'disabled':''}>${icon('left')}上一题</button>
-        <button class="button" id="next">${position===list.length-1?(!review&&q.optional?'返回专题':'练习小结'):list[position+1].ch!==q.ch?'下一专题':'下一题'}${icon('right')}</button>
+        <button class="button" id="next">${position===list.length-1?(!review?'写整段':'练习小结'):list[position+1].ch!==q.ch?'下一专题':'下一题'}${icon('right')}</button>
       </div>
     </div>
   </article>`;
@@ -8975,7 +9342,7 @@ function practice(){
   $('prev').onclick=()=>{if(position>0)jump(list[position-1])};
   $('next').onclick=()=>{
     if(position+1<list.length)jump(list[position+1]);
-    else if(!review&&q.optional)group(0);
+    else if(!review)startSection(5);
     else summary();
   };
   updateFlag();
@@ -8998,11 +9365,11 @@ function rate(done){
   }
   save();
   if(review&&!state.flags[id]){
-    const left=flagged();
+    const left=queue();
     if(left.length)jump(left[pos%left.length]);
     else{
       review=false;
-      if(!selected().includes(q))active=groupItems(q.ch)[0];
+      if(q.secondary)state.full=true;
       save();renderMenu();summary();
     }
     return;
@@ -9013,10 +9380,10 @@ function rate(done){
 }
 function summary(){
   $('quick').hidden=true;
-  const items=selected(),pending=items.find(q=>!state.done[q.id]);
-  $('view').innerHTML=`<article class="paper reference summary"><h2>第四章 · 练习小结</h2>
+  const items=active.optional?extraBank():selected(),pending=items.find(q=>!state.done[q.id]);
+  $('view').innerHTML=`<article class="paper reference summary"><h2>${partLabel(active.part)} · 练习小结</h2>
   <p>已掌握 ${mastered(items)} / ${items.length} 题，标记再练 ${flagged().length} 题。</p>
-  <div class="actions">${pending?`<button class="button primary" data-start="${pending.id}">继续未掌握的题</button>`:'<button class="button" data-ch="0">从头练习</button>'}
+  <div class="actions">${pending?`<button class="button primary" data-start="${pending.id}">继续未掌握的题</button>`:'<button class="button" data-start="${items[0].id}">从头练习</button>'}
   ${flagged().length?'<button class="button" data-ch="review">只练已标记的题</button>':''}</div></article>`;
 
 }
@@ -9049,8 +9416,8 @@ function framework(){
   const ch=current().ch;
   const points=chapters[ch].slice(1);
   const labels=['描述图表与画面','解释数据与原因','评论与建议'];
-  const paths=['看图型 → 找特点 → 选句式','找特点 → 具体化 → 推测性','找问题 → 谁来做 → 写效果'];
-  const items=groupItems(ch);
+  const paths=routes.slice(1);
+  const items=course.filter(q=>q.ch===ch);
   $('view').innerHTML=`<article class="paper reference">
     <div class="line"><h2>写作框架</h2><a class="small" href="${lecture}framework-4-${ch+1}" target="_blank" rel="noopener">知经 4.${ch+1} 节末框架 ↗</a></div>
     ${points.map((text,i)=>`<section><h3>第${i+1}段 · ${labels[i]}</h3><div class="route">${paths[i]}</div><p>${text}</p>
@@ -9060,24 +9427,29 @@ function framework(){
 }
 function render(){
   renderMenu();
-  [practice,vocabulary,framework][section]();
+  [practice,vocabulary,framework,lesson,lesson,composition,composition][section]();
 }
 document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const d=button.dataset;
-  if(d.section!==undefined){
+  if(d.part!==undefined){
+    const p=Number(d.part);
+    if(p===4||section===6||p!==active.part||review)changePart(p);
+    else startSection(3);
+  }
+  else if(d.scene!==undefined){scene=Number(d.scene);save();composition()}
+  else if(d.section!==undefined){
     if(section===Number(d.section)&&!review&&!$('view').querySelector('.summary'))return;
-    section=Number(d.section);review=false;transfer=false;
-    if(!state.full&&active.secondary)active=groupItems(active.ch)[0];
-    save();render();
+    startSection(Number(d.section));
   }
   else if(d.ch!==undefined)group(d.ch);
+  else if(d.extra){review=false;jump(extraBank()[0])}
   else if(d.scope){
     state.full=d.scope==='all';
     review=false;
-    if(selected().includes(current()))jump(current());
-    else group(current().ch);
+    const list=selected();
+    jump(list.includes(active)?active:groupItems(active.ch)[0]||list.find(q=>!state.done[q.id])||list[0]);
   }
   else if(d.mode!==undefined){state.mode=Number(d.mode);save();practice()}
   else if(d.start){review=false;section=0;jump(byId.get(d.start))}
@@ -9127,7 +9499,12 @@ document.addEventListener('click',e=>{
     showPage();
   }
 });
-render();
+function openComment(){
+  active=byId.get('c5-5-2');state.full=true;scene=null;changePart(3,4,3);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#comment')openComment()});
+if(location.hash==='#comment')openComment();else render();
 
 </script>
 </body>
