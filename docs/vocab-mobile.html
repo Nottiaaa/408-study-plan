@@ -351,6 +351,80 @@ body,button,input,select,dialog{font-family:var(--reading-font)}
 @media(max-width:450px){header .brand{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}header .tools{gap:3px;flex-shrink:0}header .tools button{padding-inline:6px}}
 .essay-source-line{display:block;font-size:.8em;opacity:.85;margin-top:6px}.essay-source-line a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .essay-example{margin:8px auto 3px;max-width:850px;display:flex;flex-direction:column;gap:4px;text-align:left;padding:8px 12px;border-top:1px solid var(--line);line-height:1.45;white-space:normal}.essay-example-en{font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,1.45vw,20px);color:var(--ink)}.essay-example-en strong{font-weight:700;color:var(--accent)}.essay-example-zh{font-size:clamp(13px,1.2vw,16px)}.essay-example-origin{font-size:11px;opacity:.82}.essay-example-origin a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* Keep the prompt and controls anchored while the example appears. */
+.hot-study #contextBlock h3{display:none}
+.hot-study #card #contextBlock{padding-top:0;margin-top:8px}
+.hot-study #contextBlock .essay-example{margin:0 auto;padding:7px 2px 0;border:0}
+.hot-study #card #hint:empty{display:none}
+.hot-study #card #word{min-height:0;line-height:1.32}
+@media(max-width:760px){
+ .hot-study,.hot-study .wrap.main,.hot-study .main>main,.hot-study #study{display:flex;flex-direction:column}
+ .hot-study .wrap.main,.hot-study .main>main,.hot-study #study,.hot-study #card{flex:1 0 auto}
+ .hot-study .wrap.main{padding-bottom:0}
+ .hot-study .main>main:has(#study:not(.hidden)){padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+ .hot-study #study:has(.spell-card),.hot-study #study:has(.quiz-card){margin-bottom:-48px}
+ .hot-study #card{min-height:0;padding-bottom:6px}
+ .hot-study #card #word{font-size:clamp(18px,5.2vw,22px);margin:4px 0 7px}
+ .hot-study #card #answer{font-size:clamp(23px,7vw,32px);line-height:1.12}
+ .hot-study #card .contentwell{padding-bottom:0}
+ .hot-study #card .spell-form{margin:0;gap:3px}
+ .hot-study #card #spellInput{min-height:36px;padding:4px;font-size:20px}
+ .hot-study .spell-result:empty{display:none}
+}
+@media(max-width:760px) and (max-height:680px){
+ .hot-study #card #word{font-size:18px}
+ .hot-study #card #answer{font-size:23px}
+ .hot-study .essay-example{line-height:1.32}
+ .hot-study #hotTopicControl{margin:2px 0}
+ .hot-study #card .tag{display:none}
+}
+@media(min-width:761px) and (max-height:800px){
+ .hot-study #card #word{font-size:clamp(20px,3.3vh,26px);margin:0 0 6px}
+ .hot-study #card #answer{font-size:clamp(27px,4.8vh,38px);line-height:1.12}
+ .hot-study #card .essay-example{line-height:1.3}
+ .hot-study #card .spell-form{margin:0;display:grid;grid-template-columns:1fr auto auto;gap:6px}
+ .hot-study #card #spellInput{min-height:36px;padding:4px;font-size:22px}
+}
+@media(min-width:761px) and (min-height:580px) and (max-width:999px), (min-width:1000px) and (min-height:580px) and (max-height:619px){
+ .hot-study .main>main,.hot-study #study{display:flex;flex-direction:column;min-height:0}
+ .hot-study #study,.hot-study #card{flex:1 0 auto;min-height:0}
+ .hot-study .wrap.main{height:calc(100dvh - 52px);min-height:0;padding-block:6px}
+ .hot-study .sidebar{overflow:auto;min-height:0}
+ .hot-study header,.hot-study .top{height:51px}
+}
+@media(min-width:761px) and (max-height:680px){
+ .hot-study #card{padding:6px 12px}
+ .hot-study #card .tag{display:none}
+ .hot-study #card .essay-example-en{font-size:15px}
+ .hot-study #card .essay-example-zh{font-size:13px}
+}
+@media(max-width:760px) and (max-height:800px){
+ .hot-study #card.quiz-card.has-details .option:not(.correct):not(.incorrect){display:none}
+ .hot-study #card.quiz-card.has-details .option{min-height:28px;padding:3px 6px;font-size:14px}
+ .hot-study #card.quiz-card.has-details #answer{display:none}
+ .hot-study .spell-form .spell-actions button{padding-block:4px}
+}
+@media(max-width:760px) and (max-height:620px){
+ .hot-study #card #word{font-size:17px;margin:0 0 4px}
+ .hot-study #card #answer{font-size:21px}
+ .hot-study #card .essay-example{line-height:1.25}
+ .hot-study #card .essay-example-en{font-size:14px}
+ .hot-study #card #contextBlock{margin-top:4px}
+}
+@media(max-width:760px) and (max-height:620px){
+ .hot-study #card .spell-form{display:grid;grid-template-columns:auto 1fr;gap:4px}
+ .hot-study #spellInput{grid-column:1/-1}
+ .hot-study #card .spell-actions button{min-width:58px}
+ .hot-study #card .spell-result{font-size:13px}
+ .hot-study #card.quiz-card.has-details .feedback{margin:0}
+ .hot-study #card.quiz-card.has-details .options{margin:0;gap:2px}
+ .hot-study .wrap.main:has(.quiz-card,.spell-card) .status{display:none}
+}
+@media(min-width:761px) and (max-height:700px){
+ .hot-study #card.quiz-card.has-details #answer{display:none}
+ .hot-study #card.quiz-card.has-details .options{margin:0;gap:3px}
+ .hot-study #card.quiz-card.has-details .feedback{margin:0}
+}
 </style></head><body><header><div class="wrap top"><div class="brand">考研英语一 · 真题词汇</div><div class="tools"><button id="globalSearchOpen" class="search-icon" aria-label="全局搜索" title="全局搜索（/）" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg></button><button id="theme" aria-label="切换深浅色" title="切换深浅色">主题</button><button id="help">快捷键</button><button id="checkUpdate" type="button" aria-label="重新加载最新网页" title="重新加载最新网页 · 20261212-writing-sentences-09">更新</button><button id="settings">进度管理</button></div></div></header>
 <div class="wrap main"><aside class="sidebar"><h3>主题</h3><div id="cats" class="categories"></div><div class="statnums"><div><b id="knownCount">0</b>认识</div><div><b id="missCount">0</b>待复习</div><div><b id="newCount">0</b>未刷</div></div><div class="toast" id="storageWarning" hidden>浏览器禁止本地存储；请及时导出进度。</div></aside><main><div class="mobileScope"><select id="mobileCategory" aria-label="选择主题"></select><select id="mobileFilter" aria-label="筛选词条"><option value="all">全部</option><option value="new">未刷</option><option value="review">待复习</option><option value="known">已掌握</option></select><span class="miniStats" id="mobileStats"></span></div><div class="filters" id="filters"><button data-filter="all">全部</button><button data-filter="new">未刷</button><button data-filter="review">待复习</button><button data-filter="known">已掌握</button><button data-filter="poly">熟词多义</button><button data-filter="phrase">词组</button></div><div class="essayTopic" id="readingLevelControl" hidden><select id="readingLevel" aria-label="阅读词汇分级"></select></div><div class="essayTopic" id="essayTopicControl" hidden><select id="essayTopic" aria-label="筛选大作文主题"></select></div><div class="essayTopic" id="hotTopicControl" hidden><select id="hotTopic" aria-label="筛选2027热点主题"></select></div><div class="status"><span id="scopeTitle"></span><span id="scopeProgress"></span></div><div class="bar"><i id="progress"></i></div><div class="toolbar"><div id="modeTabs" class="modeTabs" role="group" aria-label="学习模式"><button data-mode="quick">速刷 <kbd>V</kbd></button><button data-mode="flash">回忆</button><button data-mode="quiz">选择题 <kbd>F</kbd></button><button id="spellTab" data-mode="spell" hidden>拼写</button><button data-mode="list">词表 <kbd>L</kbd></button></div><select id="order" aria-label="词条排序"><option value="exam">考研重点</option><option value="priority">错词优先</option><option value="theme">主题原序</option><option value="random">打乱顺序</option></select></div><div class="jumpbar" id="jumpbar"><input id="positionRange" type="range" min="1" max="1" value="1" aria-label="拖动跳转词条"><form id="jumpForm"><span>第</span><input id="jumpIndex" type="number" min="1" max="1" value="1" aria-label="跳转到第几个词" inputmode="numeric"><span id="totalIndex">/ 0</span><button type="submit">跳转</button></form></div><span id="counter" class="hidden"></span>
 <section id="study"><div class="studycard" id="card"><div class="tag"><span id="cardCategory"></span><span id="cardStatus"></span></div><div class="contentwell" id="contentWell" aria-label="单词、释义、语境及搭配"><div class="meaningPane"><div id="word" class="word"></div><form id="spellForm" class="spell-form hidden" autocomplete="off"><input id="spellInput" type="text" lang="en" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="默写英文" placeholder="默写英文" enterkeyhint="go"><div class="spell-actions"><button id="spellSkip" type="button">不会</button><button id="spellRetry" type="button" hidden>重写 <kbd>Space</kbd></button><button id="spellSubmit" type="submit">检查 <kbd>Enter</kbd></button></div><div id="spellResult" class="spell-result" aria-live="polite"></div></form><div id="answer" class="answer hidden"></div><div id="hint" class="hint"></div><div id="contextBlock" class="detailblock hidden"><h3>辨析</h3><div id="note" class="note"></div></div></div><div class="examplesPane"><div id="options" class="options hidden"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="phraseBlock" class="detailblock hidden"><h3>搭配</h3><div id="phrases"></div></div></div></div></div><div class="dock"><div id="rating" class="rating"><button class="known" data-rate="known"><kbd>1</kbd> 认识</button><button class="unsure" data-rate="unsure"><kbd>2</kbd> 模糊</button><button class="wrong" data-rate="miss"><kbd>3</kbd> 不认识</button></div><div class="nextrow"><button id="prev"><kbd>←</kbd> 上一个</button><button id="reveal" class="primary">显示释义 <kbd>空格</kbd></button><button id="next">下一个 <kbd>→</kbd></button></div><div id="keyHint" class="keys"></div><div class="mobileGuide">左滑下一词 · 右滑上一词 · 点击单词翻卡</div></div></section>
@@ -602,7 +676,7 @@ function stats(){
   essayTopicSelect.value = activeEssayTopic() ? String(store.essayTopic) : '-1';
 
 const counts={known:0,miss:0,unsure:0,new:0};for(const x of DATA)counts[status(x)]++;$('knownCount').textContent=counts.known;$('missCount').textContent=counts.miss+counts.unsure;$('newCount').textContent=counts.new;const s=scope(),n=s.filter(x=>status(x)!=='new').length;$('scopeTitle').textContent=(currentTopic()?.name ?? (store.cat===-1?'全部主题':LABELS[store.cat]))+(level?' · '+readingLevelNames[level]:'')+' · '+s.length+' 词';$('scopeProgress').textContent=`已刷 ${n} / ${s.length}`;$('progress').style.width=`${s.length?n/s.length*100:0}%`;document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.filter===store.filter));const catButton=i=>{const a=DATA.filter(x=>inCategory(x,i)),n=a.filter(x=>status(x)==='known').length;return `<button class="cat ${i===store.cat?'on':''}" data-cat="${i}"><span>${i===-1?'全部主题':LABELS[i]}</span><span>${n}/${a.length}</span></button>`};$('cats').innerHTML=catButton(-1)+categoryGroups.map(g=>'<div class="categoryGroupLabel">'+esc(g.title)+'</div>'+g.ids.map(catButton).join('')).join('');$('order').value=store.order;document.querySelectorAll('#modeTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.mode===store.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===store.mode))})}
-function show(el,v){el.classList.toggle('hidden',!v)}function render(){document.documentElement.classList.remove('fullpage');stats();const list=store.mode==='list';show($('study'),!list);show($('listView'),list);show($('jumpbar'),!list);if(list){show($('spellForm'),false);renderList();return}const x=queue[pos];$('counter').textContent=x?`${pos+1} / ${queue.length}`:'0 / 0';$('positionRange').max=$('jumpIndex').max=Math.max(1,queue.length);$('positionRange').value=$('jumpIndex').value=x?pos+1:1;$('totalIndex').textContent='/ '+queue.length;$('positionRange').disabled=$('jumpIndex').disabled=!x;$('jumpForm').querySelector('button').disabled=!x;$('prev').disabled=!x||pos===0;$('next').disabled=!x||pos>=queue.length-1;$('reveal').disabled=!x;$('rating').querySelectorAll('button').forEach(b=>b.disabled=!x);show($('rating'),store.mode==='flash'||store.mode==='quick');$('cardCategory').textContent=x?(store.cat===hotVocabularyCategory?(activeHotTopic()?.name||hotTopics.find(t=>t.words.has(x.w))?.name||LABELS[13]):store.cat===essayVocabularyCategory?(activeEssayTopic()?.name||essayTopics.find(t=>t.words.has(x.w))?.name||LABELS[12]):LABELS[x.c]+(x.p?' · 词组':'')):'';$('cardStatus').textContent=x?(store.cat===hotVocabularyCategory?statusName[status(x)]:(store.cat===essayVocabularyCategory?statusName[status(x)]:((READING_PRIORITY.has(x.w)?'阅读重点 · ':'')+statusName[status(x)]))):'';const recall=isEssayRecall(),spelling=store.mode==='spell';
+function show(el,v){el.classList.toggle('hidden',!v)}function render(){document.documentElement.classList.remove('fullpage');stats();const list=store.mode==='list';document.body.classList.toggle('hot-study',store.cat===hotVocabularyCategory&&!list);show($('study'),!list);show($('listView'),list);show($('jumpbar'),!list);if(list){show($('spellForm'),false);renderList();return}const x=queue[pos];$('counter').textContent=x?`${pos+1} / ${queue.length}`:'0 / 0';$('positionRange').max=$('jumpIndex').max=Math.max(1,queue.length);$('positionRange').value=$('jumpIndex').value=x?pos+1:1;$('totalIndex').textContent='/ '+queue.length;$('positionRange').disabled=$('jumpIndex').disabled=!x;$('jumpForm').querySelector('button').disabled=!x;$('prev').disabled=!x||pos===0;$('next').disabled=!x||pos>=queue.length-1;$('reveal').disabled=!x;$('rating').querySelectorAll('button').forEach(b=>b.disabled=!x);show($('rating'),store.mode==='flash'||store.mode==='quick');$('cardCategory').textContent=x?(store.cat===hotVocabularyCategory?(activeHotTopic()?.name||hotTopics.find(t=>t.words.has(x.w))?.name||LABELS[13]):store.cat===essayVocabularyCategory?(activeEssayTopic()?.name||essayTopics.find(t=>t.words.has(x.w))?.name||LABELS[12]):LABELS[x.c]+(x.p?' · 词组':'')):'';$('cardStatus').textContent=x?(store.cat===hotVocabularyCategory?statusName[status(x)]:(store.cat===essayVocabularyCategory?statusName[status(x)]:((READING_PRIORITY.has(x.w)?'阅读重点 · ':'')+statusName[status(x)]))):'';const recall=isEssayRecall(),spelling=store.mode==='spell';
 show($('spellForm'),spelling&&!!x);$('card').classList.toggle('spell-card',spelling);
 const prompt=x?(recall?chinesePrompt(x):displayWord(x)):'本组已完成';
 $('word').textContent=prompt;
