@@ -103,10 +103,19 @@ dialog{padding:14px;gap:10px}#subjects button{font-size:14px}#list button{font-s
 #actions #next{color:var(--teal);background:var(--tint);font-weight:600}
 #actions button{white-space:nowrap}
 @media(max-width:400px){#actions #next svg,#actions #back svg{display:none}#actions{gap:5px}#actions button{padding-inline:5px}}
+
+a.review-home{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;min-width:36px;padding:0 8px;flex:none;white-space:nowrap;color:var(--accent,var(--teal,var(--green,#265c48)));background:transparent;border-radius:7px;text-decoration:none;font:500 14px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
+a.review-home svg{display:block;flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a.review-home:hover{background:rgba(110,150,125,.14);text-decoration:none}
+a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.review-start{display:flex;align-items:center;gap:12px;min-width:0}
+@media(max-width:760px){a.review-home{padding:0;min-height:34px;min-width:34px}.review-start{gap:5px}a.review-home span{display:none}}
+@media print{a.review-home{display:none!important}}
+@media(max-width:950px){a.review-home{padding:0}a.review-home span{display:none}.review-start{gap:4px}}@media(max-width:630px){h1 span,#count span{display:none}}@media(max-width:380px){header{gap:4px}#tools{gap:3px}.review-start{gap:0}}
 </style>
 <main>
 <header>
-<h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>肖四<span>· 考前三天</span></h1>
+<div class="review-start"><a class="review-home" href="../../english/" aria-label="返回考前复习目录" title="返回考前复习目录"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></svg><span>复习目录</span></a><h1>肖四<span>· 考前三天</span></h1></div>
 <div id="tools"><div id="count"></div><button id="retry"></button><button id="browse" onclick="directoryOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录</button></div>
 </header>
 <nav id="days" aria-label="日期"></nav>
