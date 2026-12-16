@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>肖四 · 考前三天</title>
+<style>
+:root{--ink:#203733;--muted:#60736d;--teal:#105b50;--line:#d7dfd7;--paper:#fffefa;--tint:#e3efe9;--red:#b43626;--gap:clamp(12px,2.3vh,22px)}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;height:100%}
+body{background:#f4f4ed;color:var(--ink);font:16px/1.5 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;touch-action:manipulation}
+button:enabled:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible{outline:3px solid #cd952c;outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+button[hidden],div[hidden]{display:none}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.row,header,nav,#actions,#tools,#back,#browse,h1{display:flex;align-items:center;gap:10px}
+.row,header{justify-content:space-between}
+small,#count,#meta,#prev,#extra,#number{color:var(--muted);font-size:14px}
+main{max-width:1080px;margin:auto;height:100vh;height:100dvh;max-height:870px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:var(--gap);padding:clamp(14px,3.8vh,40px) 24px}
+h1{font:700 29px/1.3 "Songti SC",serif;white-space:nowrap}
+h1 svg{color:var(--teal);width:28px;height:28px}
+#tools{gap:14px}
+#count b{color:var(--teal);font-size:17px}
+#browse,#retry{font-size:15px;padding:7px 12px}
+#browse{gap:7px;border:1px solid #cfd8d0;background:var(--paper)}
+#retry{color:#9a432c;background:#f8e7dd}
+#retry:disabled{color:var(--muted);opacity:1;background:#e7eae3}
+nav{gap:6px}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:12px 0;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;color:var(--muted)}
+nav button.on{color:var(--teal);background:var(--tint);border-color:var(--teal)}
+nav button.on small{color:var(--teal)}
+nav b{font-weight:600}
+section{min-height:0;display:grid;grid-template-columns:clamp(220px,25%,270px) minmax(0,1fr);gap:var(--gap)}
+aside{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 2px}
+aside h3{font-size:15px;font-weight:500;padding:0 12px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+#blocks{display:grid;gap:6px}
+#blocks button{display:flex;text-align:left;align-items:center;justify-content:space-between;font-weight:600;padding:12px 14px}
+#blocks small{font-size:13px;display:block;margin-top:2px;font-weight:400}
+#blocks button.on,.primary,#subjects .on{background:var(--teal);color:#fff}
+#blocks .on small{color:#dbede6}
+#extra{border-top:1px solid var(--line);padding:14px 12px}
+#task{display:none}
+article,dialog{border-radius:20px;background:var(--paper);border:1px solid #dce2d8;box-shadow:0 5px 18px #243c3206}
+article{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;min-height:0;min-width:0;padding:clamp(16px,3vh,30px) clamp(20px,3vw,38px)}
+#meta{font-size:15px;font-weight:500;color:var(--teal)}
+#top{min-width:0}
+#number{white-space:nowrap}
+#number b{color:var(--ink);font-size:17px}
+progress{width:100%;height:4px;appearance:none;border:0;overflow:hidden;border-radius:8px;margin-top:12px;background:#e9eee8}
+progress::-webkit-progress-bar{background:#e9eee8}
+progress::-webkit-progress-value{background:#348979;border-radius:8px}
+progress::-moz-progress-bar{background:#348979}
+#scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:12px 0}
+#inner{flex:none;margin:auto 0;text-align:center;padding:6px 0}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.4;letter-spacing:.02em}
+#hint{margin-top:18px;padding:7px 17px;font-weight:600;background:#fbefd5;color:#86561c;border-radius:24px;max-width:100%}
+#answer{font:clamp(22px,2.3vw,26px)/1.8 "Kaiti SC",STKaiti,KaiTi,serif;text-align:justify}
+#answer:not(:empty){margin:22px auto 0;max-width:29em}
+strong,.bad{color:var(--red)}
+#actions{padding-top:14px;border-top:1px solid #e6e9e2;gap:12px}
+#actions button{flex:1;font-weight:600;padding:12px 8px}
+#actions :is(#back,#next){flex:0 0 auto;justify-content:center;color:var(--muted);font-size:15px;font-weight:500;gap:4px}
+#rateBad{background:#fbeae3;color:#a53424}
+dialog{width:min(94vw,650px);max-height:92dvh;padding:22px;color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;gap:15px}
+dialog::backdrop{background:#112d2661;backdrop-filter:blur(3px)}
+#close{display:flex;padding:9px}
+#subjects{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+#subjects button{padding:8px 0;border-radius:8px}
+#list{overflow:auto;overscroll-behavior:contain}
+#list button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border-top:1px solid #e5e9e2;border-radius:0;padding:13px 10px}
+#list small{flex:none}#list .mark{margin-left:auto;font-size:14px;white-space:nowrap}
+.ok{color:var(--teal)}
+#save:not(:empty){position:fixed;left:50%;transform:translateX(-50%);top:0;font-size:12px;color:var(--red);background:#fff4e9;padding:0 8px}
+@media(hover:hover){button:not(.on,.primary,#hint,#rateBad):enabled:hover{background:#e8eee8}.primary:hover{background:#0b493e}#hint:hover,#rateBad:hover{filter:brightness(.96)}}
+@media(max-height:700px){:root{--gap:10px}main{padding-block:14px}nav button{padding:7px 0}aside{padding:0;gap:5px}#blocks{gap:4px}#blocks button{padding:7px 12px}#blocks small{margin:0}#extra{padding:6px 12px}article{padding-block:14px}#actions{padding-top:9px}#hint{margin-top:10px}#answer:not(:empty){margin-top:14px}#scroll{padding:6px 0}}
+@media(max-width:760px),(max-height:560px){
+:root{--gap:10px}
+main{padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+section{display:flex;flex-direction:column}article{flex:1;padding:16px;border-radius:15px}
+h1{font-size:22px;gap:6px}h1 svg{width:22px;height:22px}
+#tools{gap:6px}#count,#retry,#browse{font-size:13px}#count b{font-size:14px}#retry,#browse{padding:7px 9px}#browse svg{display:none}
+nav{gap:3px}nav button{flex-direction:column;padding:6px 0;gap:1px;font-size:14px}nav small{font-size:12px}
+aside{display:none}#task{display:block;flex:none;background:#e9ece4;width:100%;border:1px solid #d5dcd1;padding:7px 10px;font-size:15px;color:var(--teal)}
+#meta,#number,#number b{font-size:14px}progress{margin-top:9px}h2{font-size:24px}#hint{margin-top:14px;font-size:15px}
+#answer{font-size:21px;line-height:1.7}#answer:not(:empty){margin-top:16px}#actions{gap:7px;padding-top:10px}#actions button{padding:11px 6px}#actions :is(#back,#next){font-size:14px;gap:0}
+dialog{padding:14px;gap:10px}#subjects button{font-size:14px}#list button{font-size:15px;gap:7px;padding:11px 3px}
+}
+@media(max-width:540px){h1 span,#count span{display:none}#count{margin-right:3px}#tools{gap:5px}}
+@media(max-width:365px){h1 svg,#back svg,#next svg{display:none}#actions button{font-size:14px}#meta,#number,#number b{font-size:13px}#answer{font-size:19px}#browse,#retry{padding:6px}}
+@media(max-height:590px){nav button{flex-direction:row;gap:5px;font-size:13px}nav small{display:none}article{padding:10px 14px}#scroll,#inner{padding:3px 0}#answer{font-size:19px;line-height:1.55}h2{font-size:21px}#hint{margin-top:7px;padding:5px 13px}#actions button{padding:8px 4px}#actions{padding-top:6px}#answer:not(:empty){margin-top:9px}}
+@media(max-height:460px) and (min-width:510px){main{grid-template-columns:minmax(0,1fr) minmax(210px,34%);grid-template-rows:auto auto 1fr;gap:6px}header{grid-column:1/-1}nav{grid-column:1}section{display:contents}#task{grid-column:2;grid-row:2;padding:4px 7px;font-size:13px}article{grid-column:1/-1;grid-row:3}#tools button{padding:4px 9px}#hint{margin:0 0 0 12px}h2{display:inline}#answer:not(:empty){max-width:100%}}
+#scroll.tight #inner{padding:0}
+#scroll.tight h2{font-size:21px}
+#scroll.tight #hint{margin-top:5px;padding:4px 12px;font-size:14px}
+#scroll.tight #answer{margin-top:8px;font-size:19px;line-height:1.55}
+#scroll.compact #answer{font-size:18px;line-height:1.5}
+@media(max-width:355px) and (max-height:620px){
+:root{--gap:6px}article{padding:8px}#scroll.compact #answer{font-size:17px;line-height:1.45}
+}
+#actions #next{color:var(--teal);background:var(--tint);font-weight:600}
+#actions button{white-space:nowrap}
+@media(max-width:400px){#actions #next svg,#actions #back svg{display:none}#actions{gap:5px}#actions button{padding-inline:5px}}
+</style>
+<main>
+<header>
+<h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>肖四<span>· 考前三天</span></h1>
+<div id="tools"><div id="count"></div><button id="retry"></button><button id="browse" onclick="directoryOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录</button></div>
+</header>
+<nav id="days" aria-label="日期"></nav>
+<section>
+<aside><h3 class="row"><b>背诵安排</b><span id="budget"></span></h3><div id="blocks"></div><div id="extra" class="row" hidden>选择题错项<span>90 分</span></div></aside>
+<select id="task" aria-label="切换背诵任务" onchange="start(Number(this.value))"></select>
+<article>
+<div class="row" id="top"><span id="meta"></span><span id="number"></span></div>
+<progress id="bar" aria-label="本组进度"></progress>
+<div id="scroll"><div id="inner"><h2 id="name"></h2><button id="hint"></button><div id="answer" aria-live="polite"></div></div></div>
+<div id="actions"></div>
+</article>
+</section>
+</main>
+<dialog id="directory" aria-labelledby="dirTitle">
+<div class="row"><h3 id="dirTitle">全部 40 问</h3><button id="close" aria-label="关闭" onclick="$('directory').close()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="subjects"></div><div id="list"></div>
+</dialog>
+<span id="save" role="status"></span>
+<script>
+const Q=[["34 马原", "一 · 义乌经验", "① 矛盾的特殊性", "普特定，共寓个，因地", "矛盾具有普遍性和特殊性，<strong>特殊性决定事物的不同性质</strong>。共性寓于个性之中，必须具体问题具体分析，因地制宜。"], ["34 马原", "一 · 义乌经验", "② 系统观念", "全局部，物精变，首创", "坚持系统观念，<strong>从全局谋划局部，以局部服务全局</strong>。人民群众创造物质和精神财富，是社会变革的决定力量，要贯彻群众路线，尊重群众首创精神。"], ["34 马原", "二 · 需要与可能", "① 主观能动性", "尊前提，发认用，实途径", "<strong>尊重客观规律</strong>是正确发挥主观能动性的前提，发挥主观能动性才能认识和利用规律。实践是根本途径，要从实际出发，统一需要与可能。"], ["34 马原", "二 · 需要与可能", "② 实践与认识的辩证运动", "源动目检，感理实", "实践是认识的来源、动力、目的和<strong>检验认识真理性的唯一标准</strong>。认识能动反映客体并指导实践，从感性认识到理性认识再到实践，循环往复、不断深化。"], ["34 马原", "三 · 光伏羊", "① 人与自然", "自然实，循律护", "自然环境是人类生存发展的必要条件，实践是<strong>自然界与人类社会分化与统一的基础</strong>。要遵循自然规律，合理开发资源，保护生态平衡。"], ["34 马原", "三 · 光伏羊", "② 创新思维能力", "普条，循创，固新", "联系具有普遍性和条件性。要以创新思维发现和解决问题，在遵循客观规律的前提下创造条件，<strong>依据固有联系建立新联系</strong>。"], ["34 马原", "四 · 人工智能与新旧产业", "① 真理尺度和价值尺度", "利弊制，真价，规律目的", "科技有利也有弊，其作用受社会制度、利益关系和认识水平制约。要以合理制度保障科技向善，坚持<strong>真理尺度与价值尺度相统一</strong>，做到合规律、合目的。"], ["34 马原", "四 · 人工智能与新旧产业", "② 对立统一规律", "同斗推，互吸，联发全", "<strong>矛盾的同一性和斗争性</strong>相辅相成，推动事物发展。新旧产业既对立又统一，能相互吸取有利因素、协同发展，要用联系、发展、全面的观点看问题。"], ["35 习思想", "一 · 全面从严治党", "① 重要性紧迫性", "安改稳，先纯，执聚使", "维护国家安全、推进改革发展、维护稳定和保持党的先进性纯洁性的任务更加艰巨。必须<strong>全面从严治党</strong>，巩固长期执政地位，凝聚党心军心民心，完成历史使命。"], ["35 习思想", "一 · 全面从严治党", "② 坚持服务使命任务", "幸福复兴，中心大局", "党的初心使命是<strong>为中国人民谋幸福、为中华民族谋复兴</strong>。党的建设必须围绕中心、服务大局，把管党治党、兴党强党同强国建设、民族复兴紧密结合。"], ["35 习思想", "二 · 新质生产力与文化", "① 发展新质生产力", "创优先，全要，质竞", "新质生产力的特点是创新，关键在质优，本质是先进生产力，核心标志是<strong>全要素生产率大幅提升</strong>。因地制宜发展新质生产力是推动高质量发展的内在要求，能增强国际竞争力。"], ["35 习思想", "二 · 新质生产力与文化", "② 以文化赋能经济社会发展", "融，值法境，创，物精", "文化融入经济社会发展各环节，既能以价值引领、方法指导和良好环境指明方向，又能激发创造活力、提供发展动力，促进<strong>物质文明和精神文明相协调</strong>。"], ["35 习思想", "三 · 人民民主与党的领导", "① 全过程人民民主", "过成程实，直间民意，广真管", "全过程人民民主实现了过程与成果、程序与实质、直接民主与间接民主、人民民主与国家意志的统一。人大制度、协商民主和基层民主保障人民当家作主，体现了<strong>最广泛、最真实、最管用</strong>的民主。"], ["35 习思想", "三 · 人民民主与党的领导", "② 坚持党的全面领导", "特优，最高集中，全系统", "党的领导是中国特色社会主义<strong>最本质的特征</strong>和制度的<strong>最大优势</strong>。党是最高政治领导力量，党中央集中统一领导是最高政治原则，党的领导必须全面、系统、整体地落实到各领域各环节。"], ["35 习思想", "四 · 东西部协作与民生", "① 东西部协作", "保障优势，棋事效", "党的领导是东西部协作最根本的政治保障和最显著的政治优势。东西部协作把<strong>全国一盘棋、集中力量办大事</strong>的制度优势转化为国家治理效能。"], ["35 习思想", "四 · 东西部协作与民生", "② 发展经济和改善民生", "目的钥针，惠改保", "增进民生福祉是社会主义生产的根本目的。发展是解决民生问题的<strong>总钥匙</strong>，民生是发展的<strong>指南针</strong>，要以人民为中心，以群众是否得实惠、生活是否改善、权益是否有保障检验政绩。"], ["36 史纲", "一 · 长征与社会主要矛盾", "① 思想突围", "军思，独实，结合", "长征既是军事突围，更是<strong>思想突围</strong>。党逐步摆脱教条主义束缚，独立自主、实事求是地解决中国革命问题，证明马克思主义基本原理必须同中国具体实际相结合。"], ["36 史纲", "一 · 长征与社会主要矛盾", "② 社会主要矛盾", "反帝封，改制，落后改，美好复兴", "党随社会主要矛盾变化调整中心任务，从<strong>反帝反封建</strong>、建立新中国，到完成社会主义改造、确立社会主义制度。为解决社会生产落后问题，党提出四个现代化目标，改革开放后以经济建设为中心，新时代针对美好生活需要与发展不平衡不充分的矛盾，以中国式现代化推进民族复兴。"], ["36 史纲", "二 · 中国式现代化与中国之治", "① 中国式现代化", "独解，制度，改革拓展", "党领导人民实现民族独立、人民解放，创造根本社会条件，社会主义革命奠定政治前提和制度基础。改革开放开启现代化新长征，新时代推进和拓展了中国式现代化，这是强国建设、民族复兴的<strong>唯一正确道路</strong>。"], ["36 史纲", "二 · 中国式现代化与中国之治", "② 中国共产党之治", "党严，理论实践制度，国治", "办好中国的事情，关键在党要管党、全面从严治党。习近平党建思想在理论上回答长期执政的马克思主义政党建设问题，在实践中推进全面从严治党，在制度上完善党内法规体系，<strong>以中国共产党之治开创中国之治</strong>。"], ["36 史纲", "三 · 历史周期率与自身建设", "① 两个答案", "外民监，内严革，规律", "跳出历史周期率，外靠发展人民民主、<strong>让人民监督政府</strong>，内靠全面从严治党、<strong>推进自我革命</strong>。两个答案深化了党对长期执政规律的认识，勇于自我革命是党最鲜明的品格。"], ["36 史纲", "三 · 历史周期率与自身建设", "② 党的建设", "思想集中，工程四全", "党始终坚持<strong>党要管党、从严治党</strong>。革命时期着重从思想上建党，坚持民主集中制，改革开放后推进党的建设新的伟大工程，新时代把全面从严治党纳入“四个全面”战略布局。"], ["36 史纲", "四 · 长征胜利与强军", "① 长征的胜利", "火基北，成熟，统战西安", "长征保存了革命火种，建立了新的战略基地，实现了<strong>北上抗日的战略转移</strong>，促进党在政治和思想上成熟。党提出抗日民族统一战线策略，推动西安事变和平解决，十年内战基本结束。"], ["36 史纲", "四 · 长征胜利与强军", "② 世界一流军队", "强军国安，支撑主安利", "<strong>强国必须强军，军强才能国安</strong>。巩固的国防和强大的人民军队是民族复兴的战略支撑，建设世界一流军队才能更好捍卫国家主权、安全、发展利益。"], ["37 思修", "一 · 爱国与挫折", "① 新时代爱国主义", "国党社，统团文世，奉民", "新时代爱国主义的本质是<strong>爱国和爱党、爱社会主义高度统一</strong>。青年要维护祖国统一和民族团结，传承中华历史文化，立足中国、面向世界，为国奉献、为民服务。"], ["37 思修", "一 · 爱国与挫折", "② 理想的实现", "长艰曲，苦，得失顺逆，压动", "实现理想具有长期性、艰巨性和曲折性，必须<strong>艰苦奋斗</strong>。要正确看待得失，认识到顺境和逆境都有两面性，在挫折中坚持不懈，化压力为动力。"], ["37 思修", "二 · 理想信念与长征精神", "① 理想信念的作用", "方向成败，目动支境", "<strong>理想指引方向，信念决定成败</strong>。理想信念昭示奋斗目标、催生前进动力、提供精神支柱、提高精神境界，坚定的信仰使人历经磨难仍坚守理想。"], ["37 思修", "二 · 理想信念与长征精神", "② 中国革命道德", "基因魂线，信值德风", "长征精神体现了中国革命道德，后者是社会主义道德的红色基因。革命道德以社会主义和共产主义理想信念为灵魂，以<strong>全心全意为人民服务</strong>为红线，能坚定信念、引导人们践行核心价值观、树立正确道德观、培育良好风尚。"], ["37 思修", "三 · 青年选择与治沙故事", "① 人生价值", "个融社，需可，规律进步", "青年要把<strong>个人理想融入社会理想</strong>，择业兼顾社会需要和现实可能，在服务人民、奉献社会中实现人生价值。根本尺度是实践是否符合社会发展规律、促进历史进步。"], ["37 思修", "三 · 青年选择与治沙故事", "② 诚信", "诚信立业，奋斗，友善", "诚信是个人立身之本、职业道德规范和社会发展的基石。要<strong>信守承诺、艰苦奋斗、友善待人</strong>，弘扬以伟大奋斗精神为重要内容的中国精神，与自然和谐共处。"], ["37 思修", "四 · 权利边界与科学立法", "① 公共秩序", "生产生活文明，限，国社集他", "公共秩序是社会生产的基础、生活质量的保障和社会文明的标志。行使权利须<strong>遵守法定限度和公共纪律</strong>，不得损害国家、社会、集体利益和他人的合法自由与权利。"], ["37 思修", "四 · 权利边界与科学立法", "② 科学立法", "固稳利，良法善治，民改发", "法治固根本、稳预期、利长远，是中国式现代化的重要保障。良法是善治之前提，<strong>科学立法是全面依法治国的前提</strong>，能回应民意、保障重大改革于法有据、促进高质量发展。"], ["38 当代", "一 · 亚太合作与大国关系", "① 三次主办APEC", "参贡领，上京深，开放", "中国由参与者、贡献者成长为引领者，上海会议标志中国全面融入全球化，北京会议引领区域合作，深圳会议绘就<strong>亚太共同体建设路线图</strong>。中国履行入世承诺，扩大开放，推动经济全球化更加开放、包容、普惠、平衡、共赢。"], ["38 当代", "一 · 亚太合作与大国关系", "② 大国关系", "稳定平等，和平稳均", "大国关系事关全球战略稳定。三国对话顺应多极化趋势，尊重各国平等参与全球事务的权利，反对划分势力范围，推动形成<strong>和平共处、总体稳定、均衡发展</strong>的大国关系格局。"], ["38 当代", "二 · 国际规则与对外开放", "① 国际规则", "法治多边，联法宪", "国际规则是国际秩序的基石。各国应捍卫国际法治，团结践行真正的多边主义，维护<strong>以联合国为核心的国际体系、以国际法为基础的国际秩序、以联合国宪章宗旨和原则为基础的国际关系基本准则</strong>。"], ["38 当代", "二 · 国际规则与对外开放", "② 高水平对外开放", "改发，要市规，机遇共同体", "高水平开放<strong>促改革、促发展</strong>，使我国利用全球生产要素、市场和规模经济优势，推动高质量发展。中国向世界开放超大规模市场，共享发展机遇，推动构建人类命运共同体。"], ["38 当代", "三 · 中美关系与外交", "① 中美关系新定位", "合竞分和，尊和赢", "中美建设性战略稳定关系以<strong>合作为主、竞争有度、分歧可控、和平可期</strong>为方向，体现相互尊重、和平共处、合作共赢原则，为双边关系提供战略指引，有利于世界和平与发展。"], ["38 当代", "三 · 中美关系与外交", "② 元首外交", "元首引领，民心动能", "元首外交是中美关系的<strong>定盘星</strong>，发挥战略引领作用。民间外交通过多领域、多渠道、多层次交流促进民心相通，为两国关系提供坚实力量和持久动能。"], ["38 当代", "四 · 人工智能与文明对话", "① 开源开放", "开创，共商建享，公共赋能", "人工智能开源开放促进协作共享，激发创新活力。中国践行真正的多边主义，坚持<strong>共商共建共享</strong>，与各国分享技术成果、提供国际公共产品，帮助各国提升发展能力，体现赋能型大国担当。"], ["38 当代", "四 · 人工智能与文明对话", "② 全人类共同价值", "多样，平互对包，交流鉴存，公约数", "文明多样性是人类进步的动力，要坚持<strong>平等、互鉴、对话、包容</strong>，以交流超越隔阂、互鉴超越冲突、文明共存超越文明优越。全人类共同价值是各国最大价值公约数，能凝聚共识，推动构建人类命运共同体。"]], $=id=>document.getElementById(id), all=Q.map((_,i)=>i), group=n=>all.slice(8*n,8*n+8),key='x4-1219-v2'
+let S={marks:{},done:{},queues:{}},persist=true
+function warn(){persist=false;$('save').textContent='进度无法保存'}
+try{S=JSON.parse(localStorage.getItem(key))||S}catch{warn()}
+function save(){try{if(persist)localStorage.setItem(key,JSON.stringify(S))}catch{warn()}}
+if(S.plan!==2){S.plan=2;for(const k of [...Object.keys(S.done),...Object.keys(S.queues)])if(/^[12]-/.test(k)){delete S.done[k];delete S.queues[k]}}
+const weak=()=>all.filter(i=>S.marks[i]===1),fresh=()=>all.filter(i=>!S.marks[i]),priority=()=>[...weak(),...fresh()]
+const days=[['16','周三','60 分'],['17','周四','30 分'],['18','周五','4 小时'],['19','周六','10 分']]
+const mix=Array.from({length:40},(_,i)=>8*(i%5)+Math.floor(i/5))
+const B=[
+[['马原','25 分',()=>group(0)],['史纲','25 分',()=>group(2)],['卡题回看','10 分',()=>weak().slice(0,8)]],
+[['习思想','25 分',()=>group(1)],['昨日卡题','5 分',()=>weak().filter(i=>i<8||i>=16&&i<24).slice(0,3)]],
+[['当代','35 分',()=>group(4)],['思修','25 分',()=>group(3)],['补漏','30 分',()=>[...fresh(),...weak()].slice(0,15)],['五科混背','40 分',()=>mix],['晚间卡题','20 分',()=>weak().slice(0,12)]],
+[['考前速看','10 分',()=>priority().slice(0,5)]]]
+let d=Math.min(3,Math.max(0,Math.floor((Date.now()-Date.parse('2026-12-16T00:00:00+08:00'))/86400000))),b=0,q=[],pos=0,id='',open=false,cue=false
+const done=k=>S.done[k]||{},left=(k,t)=>t.filter(i=>!done(k)[i])
+function get(j){let k=d+'-'+j;return S.queues[k]||B[d][j][2]()}
+function start(j,idx){b=j;id=d+'-'+j;q=j===-1?weak():j===-2?all:get(j);if(j>=0&&q.length)S.queues[id]=q
+pos=idx??(j<0?0:q.findIndex(i=>!done(id)[i]));if(pos<0)pos=q.length;save();show()}
+function jump(j){d=j;let t=B[d].findIndex((_,i)=>left(d+'-'+i,get(i)).length);start(t<0?0:t)}
+const backButton='<button id="back" onclick="previous()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>上一问</button>'
+const nextButton='<button id="next" onclick="nextQuestion()">下一问<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
+function nextQuestion(){if(pos<q.length){pos++;show()}}
+function actions(html){
+  $('actions').innerHTML=backButton+html+(pos<q.length?nextButton:"")
+  $('back').disabled=!pos
+}
+function previous(){if(pos){pos--;show()}}
+function show(){
+  open=false;cue=false
+  $('scroll').className=''
+  $('days').innerHTML=days.map(([a,c,t],i)=>'<button class="'+(d===i?'on':'')+'" aria-pressed="'+(d===i)+'" onclick="jump('+i+')"><b>12/'+a+' '+c+'</b><small>'+t+'</small></button>').join('')
+  $('budget').textContent=d===2?'150 分':days[d][2]
+  $('extra').hidden=d!==2
+  let options=b<0?'<option selected disabled>'+(b===-1?'重背卡题':'全部 40 问')+'</option>':''
+  $('blocks').innerHTML=B[d].map(([a,t],j)=>{
+    let z=get(j),n=z.length?(z.length-left(d+'-'+j,z).length)+' / '+z.length:'—'
+    options+='<option value="'+j+'" '+(j===b?'selected':'')+'>'+a+'　'+t+'　'+n+'</option>'
+    return '<button class="'+(b===j?'on':'')+'" onclick="start('+j+')"><span>'+a+'<small>'+t+'</small></span><small>'+n+'</small></button>'
+  }).join('')
+  $('task').innerHTML=options+(d===2?'<option disabled>选择题错项　90 分</option>':'')
+  let w=weak().length,n=all.length-fresh().length
+  $('count').innerHTML='已评 <b>'+n+'</b> / 40<span>　能背 '+(n-w)+'</span>'
+  $('retry').textContent='卡题 '+w;$('retry').disabled=!w
+  let i=q[pos],end=i===undefined
+  $('bar').max=q.length||1;$('bar').value=pos;$('hint').hidden=end
+  $('number').innerHTML='<b>'+Math.min(pos+1,q.length)+'</b> / '+q.length
+  $('answer').textContent='';$('scroll').scrollTop=0
+  if(end){
+    let j=B[d].findIndex((_,n)=>n!==b&&left(d+'-'+n,get(n)).length)
+    $('meta').textContent=b<0?(b===-1?'卡题':'全部'):B[d][b][0]
+    $('name').textContent=!q.length?'暂无题目':left(id,q).length?'已翻到末尾':'本组完成'
+    actions((q.length?'<button onclick="again()">再背一轮</button>':'')+(j>=0?'<button class="primary" onclick="start('+j+')">'+B[d][j][0]+' →</button>':!q.length?'<button class="primary" onclick="directoryOpen()">目录</button>':''))
+    return
+  }
+  let [s,u,t]=Q[i]
+  $('meta').textContent=s+'　'+u[0]+'套 · '+u.slice(4)
+  $('name').textContent=t;$('hint').textContent='看口诀'
+  actions('<button class="primary" onclick="reveal()">核对答案</button>')
+}
+function fit(){
+  let area=$('scroll')
+  area.className=''
+  if(!open)return
+  if(area.scrollHeight>area.clientHeight)area.className='tight'
+  if(area.scrollHeight>area.clientHeight)area.className='tight compact'
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe($('scroll'))
+function reveal(){
+  open=true;$('answer').innerHTML=Q[q[pos]][4];$('hint').textContent=Q[q[pos]][3];cue=true
+  actions('<button id="rateBad" onclick="rate(1)">卡住了</button><button class="primary" onclick="rate(2)">能背了</button>')
+  fit();$('scroll').scrollTop=0
+}
+function rate(v){if(!open)return;let i=q[pos];S.marks[i]=v;(S.done[id]??={})[i]=1;pos++;if(b>=0)while(pos<q.length&&done(id)[q[pos]])pos++;save();show()}
+function again(){S.done[id]={};if(b>=0)delete S.queues[id];start(b,0)}
+function directoryOpen(){
+  subjectsFor(Math.floor((q[pos]??q[0]??0)/8))
+  $('directory').showModal()
+}
+function subjectsFor(n){
+  $('subjects').innerHTML=[0,1,2,3,4].map(j=>'<button class="'+(n===j?'on':'')+'" onclick="subjectsFor('+j+')">'+Q[8*j][0].slice(3)+'</button>').join('')
+  $('list').innerHTML=group(n).map(i=>{
+    let [,u,t]=Q[i],v=S.marks[i]
+    return '<button onclick="pick('+i+')"><small>'+u[0]+'套</small>'+t+'<span class="mark '+(v===1?'bad':'ok')+'">'+(v===1?'卡住':v===2?'能背':'')+'</span></button>'
+  }).join('')
+  $('list').scrollTop=0
+}
+function pick(i){$('directory').close();start(-2,i)}
+$('directory').onclick=e=>{if(e.target===$('directory')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}}
+$('hint').onclick=()=>{cue=!cue;$('hint').textContent=cue?Q[q[pos]][3]:'看口诀';fit()}
+$('retry').onclick=()=>start(-1)
+jump(d)
+</script></html>

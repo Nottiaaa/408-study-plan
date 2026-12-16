@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 考研政治大题研判</title>
+<style>
+:root{--ink:#203733;--muted:#60736d;--teal:#105b50;--line:#d7dfd7;--paper:#fffefa;--tint:#e3efe9;--red:#b43626;--gap:clamp(12px,2.3vh,22px)}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;height:100%}
+body{background:#f4f4ed;color:var(--ink);font:16px/1.5 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;touch-action:manipulation}
+button:enabled:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible{outline:3px solid #cd952c;outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+button[hidden],div[hidden]{display:none}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.row,header,nav,#actions,#tools,#back,#browse,h1{display:flex;align-items:center;gap:10px}
+.row,header{justify-content:space-between}
+small,#count,#meta,#prev,#extra,#number{color:var(--muted);font-size:14px}
+main{max-width:1080px;margin:auto;height:100vh;height:100dvh;max-height:870px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:var(--gap);padding:clamp(14px,3.8vh,40px) 24px}
+h1{font:700 29px/1.3 "Songti SC",serif;white-space:nowrap}
+h1 svg{color:var(--teal);width:28px;height:28px}
+#tools{gap:14px}
+#count b{color:var(--teal);font-size:17px}
+#browse,#retry{font-size:15px;padding:7px 12px}
+#browse{gap:7px;border:1px solid #cfd8d0;background:var(--paper)}
+#retry{color:#9a432c;background:#f8e7dd}
+#retry:disabled{color:var(--muted);opacity:1;background:#e7eae3}
+nav{gap:6px}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:12px 0;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;color:var(--muted)}
+nav button.on{color:var(--teal);background:var(--tint);border-color:var(--teal)}
+nav button.on small{color:var(--teal)}
+nav b{font-weight:600}
+section{min-height:0;display:grid;grid-template-columns:clamp(220px,25%,270px) minmax(0,1fr);gap:var(--gap)}
+aside{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 2px}
+aside h3{font-size:15px;font-weight:500;padding:0 12px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+#blocks{display:grid;gap:6px}
+#blocks button{display:flex;text-align:left;align-items:center;justify-content:space-between;font-weight:600;padding:12px 14px}
+#blocks small{font-size:13px;display:block;margin-top:2px;font-weight:400}
+#blocks button.on,.primary,#subjects .on{background:var(--teal);color:#fff}
+#blocks .on small{color:#dbede6}
+#extra{border-top:1px solid var(--line);padding:14px 12px}
+#task{display:none}
+article,dialog{border-radius:20px;background:var(--paper);border:1px solid #dce2d8;box-shadow:0 5px 18px #243c3206}
+article{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;min-height:0;min-width:0;padding:clamp(16px,3vh,30px) clamp(20px,3vw,38px)}
+#meta{font-size:15px;font-weight:500;color:var(--teal)}
+#top{min-width:0}
+#number{white-space:nowrap}
+#number b{color:var(--ink);font-size:17px}
+progress{width:100%;height:4px;appearance:none;border:0;overflow:hidden;border-radius:8px;margin-top:12px;background:#e9eee8}
+progress::-webkit-progress-bar{background:#e9eee8}
+progress::-webkit-progress-value{background:#348979;border-radius:8px}
+progress::-moz-progress-bar{background:#348979}
+#scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:12px 0}
+#inner{flex:none;margin:auto 0;text-align:center;padding:6px 0}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.4;letter-spacing:.02em}
+#hint{margin-top:18px;padding:7px 17px;font-weight:600;background:#fbefd5;color:#86561c;border-radius:24px;max-width:100%}
+#answer{font:clamp(22px,2.3vw,26px)/1.8 "Kaiti SC",STKaiti,KaiTi,serif;text-align:justify}
+#answer:not(:empty){margin:22px auto 0;max-width:29em}
+strong,.bad{color:var(--red)}
+#actions{padding-top:14px;border-top:1px solid #e6e9e2;gap:12px}
+#actions button{flex:1;font-weight:600;padding:12px 8px}
+#actions :is(#back,#next){flex:0 0 auto;justify-content:center;color:var(--muted);font-size:15px;font-weight:500;gap:4px}
+#rateBad{background:#fbeae3;color:#a53424}
+dialog{width:min(94vw,650px);max-height:92dvh;padding:22px;color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;gap:15px}
+dialog::backdrop{background:#112d2661;backdrop-filter:blur(3px)}
+#close{display:flex;padding:9px}
+#subjects{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+#subjects button{padding:8px 0;border-radius:8px}
+#list{overflow:auto;overscroll-behavior:contain}
+#list button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border-top:1px solid #e5e9e2;border-radius:0;padding:13px 10px}
+#list small{flex:none}#list .mark{margin-left:auto;font-size:14px;white-space:nowrap}
+.ok{color:var(--teal)}
+#save:not(:empty){position:fixed;left:50%;transform:translateX(-50%);top:0;font-size:12px;color:var(--red);background:#fff4e9;padding:0 8px}
+@media(hover:hover){button:not(.on,.primary,#hint,#rateBad):enabled:hover{background:#e8eee8}.primary:hover{background:#0b493e}#hint:hover,#rateBad:hover{filter:brightness(.96)}}
+@media(max-height:700px){:root{--gap:10px}main{padding-block:14px}nav button{padding:7px 0}aside{padding:0;gap:5px}#blocks{gap:4px}#blocks button{padding:7px 12px}#blocks small{margin:0}#extra{padding:6px 12px}article{padding-block:14px}#actions{padding-top:9px}#hint{margin-top:10px}#answer:not(:empty){margin-top:14px}#scroll{padding:6px 0}}
+@media(max-width:760px),(max-height:560px){
+:root{--gap:10px}
+main{padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+section{display:flex;flex-direction:column}article{flex:1;padding:16px;border-radius:15px}
+h1{font-size:22px;gap:6px}h1 svg{width:22px;height:22px}
+#tools{gap:6px}#count,#retry,#browse{font-size:13px}#count b{font-size:14px}#retry,#browse{padding:7px 9px}#browse svg{display:none}
+nav{gap:3px}nav button{flex-direction:column;padding:6px 0;gap:1px;font-size:14px}nav small{font-size:12px}
+aside{display:none}#task{display:block;flex:none;background:#e9ece4;width:100%;border:1px solid #d5dcd1;padding:7px 10px;font-size:15px;color:var(--teal)}
+#meta,#number,#number b{font-size:14px}progress{margin-top:9px}h2{font-size:24px}#hint{margin-top:14px;font-size:15px}
+#answer{font-size:21px;line-height:1.7}#answer:not(:empty){margin-top:16px}#actions{gap:7px;padding-top:10px}#actions button{padding:11px 6px}#actions :is(#back,#next){font-size:14px;gap:0}
+dialog{padding:14px;gap:10px}#subjects button{font-size:14px}#list button{font-size:15px;gap:7px;padding:11px 3px}
+}
+@media(max-width:540px){h1 span,#count span{display:none}#count{margin-right:3px}#tools{gap:5px}}
+@media(max-width:365px){h1 svg,#back svg,#next svg{display:none}#actions button{font-size:14px}#meta,#number,#number b{font-size:13px}#answer{font-size:19px}#browse,#retry{padding:6px}}
+@media(max-height:590px){nav button{flex-direction:row;gap:5px;font-size:13px}nav small{display:none}article{padding:10px 14px}#scroll,#inner{padding:3px 0}#answer{font-size:19px;line-height:1.55}h2{font-size:21px}#hint{margin-top:7px;padding:5px 13px}#actions button{padding:8px 4px}#actions{padding-top:6px}#answer:not(:empty){margin-top:9px}}
+@media(max-height:460px) and (min-width:510px){main{grid-template-columns:minmax(0,1fr) minmax(210px,34%);grid-template-rows:auto auto 1fr;gap:6px}header{grid-column:1/-1}nav{grid-column:1}section{display:contents}#task{grid-column:2;grid-row:2;padding:4px 7px;font-size:13px}article{grid-column:1/-1;grid-row:3}#tools button{padding:4px 9px}#hint{margin:0 0 0 12px}h2{display:inline}#answer:not(:empty){max-width:100%}}
+#scroll.tight #inner{padding:0}
+#scroll.tight h2{font-size:21px}
+#scroll.tight #hint{margin-top:5px;padding:4px 12px;font-size:14px}
+#scroll.tight #answer{margin-top:8px;font-size:19px;line-height:1.55}
+#scroll.compact #answer{font-size:18px;line-height:1.5}
+@media(max-width:355px) and (max-height:620px){
+:root{--gap:6px}article{padding:8px}#scroll.compact #answer{font-size:17px;line-height:1.45}
+}
+#actions #next{color:var(--teal);background:var(--tint);font-weight:600}
+#actions button{white-space:nowrap}
+@media(max-width:400px){#actions #next svg,#actions #back svg{display:none}#actions{gap:5px}#actions button{padding-inline:5px}}
+section>article{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+#refs{display:flex;justify-content:center;gap:8px}
+#refs button{font-size:14px;color:var(--teal);padding:6px 9px}
+#copy{overflow:auto;line-height:1.75}
+#copy :is(h3,h4,h5){margin:12px 0 4px;color:var(--teal)}
+#copy ul,#copy ol{margin:4px 0;padding-left:1.4em}
+#copy li,#copy p{margin-bottom:7px}
+#copy a{color:var(--teal);margin-right:6px}
+#copy .current strong{display:block}
+#blocks button{gap:5px}
+#blocks button span:last-child{font-size:13px;white-space:nowrap}
+#name{font-size:clamp(21px,2.25vw,29px);text-wrap:balance}
+#next{display:flex;align-items:center}
+#scroll.compact #name{font-size:18px}
+@media(max-width:430px){#count{display:none}#refs button{padding:4px 6px;font-size:13px}#meta{font-size:12px}#actions button{padding-inline:2px;font-size:14px}}
+@media(max-height:620px){#scroll.compact #answer{font-size:16px;line-height:1.4}#scroll.compact #name{font-size:16px}#refs button{padding-block:2px}}
+</style>
+<main>
+<header>
+<h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>政治<span> · 大题研判</span></h1>
+<div id="tools"><div id="count"></div><button id="retry"></button><button id="browse" onclick="directoryOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录</button></div>
+</header>
+<nav id="days" aria-label="题号"></nav>
+<section>
+<aside><h3 class="row"><b>本题考点</b><span id="budget"></span></h3><div id="blocks"></div></aside>
+<select id="task" aria-label="切换背诵任务" onchange="pick(Number(this.value))"></select>
+<article>
+<div class="row" id="top"><span id="meta"></span><span id="number"></span></div>
+<progress id="bar" aria-label="本组进度"></progress>
+<div id="scroll"><div id="inner"><h2 id="name"></h2><button id="hint"></button><div id="answer" aria-live="polite"></div></div></div>
+<div id="refs"><button onclick="reference(2)">详答</button><button onclick="reference(0)">命题依据</button><button onclick="reference(1)">大李子必背</button></div><div id="actions"></div>
+</article>
+</section>
+</main>
+<dialog id="directory" aria-labelledby="dirTitle">
+<div class="row"><h3 id="dirTitle">全部 25 问</h3><button id="close" aria-label="关闭" onclick="$('directory').close()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="subjects"></div><div id="list"></div>
+</dialog>
+<span id="save" role="status"></span>
+<template id="ref0-0">
+<div class="evidence-grid">
+<div><h3>2026 时政</h3><ul class="current"><li><strong><a href="https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202602/t20260224_1429152.html" target="_blank" rel="noopener noreferrer">2 月正确政绩观学习教育 <span aria-hidden="true">↗</span></a></strong><span>实绩接受实践、人民和历史检验。</span></li><li><strong><a href="https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2026/2026_zt03/yw/202603/t20260314_1430877.html" target="_blank" rel="noopener noreferrer">“十五五”规划纲要 <span aria-hidden="true">↗</span></a></strong><span>因地制宜发展新质生产力，推进经济社会发展全面绿色转型。</span></li></ul></div>
+<div><h3>历年真题</h3><ul class="timeline"><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2026" target="_blank" rel="noopener noreferrer">2026 卷 <span aria-hidden="true">↗</span></a><span>人工智能与资本构成、科技对生产力的作用</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2025" target="_blank" rel="noopener noreferrer">2025 卷 <span aria-hidden="true">↗</span></a><span>顶层设计与摸着石头过河中的知行关系</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2020" target="_blank" rel="noopener noreferrer">2020 卷 <span aria-hidden="true">↗</span></a><span>生物防治中的唯物辩证法与创新思维</span></li></ul></div>
+</div>
+</template>
+<template id="ref0-1">
+<div class="lecture-item"><h4>主观能动性和客观规律性的统一</h4>
+<p>一方面，尊重客观规律是正确发挥主观能动性的前提。规律是事物变化发展过程中本身所固有的内在的、本质的、必然的联系。人们只有在认识和掌握客观规律的基础上，才能正确地认识世界，有效地改造世界。</p>
+<p>另一方面，只有充分发挥主观能动性，才能正确认识和利用客观规律。承认规律的客观性，并不是说人在规律面前无能为力、无所作为。人能够通过自觉活动去认识规律，并按照客观规律去改造世界，以满足自身的需要。实践则是客观规律性和主观能动性统一的基础。</p>
+</div>
+<div class="lecture-item"><h4>联系原理和系统思维</h4>
+<p>联系是指事物内部各要素之间和事物之间相互影响、相互制约和相互作用的关系。联系和发展的观点是唯物辩证法的总观点，集中体现了唯物辩证法的总特征。</p>
+<p>联系具有客观性、普遍性、多样性、条件性的特点。</p>
+<p>事物的联系是事物本身固有的，不以人的意志为转移。</p>
+<p>世界上一切事物都处于普遍联系之中。任何事物都不能孤立存在，都同其他事物处于一定的相互联系之中；整个世界是相互联系的统一整体。</p>
+<p>万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点观察事物，才能把握事物发展规律。系统观念（思维）是运用事物普遍联系的观点，把握系统与要素、要素与要素、结构与层次、系统与环境之间相互联系和作用的动态过程，是基础性的思想和工作方法。</p>
+</div>
+<div class="lecture-item"><h4>事物发展原理</h4>
+<p>发展是前进上升的运动。发展的实质是新事物的产生和旧事物的灭亡。新事物是不可战胜的，新事物符合历史前进方向、具有远大前途。</p>
+<p>事物发展是前进性与曲折性的统一，呈现“螺旋式上升、波浪式前进”的过程。</p>
+<p>我们要用发展的眼光看问题，将事物看作一个不断变化发展的动态过程。要推动新事物的发展，支持新事物，促进新事物成长。对事物发展的前途充满信心，坚信新事物必然战胜旧事物，既要看到光明前景，也要脚踏实地解决当下问题。</p>
+</div>
+<div class="lecture-item"><h4>矛盾的普遍性和特殊性</h4>
+<p>世界是充满矛盾的，矛盾存在于一切事物之中以及事物发展过程的始终，矛盾无时不在，无处不有。我们要承认矛盾、正视矛盾，不能回避问题和矛盾。</p>
+<p>矛盾的普遍性即矛盾的共性，矛盾的特殊性即矛盾的个性；任何现实存在的事物的矛盾都是共性和个性的有机统一，共性寓于个性之中，没有离开个性的共性，也没有离开共性的个性。</p>
+<p>矛盾的特殊性是指各个具体事物的矛盾、每一个矛盾的各个方面在发展的不同阶段上各有其特点。一是不同事物的矛盾各有其特点，二是同一事物的矛盾在不同发展过程和发展阶段各有不同特点，三是构成事物的诸多矛盾以及每一矛盾的不同方面各有不同的性质、地位和作用。</p>
+<p>矛盾的特殊性决定了事物的不同性质。要求我们做到具体问题具体分析、因地制宜，只有如实分析矛盾特殊性，才能准确把握事物的本质和发展规律。</p>
+</div>
+<div class="lecture-item"><h4>主要矛盾和次要矛盾</h4>
+<p>事物是由多种矛盾构成的。主要矛盾是矛盾体系中处于支配地位、对事物发展起决定作用的矛盾。次要矛盾是矛盾体系中处于从属地位、对事物发展起次要作用的矛盾。</p>
+<p>事物的性质是由主要矛盾的主要方面所决定的。</p>
+<p>我们要坚持“两点论”和“重点论”的统一。“两点论”是指在分析事物的矛盾时，不仅要看到矛盾体系中存在主要矛盾、矛盾的主要方面，而且要看到次要矛盾、矛盾的次要方面。“重点论”是指要着重把握主要矛盾、矛盾的主要方面，并以此作为解决问题的出发点。这要求我们，看问题既要全面地看，又要看主流、大势、发展趋势。</p>
+</div>
+<div class="lecture-item"><h4>辩证思维、历史思维、系统思维、战略思维和创新思维</h4>
+<h5>辩证思维</h5>
+<p>辩证思维就是在分析和解决问题时贯彻运用唯物辩证法的基本观点和方法，辩证思维的实质就是按照事物本身的矛盾、联系、发展去认识事物，坚持联系、发展、全面的观点。</p>
+<p>要把握事物之间的普遍联系，树立系统整体观念。</p>
+<p>要坚持发展的眼光，动态看待事物变化。</p>
+<p>要坚持矛盾分析方法，要做到两点论与重点论相结合。把握矛盾普遍性与特殊性辩证关系，坚持具体问题具体分析。</p>
+<p>要注重实践，坚持一切从实际出发，实事求是。</p>
+<h5>历史思维</h5>
+<p>历史思维能力是辩证思维与历史眼光的结合，我们要以史为鉴、知古鉴今，善于运用历史眼光认识发展规律，从而指导现实工作。</p>
+<p>历史、现实、未来是相通的，历史是过去的现实，现实是未来的历史。培养历史思维，能够使我们正确理解和掌握历史知识，认识历史发展规律，进而对社会现实问题进行科学的观察与思考。</p>
+<h5>系统思维</h5>
+<p>万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点观察事物，才能把握事物发展规律。系统观念（思维）是运用事物普遍联系的观点，把握系统与要素、要素与要素、结构与层次、系统与环境之间相互联系和作用的动态过程，是基础性的思想和工作方法。</p>
+<h5>创新思维</h5>
+<p>创新思维能力是对常规思维的突破，是破除迷信，超越陈规，善于因时制宜、知难而进、开拓创新的能力。创新思维能力意味着不墨守成规、在求新、求变中创造性地提出问题和解决问题。</p>
+<h5>战略思维</h5>
+<p>战略问题是一个政党、一个国家的根本性问题。战略思维能力强调思维的整体性、全局性、长期性，是高瞻远瞩、统揽全局、善于把握事物发展总体趋势和方向的能力。要增强战略的前瞻、全局性，以科学的战略预见未来、引领未来。</p>
+</div>
+<div class="lecture-item"><h4>认识的本质与认识过程</h4>
+<p>人的认识过程，首先是从实践到认识的过程，即从实践中产生感性认识，然后能动地发展到理性认识，这是认识过程中的第一次飞跃。</p>
+<p>又由理性认识到实践、这是第二次能动的飞跃，也是认识过程中更为重要的一次飞跃。</p>
+<p>同时也是实践、认识、再实践、再认识，反复循环和无限发展的辩证过程。这个过程既不是封闭式的循环，也不是直线式的发展，往往充满了曲折以至反复，因而是一个波浪式前进和螺旋式上升的过程。</p>
+</div>
+<div class="lecture-item"><h4>实践与认识的辩证统一关系</h4>
+<p>实践是人类能动地改造世界的社会性的客观物质性活动。实践决定认识：实践是认识的基础，实践是认识的来源和认识发展的动力、是检验认识是否具有真理性的唯一标准。</p>
+<p>认识是主体在实践基础上对客体的能动反映、具有目的性、计划性创造性、对实践具有能动的指导作用。</p>
+</div>
+<div class="lecture-item"><h4>感性认识与理性认识</h4>
+<p>感性认识是人们在实践基础上、由感觉器官直接感受到的关于事物的现象、事物的外部联系。</p>
+<p>理性认识是指人们借助抽象思维、在概括整理大量感性材料的基础上、达到关于事物的本质、全体、内部联系和事物自身规律性的认识。</p>
+<p>感性认识是认识过程的起点，是达到理性认识的必经阶段，没有感性认识、就没有理性认识。感性认识是认识的初级阶段、理性认识是认识的高级阶段；感性认识是理性认识的基础，感性认识有待于发展和深化为理性认识。</p>
+<p>从感性认识上升到理性认识，必须具备两个基本条件；</p>
+<p>第一，投身实践，深入调查，获取十分丰富和合乎实际的感性材料。</p>
+<p>第二，经过思考的作用，运用理论思维和科学抽象，将丰富的感性材料加以去粗取精，去伪存真、由此及彼、由表及里的处理加工。</p>
+</div>
+<div class="lecture-item"><h4>理论创新与实践创新</h4>
+<p>实践创新为理论创新提供不竭的动力源泉。</p>
+<p>实践创新是理论创新的基础。</p>
+<p>理论创新为实践创新提供科学的行动指南。</p>
+<p>要努力实现理论创新和实践创新的良性互动。</p>
+</div>
+<div class="lecture-item"><h4>人民群众</h4>
+<p>人民是历史的创造者，是推动社会历史发展的决定力量，是物质财富和精神财富的创造者，是社会变革的决定力量，是真正的英雄。</p>
+<p>中国式现代化是全体中国人民的事业，必须紧紧依靠人民。全面建成社会主义现代化强国，人民是决定性力量。</p>
+</div>
+<div class="lecture-item"><h4>科学技术</h4>
+<p>科学技术是推动社会发展的重要动力。在现代社会，科学技术日益成为生产发展的决定性因素。科学技术是先进生产力的集中体现和主要标志，是第一生产力。</p>
+<p>科学技术的发展是一把“双刃剑”，在促进经济和社会发展造福于人类的同时，也会出现一些消极现象和后果。</p>
+<p>科学技术在运用于社会时所遇到的问题，往往是因为人们对自然规律和人与自然的关系认识不够、缺乏对科学技术消极后果强有力的控制手段所造成的，应始终坚持使科学技术为人类社会的健康发展服务，让科技为人类造福。</p>
+</div>
+<div class="lecture-item"><h4>人与自然</h4>
+<p>自然界是人类社会形成的自然基础，是人类社会存在和发展的永恒的、必要的条件，人类社会的存在和发展又反过来影响并不断改变着自然界。</p>
+<p>人类在实践活动中按照自己的意愿改造世界的同时必须遵循自然规律，否则将会导致人与自然关系的失衡。马克思认为，应当合理地调节人与自然之间的物质变换，在最无愧于和最适合人类本性的条件下进行这种物质变换。</p>
+<p>人与自然是生命共同体，人类必须尊重自然、顺应自然、保护自然，坚持人与自然和谐共生。</p>
+</div>
+<div class="lecture-item"><h4>对立统一规律</h4>
+<p>矛盾是反映事物内部或事物之间对立统一关系的哲学范畴。无条件的、绝对的斗争性和有条件的、相对的同一性相结合，构成了事物的矛盾运动，推动着事物的变化发展。</p>
+<p>矛盾的同一性表现为矛盾双方相互依存、相互贯通，并在一定条件下相互转化。矛盾的斗争性表现为矛盾双方相互排斥、相互分离。观察和处理问题时，要在斗争性中把握同一性，在同一性中把握斗争性。</p>
+</div>
+<div class="lecture-item"><h4>量变质变规律</h4>
+<p>量变是质变的必要准备，质变是量变的必然结果。量变达到一定程度必然引起质变，质变又为新的量变开辟道路。既要重视量的积累，又要在条件成熟时促成质变。</p>
+</div>
+</template>
+<template id="ref1-0">
+<div class="evidence-grid">
+<div><h3>2026 时政</h3><ul class="current"><li><strong>二十届五中全会</strong><span>专题部署全面从严治党，提出人民监督和自我革命两个答案。 <a href="https://www.moj.gov.cn/gwxw/ttxw/202610/t20261029_541208.html" target="_blank" rel="noopener noreferrer">五中全会公报 <span aria-hidden="true">↗</span></a> <a href="https://www.scge.gov.cn/html/website/outsite/xinwenzhongxin/shizhengyaowen/c2116923223571578881.html" target="_blank" rel="noopener noreferrer">《决定》及说明 <span aria-hidden="true">↗</span></a></span></li><li><strong>“十五五”规划纲要与政府工作报告</strong><span>部署科技创新与产业创新融合，强调投资于物和投资于人紧密结合。 <a href="https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2026/2026_zt03/yw/202603/t20260314_1430877.html" target="_blank" rel="noopener noreferrer">“十五五”规划纲要 <span aria-hidden="true">↗</span></a> <a href="https://www.miit.gov.cn/xwfb/szyw/art/2026/art_a0f73af7d13b44b080ae9b71903939af.html" target="_blank" rel="noopener noreferrer">2026 年政府工作报告 <span aria-hidden="true">↗</span></a></span></li></ul></div>
+<div><h3>历年真题</h3><ul class="timeline"><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2026" target="_blank" rel="noopener noreferrer">2026 卷 <span aria-hidden="true">↗</span></a><span>四中全会规划《建议》中的双循环与共同富裕</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2025" target="_blank" rel="noopener noreferrer">2025 卷 <span aria-hidden="true">↗</span></a><span>三中全会改革部署中的制度成果与发展动力</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2022" target="_blank" rel="noopener noreferrer">2022 卷 <span aria-hidden="true">↗</span></a><span>十九届六中全会历史决议与党的理论创新</span></li></ul></div>
+</div>
+</template>
+<template id="ref1-1">
+<div class="lecture-item"><h4>新时代以来取得的成就</h4>
+<p>中国共产党成功推进和拓展了中国式现代化。习近平新时代中国特色社会主义思想，为全面建设社会主义现代化国家提供了根本遵循与科学指引。党中央立足新发展阶段，要求完整、准确、全面贯彻新发展理念，加快构建新发展格局，坚定不移推进高质量发展。</p>
+<p>在习近平新时代中国特色社会主义思想科学指引下，党带领全国人民持续全面深化改革、稳步扩大高水平开放，不断增进民生福祉；统筹推动经济社会高质量发展与高水平科技自立自强。全党全国以中国式现代化推进强国建设、民族复兴伟业，推动中华民族伟大复兴进入不可逆转的历史进程。</p>
+</div>
+<div class="lecture-item"><h4>五位一体</h4>
+<h5>经济建设</h5>
+<p>完整、准确、全面贯彻新发展理念，是遵循我国经济发展客观规律的关键。当前我国经济已由高速增长阶段转向高质量发展阶段。国家持续推进供给侧结构性改革，大力培育发展新质生产力，加快构建新发展格局，推动经济发展实现质的有效提升和量的合理增长。这既为中国式现代化建设筑牢坚实的物质基础，也不断适配人民群众日益增长的美好生活需要。</p>
+<h5>政治建设</h5>
+<p>我国全过程人民民主是全链条、全方位、全覆盖的民主，是最广泛、最真实、最管用的社会主义民主。我国走中国特色社会主义政治发展道路，以全过程人民民主保障人民当家作主，依托全面依法治国筑牢法治底线，持续推进国家治理体系和治理能力现代化，既保证政治稳定，又充分吸纳民意、汇集民智，实现民主与治理高效统一。</p>
+<h5>文化建设</h5>
+<p>文化自信是更基础、更广泛、更深厚的自信，是最深沉持久的力量。没有文化繁荣兴盛，就没有民族伟大复兴。新时代坚持马克思主义指导地位，统筹中华优秀传统文化、革命文化、社会主义先进文化建设，依托社会主义核心价值观引领社会思潮，不断提升文化软实力与国民精神面貌，为民族复兴筑牢精神根基，丰富人民精神世界。</p>
+<h5>社会建设</h5>
+<p>江山就是人民，人民就是江山；民心是最大的政治。增进民生福祉是全面建设社会主义现代化国家的应有之义。必须始终坚持把实现人民对美好生活的向往作为现代化建设的出发点和落脚点，不断增进民生福祉，努力使人民生活更加幸福美好。新时代始终坚持以人民为中心的发展思想，健全社会保障兜底体系，扎实推进共同富裕。</p>
+<h5>生态文明建设</h5>
+<p>生态文明是中华民族永续发展的千年大计，功在当代、利在千秋。绿水青山就是金山银山，要坚持人与自然和谐共生，守住生态红线、环境底线、资源上线。</p>
+<p>建设美丽中国以人与自然和谐共生为核心，统筹发展与保护，坚持绿色发展道路，统筹产业绿色转型、兼顾当代发展与后代永续发展，实现经济效益、社会效益、生态效益协同并进。</p>
+</div>
+<div class="lecture-item"><h4>全面深化改革与对外开放</h4>
+<p>改革开放是当代中国最显著的特征、最壮丽的气象，是决定当代中国命运的关键一招，也是决定实现“两个一百年”奋斗目标、实现中华民族伟大复兴的关键一招。新时代坚持全面深化改革，破除体制机制障碍，持续解放生产力、释放全社会创新活力；稳步推进高水平对外开放，以开放促改革、促发展。</p>
+</div>
+<div class="lecture-item"><h4>全题型通用收尾</h4>
+<p>新时代新征程，必须坚持习近平新时代中国特色社会主义思想，坚持党的全面领导，统筹推进“五位一体”总体布局、协调落实“四个全面”战略布局，立足新发展阶段，贯彻新发展理念，构建新发展格局，坚定不移推进高质量发展。依靠中国式现代化攻坚克难，稳步迈向强国目标，推动中华民族伟大复兴不断走向新的胜利。</p>
+</div>
+<div class="lecture-item"><h4>原因、意义、措施类答题模板</h4>
+<h5>原因</h5>
+<p>党和国家之所以大力推进〔材料事项〕</p>
+<p>第一，从理论层面来讲，推进〔材料事项〕是贯彻落实习近平新时代中国特色社会主义思想的必然要求，契合新时代党治国理政的内在逻辑；</p>
+<p>第二，从现实国情来看，我国发展阶段发生深刻变化，社会主要矛盾出现新转变，推进〔材料事项〕顺应时代发展规律，符合国内发展客观需求；</p>
+<p>第三，从根本立场分析，开展各项工作须始终坚守以人民为中心的发展立场。推进〔材料事项〕既能补齐我国当下发展短板、化解各类现实矛盾，满足人民日益增长的美好生活需要。又可以为中国式现代化稳步推进扫清障碍，护航中华民族伟大复兴行稳致远。</p>
+<h5>意义</h5>
+<p>〔材料事项〕是新时代治国理政的重要实践，在习近平新时代中国特色社会主义思想指引下，对内能够夯实经济物质、政治制度、文化精神、民生社会、生态环境多重根基；对外能提升我国国际话语权。既满足人民美好生活需要，又为高质量发展注入强劲动力，推动中国式现代化稳步前进，推动中华民族伟大复兴不断走向新的胜利。</p>
+<h5>措施</h5>
+<p>党和国家落地实施〔材料事项〕，要始终以习近平新时代中国特色社会主义思想作为行动指南。</p>
+<p>其一，牢牢坚持党的全面领导，发挥党总揽全局、协调各方的作用，为〔材料事项〕各项工作提供最坚实的政治保证。</p>
+<p>其二，牢牢站稳以人民为中心的立场，把满足人民美好生活需要作为工作出发点，补齐民生短板，扎实推进共同富裕。</p>
+<p>其三，立足新发展阶段认清时代特征，以新发展理念引领发展路径，加快构建新发展格局，以高质量发展为核心主题，兼顾发展与安全，同步推进科教兴国、科技自立自强、新质生产力培育，夯实发展硬实力。</p>
+</div>
+<div class="lecture-item"><h4>为什么必须持之以恒推进全面从严治党？</h4>
+<ol><li><strong>长期执政的内在要求。</strong>中国共产党作为长期执政的马克思主义政党，必须始终保持解决大党独有难题的清醒和坚定，不断增强自我净化、自我完善、自我革新、自我提高能力。</li><li><strong>应对外部风险的需要。</strong>外部环境复杂严峻，改革发展稳定任务艰巨繁重。必须提高党的长期执政能力，保持党的先进性和纯洁性，保持党同人民群众的血肉联系，使党在应对风险考验中始终成为全国人民的主心骨。</li><li><strong>新时代实践经验的要求。</strong>新时代全面从严治党取得历史性、开创性成就。勇于自我革命是我们党区别于其他政党的显著标志，必须以党的政治建设为统领，健全全面从严治党体系。</li><li><strong>防范现实危险的要求。</strong>执政考验、改革开放考验、市场经济考验、外部环境考验将长期存在，精神懈怠、能力不足、脱离群众、消极腐败的危险也将长期存在。必须持之以恒正风肃纪反腐，确保党始终成为中国特色社会主义事业的坚强领导核心。</li></ol>
+</div>
+<div class="lecture-item"><h4>健全全面从严治党体系对推进中国式现代化有什么意义？</h4>
+<ol><li><strong>提供理论指引。</strong>习近平党建思想深化了对马克思主义执政党建设规律的认识，为以党的自我革命引领社会革命提供了根本指引。</li><li><strong>巩固执政根基。</strong>完善党内法规制度体系，健全巡视巡察和监督机制，推动正风肃纪反腐，有利于维护群众利益、赢得群众信任、巩固党的长期执政地位。</li><li><strong>加强党的自身建设。</strong>把管党治党的要求贯穿党的各方面建设，能够及时发现和解决自身存在的问题，保持党的先进性和纯洁性，使党永葆生机活力。</li><li><strong>提供政治保证。</strong>提升党的政治领导力、思想引领力、群众组织力和社会号召力，能够团结带领全国人民应对风险挑战，为以中国式现代化全面推进中华民族伟大复兴提供坚强政治保证。</li></ol>
+</div>
+</template>
+<template id="ref2-0">
+<div class="evidence-grid">
+<div><h3>2026 时政</h3><ul class="current"><li><strong><a href="https://www.kflz.gov.cn/sitesources/xxjjjcw/page_pc/xsqjw/fqq/ywyl/article01c60a70907248408996cef0ce0d6724.html" target="_blank" rel="noopener noreferrer">长征胜利 90 周年 <span aria-hidden="true">↗</span></a></strong><span>10 月纪念讲话回顾遵义会议开启独立自主解决中国革命实际问题的新阶段。</span></li><li><strong><a href="https://www.ccdi.gov.cn/toutun/202611/t20261113_522178.html" target="_blank" rel="noopener noreferrer">孙中山诞辰 160 周年 <span aria-hidden="true">↗</span></a></strong><span>11 月纪念讲话将振兴中华的理想与民族复兴相联系。</span></li><li><strong><a href="https://www.mfa.gov.cn/web/ziliao_674904/zyjh_674906/202607/t20260701_11955500.shtml" target="_blank" rel="noopener noreferrer">建党 105 周年 <span aria-hidden="true">↗</span></a></strong><span>7 月纪念讲话回顾党的四个历史时期。</span></li></ul></div>
+<div><h3>历年真题</h3><ul class="timeline"><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2026" target="_blank" rel="noopener noreferrer">2026 卷 <span aria-hidden="true">↗</span></a><span>坚持以经济建设为中心的原因、中国式现代化的理论意义</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2022" target="_blank" rel="noopener noreferrer">2022 卷 <span aria-hidden="true">↗</span></a><span>孙中山建国构想难以实现的原因、党的百年奋斗的意义</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2017" target="_blank" rel="noopener noreferrer">2017 卷 <span aria-hidden="true">↗</span></a><span>长征胜利 80 周年，考长征的历史意义与时代启示</span></li></ul></div>
+</div>
+</template>
+<template id="ref2-1">
+<div class="lecture-item"><h4>党各个时期的任务</h4>
+<p>在新民主主义革命时期，党团结带领人民经过长期革命斗争，推翻帝国主义、封建主义、官僚资本主义这“三座大山”的反动统治，完成新民主主义革命，建立人民民主专政的中华人民共和国。这一历史性胜利，使中国人民从此成为国家的主人，为实现现代化创造了根本社会条件，开辟了中国历史的新纪元。</p>
+<p>在社会主义革命和建设时期，确立了社会主义基本制度，推进社会主义建设。通过大规模工业化、科技与国防建设，初步形成独立完整的工业体系和国民经济体系，教育文化事业逐步发展，为后续改革开放与现代化建设积累了宝贵经验、奠定了坚实基础。</p>
+<p>在改革开放和社会主义现代化建设新时期，我们党作出把党和国家工作中心转移到经济建设上来、实行改革开放的历史性决策，开启了中国式现代化的新长征，为中国式现代化提供了充满新的活力的体制保证和快速发展的物质条件。</p>
+<p>中国特色社会主义进入新时代，党统筹推进“五位一体”总体布局、协调推进“四个全面”战略布局，打赢脱贫攻坚战，历史性解决绝对贫困问题，全面建成小康社会。同时坚定不移全面从严治党，推进国家治理体系和治理能力现代化，推动经济社会高质量发展与科技自立自强，使中华民族伟大复兴进入不可逆转的历史进程。</p>
+</div>
+<div class="lecture-item"><h4>党的领导与贡献</h4>
+<p>中国共产党的领导是中国革命、建设和改革事业取得胜利的根本保证。在[对应历史时期，如新中国成立初期、抗日战争时期等]，面对 [对应形势，如复杂的国内外局势、艰巨的革命任务等]，党立足国情作出 [对应决策，如抗美援朝、建立抗日民族统一战线等] 的历史性选择，这一决策既坚持了马克思主义的科学指引，又契合了人民群众的根本利益。</p>
+<p>中国共产党自诞生之日起，就将为中国人民谋幸福、为中华民族谋复兴作为自己的初心和使命。党没有任何自己特殊的利益，始终代表最广大人民的根本利益，这决定了它能够摆脱一切利益集团的束缚、克服任何艰难险阻，为实现民族独立和人民解放、国家富强和人民幸福而不懈奋斗。</p>
+<p>历史和实践充分证明，中国共产党是领导我们事业的核心力量。中国共产党的领导是历史和人民的选择，是中国特色社会主义最本质的特征和中国特色社会主义制度的最大优势。</p>
+</div>
+<div class="lecture-item"><h4>历史意义类素材</h4>
+<p>是中国近现代史（中华民族发展史）具有划时代意义的里程碑。</p>
+<p>扭转了历史发展颓势，实现历史性跨越，在中国发展进程中留下浓墨重彩的一笔。</p>
+<p>是近代以来无数仁人志士奋斗求索结出的重要成果，承载着民族的期盼。</p>
+<p>回望历史，（对应历史事件）深刻改写了民族命运，为中华民族伟大复兴筑牢道路、制度、精神、物质多重根基，激励一代代中国人持续奋斗奔赴中华民族伟大复兴。</p>
+<p>这场历史变革沉淀下珍贵的经验与精神，跨越时代长久赋能，指引中国人民不断攻坚克难，稳步迈向民族复兴。</p>
+</div>
+<div class="lecture-item"><h4>各类历史事件答题模板</h4>
+<h5>抗争类</h5>
+<p><small>抗争类：抗日战争、虎门销烟、抗美援朝等</small></p>
+<p>是中华民族抵御外来侵略史上的重要里程碑。它结束了近代中国屡屡战败、饱受欺凌的屈辱局面，重塑了中国在世界反侵略格局中的地位。本次抗争洗刷民族耻辱，凝聚全民爱国力量，铸就不朽民族精神，为国内安定发展、国际地位提升创造条件，推动中华民族走出被动挨打的困境，向着民族复兴不断前进。</p>
+<h5>革命建国类</h5>
+<p><small>革命建国类：新中国成立、辛亥革命、建党等</small></p>
+<p>是中国近代革命历程中具有划时代意义的重大里程碑。这场革命完成了近代国人救亡图存道路上至关重要的阶段性使命，为后续国家发展、制度探索与现代化建设扫清诸多阻碍、夯实发展根基，深刻改变中华民族的命运走向，成为中华民族伟大复兴征程里不可或缺的关键一环。</p>
+<h5>改革发展类</h5>
+<p><small>改革发展类：改革开放、土地改革等</small></p>
+<p>是中国现代化建设道路上的重大里程碑。它冲破了原有老旧生产模式与体制机制的桎梏，极大解放和发展了社会生产力，激活了社会发展活力，积累了物质与制度经验，为后续国家工业化推进、经济稳步增长、综合国力稳步提升筑牢物质与制度根基，源源不断为国家富强、民族复兴提供坚实保障。</p>
+<h5>思想运动类</h5>
+<p><small>思想运动类：五四运动、新文化运动、真理标准大讨论</small></p>
+<p>掀起全民思想解放浪潮，打破陈旧思想禁锢，传播先进理念，重塑国民精神面貌。为（革命/建设）提供思想武器与理论指引，凝聚全民进步共识，指引社会进步。</p>
+</div>
+<div class="lecture-item"><h4>遵义会议</h4>
+<p>第五次反“围剿”失败后，红军被迫长征，途中又遭受重大损失。1935 年 1 月，遵义会议集中解决当时具有决定意义的军事问题和组织问题，纠正了错误的军事指挥，事实上确立了毛泽东同志在党中央和红军的领导地位。</p>
+<p>会议在极其危急的情况下挽救了党、红军和中国革命，是党的历史上一个生死攸关的转折点。会议重大决策由党独立作出，开启了党独立自主解决中国革命实际问题的新阶段，标志着党在政治上开始走向成熟。</p>
+</div>
+</template>
+<template id="ref3-0">
+<div class="evidence-grid">
+<div><h3>2026 时政</h3><ul class="current"><li><strong><a href="https://www.moe.gov.cn/jyb_xwfb/moe_176/202605/t20260504_1435440.html" target="_blank" rel="noopener noreferrer">五四青年回信 <span aria-hidden="true">↗</span></a></strong><span>5 月回信强调把个人追求融入国家发展、立足岗位。</span></li><li><strong>法治与职业道德</strong><span>8 月施行生态环境法典，4 月举行全国五一劳动奖表彰。 <a href="https://swt.hunan.gov.cn/swt/hnswt/zt/fzxc/fzxcflfg/202609/t20260901_647235614357556992.html" target="_blank" rel="noopener noreferrer">生态环境法典全文 <span aria-hidden="true">↗</span></a> <a href="https://szb.tongren.gov.cn/trrb/attachment/202604/29/a80b0fa5-9619-4583-adac-8188a0555141.pdf" target="_blank" rel="noopener noreferrer">2026 年全国五一劳动奖表彰报道 <span aria-hidden="true">↗</span></a></span></li></ul></div>
+<div><h3>历年真题</h3><ul class="timeline"><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2026" target="_blank" rel="noopener noreferrer">2026 卷 <span aria-hidden="true">↗</span></a><span>见义勇为的道德价值与法治保障</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2025" target="_blank" rel="noopener noreferrer">2025 卷 <span aria-hidden="true">↗</span></a><span>治沙事迹中的理想信念与青年担当</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2024" target="_blank" rel="noopener noreferrer">2024 卷 <span aria-hidden="true">↗</span></a><span>科技小院回信中的理想实现与人生价值</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2017" target="_blank" rel="noopener noreferrer">2017 卷 <span aria-hidden="true">↗</span></a><span>大国工匠事迹中的工匠精神与职业道德</span></li></ul></div>
+</div>
+</template>
+<template id="ref3-1">
+<div class="lecture-item"><h4>青年、大学生与公民的具体行动</h4>
+<p>青年要胸怀强国之志。以国家富强为念，以人民幸福为盼，忠心爱国、矢志报国，把个人小我融入国家大我，在为国尽责、为民服务中实现个人价值、展现人生风采。</p>
+<p>新时代青年要将个人奋斗与实现社会价值统一起来，把个体的小我融入祖国的大我、人民的大我之中，要摒弃骄娇二气，不断锤炼品格，练就本领，积极投身于祖国社会主义现代化建设实践中。</p>
+<p>青年要锤炼强国之技。顺应时代发展新要求，学习新知识、掌握新技能、练就真本领，干一行爱一行，钻一行专一行，做到敬业勤业精业，努力成为善于干事创业的岗位能手、行家里手。</p>
+<p>青年要勇建强国之功。以只争朝夕的历史主动、主人翁的责任担当，锐意进取、迎难而上，追求卓越、精益求精，在平凡岗位上创造不平凡的业绩，在破解发展难题、攻克改革难关、维护社会和谐稳定上不断有所作为。</p>
+<p>广大青年要争做有理想、敢担当、能吃苦、肯奋斗的新时代好青年，在推进强国建设、民族复兴伟业中展现青春作为、彰显青春风采、贡献青春力量，奋力书写为中国式现代化挺膺担当的青春篇章。让青春在全面建设社会主义现代化国家的火热实践中绽放绚丽之花</p>
+<p>青年人要树立艰苦奋斗的精神。人类的美好理想，都不可能唾手可得。在通向理想的道路上，在实现理想的过程中，没有艰苦奋斗的精神，理想是不会自动转化为现实的。艰苦奋斗是成就人生事业不可或缺的条件。艰苦奋斗是我们的传家宝，艰苦奋斗的精神永远不会过时。</p>
+</div>
+<div class="lecture-item"><h4>个人价值、利益和理想与社会的关系</h4>
+<p>人生价值内在地包含了人生的自我价值和社会价值两个方面。一方面，实现自我价值是实现人生价值的应有之义。另一方面，人生的社会价值是实现人生自我价值的基础。在今天，衡量人生价值的标准，最重要的就是看一个人是否用自己的劳动和聪明才智为国家和社会真诚奉献，为人民群众尽心尽力服务。</p>
+<p>个人理想以社会理想为指引，个人理想的实现，必须以社会理想的实现为前提和基础。个人理想的确立要以社会理想为导向，个人理想只有同国家的前途、民族的命运相结合，个人的向往和追求只有同社会的需要和人民的利益相一致，才可能变为现实。社会理想归根到底要靠全体社会成员的共同努力来实现，个人只有把人生理想融入国家和民族的事业中，才能最终成就一番事业。</p>
+<p>社会利益不是个人利益的简单相加，而是所有人利益的有机统一。社会利益体现了作为社会成员的个人的根本利益和长远利益，是个人利益得以实现的前提和基础，同时它也保障着个人利益的实现。</p>
+</div>
+<div class="lecture-item"><h4>理想信念、理想与现实</h4>
+<p>理想指引方向，信念决定成败。理想信念是精神之“钙”，是人生发展的内在动力。</p>
+<p>理想信念昭示奋斗目标，是人们思想行为的定向器，一个理想坚定信念崇高的人，就会在理想信念的指引下沿着正确的道路前进。</p>
+<p>理想信念催生前进动力；有了坚定的理想信念，就会以惊人的毅力为理想奋斗。</p>
+<p>理想信念提供精神支柱、提高精神境界；理想信念是一个人精神世界的重要标尺，理想信念提高精神境界，一个精神境界高尚的人就会抵御诱惑、克服困难，走向人格完善。</p>
+</div>
+<div class="lecture-item"><h4>爱国主义</h4>
+<p>全面建设社会主义现代化国家、全面推进中华民族伟大复兴，必须大力弘扬中国精神，弘扬以爱国主义为核心的民族精神和以改革创新为核心的时代精神。</p>
+<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求，政治原则和法律规范。爱国是最深层、最持久的情感，是每个公民应当遵循的最基本的价值观念和道德准则，也是中华民族的优良传统。爱国主义是中华民族的民族心、民族魂，是中华民族最重要的精神财富。</p>
+</div>
+<div class="lecture-item"><h4>英雄模范与典型事迹</h4>
+<p>伟大时代呼唤英雄、造就英雄。英雄辈出，党和人民事业就会兴旺发达、长盛不衰。崇尚英雄才会产生英雄，争做英雄才能英雄辈出。</p>
+<p>缅怀英烈事迹、传承英烈精神，都是对世界观、人生观、价值观的洗礼，会转化成爱国情、强国志、报国行的内生动力。英烈事迹也象征着中华民族不忘历史、爱国奉献、矢志报国的民族精神，是中华民族共同的历史记忆和宝贵的精神财富。</p>
+<p>以设立烈士纪念日、缅怀英雄烈士仪式、制定英雄烈士保护法等多种形式（可替换材料题干中具体问法）追思先烈、致敬英雄，有助于进一步增强历史自信，激扬历史主动精神，让爱国主义和革命英雄主义成为引人向前、催人奋斗的强大精神动力。</p>
+<p>对英雄烈士的心怀崇敬，是为了继承和发扬民族精神，是从历史中汲取养分，是对历史虚无主义的反对抵制。</p>
+</div>
+<div class="lecture-item"><h4>法治与德治</h4>
+<p>法律以国家强制力为后盾，约束社会成员行为，并依法追究违法者的法律责任。依法治国要统筹立法、执法、司法和守法，根本目的是依法保障人民权益。</p>
+<p>思想道德为法律提供思想指引和价值基础，法律为思想道德提供制度保障。法治发挥作用以国家强制力为后盾，德治发挥作用主要通过道德教化和社会舆论。坚持依法治国和以德治国相结合，既要强化道德对法治的支撑作用，也要以法治承载道德理念。</p>
+</div>
+</template>
+<template id="ref4-0">
+<div class="evidence-grid">
+<div><h3>2026 时政</h3><ul class="current"><li><strong>深圳 APEC</strong><span>11 月通过《深圳展望》，推出数字技术和清洁能源合作机制。 <a href="https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/gjjjs_674249/gjzzyhygk_674253/ytjh_674269/xgxw_674275/202611/t20261119_12062707.shtml" target="_blank" rel="noopener noreferrer">深圳 APEC 讲话 <span aria-hidden="true">↗</span></a> <a href="https://www.mfa.gov.cn/web/gjhdq_676201/gjhdqzz_681964/zgzyjz_148206/zywj_688970/202611/t20261119_12063130.shtml" target="_blank" rel="noopener noreferrer">APEC 成果清单 <span aria-hidden="true">↗</span></a></span></li><li><strong>全球治理白皮书与 COP31</strong><span>前者聚焦治理体系改革，后者强调《巴黎协定》和共同但有区别的责任。 <a href="https://www.mfa.gov.cn/gjhdq_676201/gjhdqzz_681964/zgzyjz_148206/zywj_688970/202606/t20260617_11947249.shtml" target="_blank" rel="noopener noreferrer">全球治理白皮书 <span aria-hidden="true">↗</span></a> <a href="https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_676956/xgxw_676962/202611/t20261112_12057884.shtml" target="_blank" rel="noopener noreferrer">COP31 安塔利亚领导人峰会发言 <span aria-hidden="true">↗</span></a></span></li></ul></div>
+<div><h3>历年真题</h3><ul class="timeline"><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2026" target="_blank" rel="noopener noreferrer">2026 卷 <span aria-hidden="true">↗</span></a><span>全球治理理念、全球南方对国际秩序的影响</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2019" target="_blank" rel="noopener noreferrer">2019 卷 <span aria-hidden="true">↗</span></a><span>主场外交中的中国理念与中国方案</span></li><li><a href="https://zhenti.zalize.com/zhenti/fenxiti/2017" target="_blank" rel="noopener noreferrer">2017 卷 <span aria-hidden="true">↗</span></a><span>杭州 G20 峰会的意义与中国外交理念</span></li><li><a href="https://www.btmc.edu.cn/__local/A/92/CB/18133FF1E888E97C97AC9C5B259_BFFEEBF9_73034.pdf" target="_blank" rel="noopener noreferrer">2015 卷 <span aria-hidden="true">↗</span></a><span>第 38 题考乌镇互联网大会，北京 APEC 见第 33 题</span></li></ul></div>
+</div>
+</template>
+<template id="ref4-1">
+<div class="lecture-item"><h4>当前国际形势与国际背景</h4>
+<p>当前世界大变局加速演进，世界之变、时代之变、历史之变正以前所未有的方式展开，世界进入新的动荡变革期，恃强凌弱、巧取豪夺、零和博弈等霸权霸道霸凌行径危害深重，和平赤字、发展赤字、安全赤字、治理赤字加重，人类社会面临前所未有的挑战。但人类发展进步的大方向不会改变，世界历史曲折前进的大逻辑不会改变，国际社会命运与共的大趋势不会改变。</p>
+<p>世界处于百年未有之大变局，新兴市场力量上升，国际体系面临调整；反全球化势力、保护主义、单边主义滋长；美国对包括中国在内的主要经济体挑起贸易摩擦；传统安全与各种非传统安全问题增多。</p>
+</div>
+<div class="lecture-item"><h4>中国贡献、方案、担当与主张</h4>
+<p>政治层面：中国推动平等有序的世界多极化，坚持大小国家一律平等，反对霸权主义和强权政治，切实推进国际关系民主化。恪守联合国宪章宗旨和原则，践行真正的多边主义。</p>
+<p>经济层面：中国推动普惠包容的经济全球化，坚决反对逆全球化、泛安全化，反对各种形式的单边主义、保护主义，坚定促进贸易和投资自由化便利化，破解阻碍世界经济健康发展的结构性难题，推动经济全球化朝着更加开放、包容、普惠、均衡的方向发展。</p>
+<p>文明层面：中国弘扬和平、发展、公平、正义、民主、自由的全人类共同价值，尊重世界文明多样性，以文明交流超越文明隔阂、文明互鉴超越文明冲突、文明共存超越文明优越，共同应对各种全球性挑战。</p>
+<p>安全层面：中国倡导践行共同、综合、合作、可持续的安全观，以合作促发展、以合作促安全，构建起更为均衡、有效、可持续的安全架构。 中国维护地区稳定，开展安全和执法合作，应对各类风险挑战。</p>
+<p>和平层面：中国绝不走一些国家通过战争、殖民、掠夺等方式实现现代化的老路，那种损人利己、充满血腥罪恶的老路给广大发展中国家人民带来深重苦难。我们坚定站在历史正确的一边、站在人类文明进步的一边，高举和平、发展、合作、共赢旗帜，在坚定维护世界和平与发展中谋求自身发展，又以自身发展更好维护世界和平与发展。</p>
+<p>具体做法层面：中国外交政策的宗旨，是维护世界和平、促进共同发展。中国不仅在资金、物资、技术等方面给予发展中国家无私帮助，而且努力维护广大发展中国家的正当权益，提高发展中国家的国际地位，充分体现出中国推动构建人类命运共同体、推动国际关系民主化、弘扬全人类共同价值、正确义利观、全球安全观、全球治理观等理念主张。中国提出共建“一带一路”、全球发展、全球安全、全球文明、全球治理等重大倡议，为国际公共产品和国际合作搭建起广阔平台。</p>
+</div>
+<div class="lecture-item"><h4>对世界的意义</h4>
+<p>这是中国政府为解决全球问题，应对人类挑战贡献的中国方案，展现了中国致力于构建人类命运共同体，推动各国共同实现和平发展、互利合作、共同繁荣的现代化的博大胸怀和责任担当，表明了中国始终做世界和平的建设者，全球发展的贡献者，国际秩序的维护者，推动历史车轮向着光明的目标前进。</p>
+<p>中国全面推进政策沟通，不搞地缘政治联盟和零和博弈，给沿线国家和地区带来的是实实在在的利益，赢得了国际社会的信任和欢迎，以成功的实践提升了中国形象亲和力、中国话语说服力、国际舆论引导力，探索了讲好中国故事、增强国际传播效能的可行路径。中国以实际行动为解决当代人类面临的难题贡献着中国智慧；为促进世界和平发展提供了中国方案、注入了新的动力；为发展中国家指明了切实可行的路径，体现了中国的责任与担当，让世界看到了大国应有的样子。</p>
+</div>
+</template>
+<dialog id="reader" aria-labelledby="rt"><div class="row"><h3 id="rt"></h3><button onclick="$('reader').close()" aria-label="关闭">✕</button></div><div id="copy"></div></dialog>
+<script>
+const Q=[["主押", "正确政绩观", "实践与认识", "为什么实绩要经得起实践检验？", "源动目检，实效纠偏", "实践是认识的来源、动力和目的，是<strong>检验认识真理性的唯一标准</strong>。决策是否正确，要看实际成效和群众获得感。要在实践中检验和修正认识，让正确认识指导新的实践。", "<li>实践是认识的基础，是认识的来源和发展动力，也是<strong>检验真理的唯一标准</strong>。工作的设想能否成为实绩，取决于决策能否在实践中取得预期效果。</li><li>正确认识能够指导实践，实践又能检验和发展认识。作出决策后，要以客观成效和群众实际获得来检验，及时纠正脱离实际的做法，使决策更符合客观规律和人民需要。</li>"], ["主押", "正确政绩观", "人民群众", "为什么要为人民出政绩？", "物精变，群众路线", "人民群众是历史的创造者，创造物质财富和精神财富，是社会变革的决定力量。要<strong>一切为了群众，一切依靠群众，从群众中来，到群众中去</strong>，用群众急难愁盼问题的解决成效检验政绩。", "<li><strong>人民群众是社会历史的主体</strong>，是物质财富和精神财富的创造者，是社会变革的决定力量。推进中国式现代化必须紧紧依靠人民，发展成果要惠及人民。</li><li>坚持一切为了群众、一切依靠群众，从群众中来、到群众中去。决策从群众实际需求出发，实施依靠群众参与，成效以解决了多少群众急难愁盼问题来检验。</li>"], ["备选一", "因地制宜发展新质生产力", "矛盾的特殊性", "为什么不同地方要选择不同的发展路径？", "共寓个，因地制宜", "矛盾具有普遍性和特殊性，<strong>共性寓于个性之中</strong>，并通过个性表现出来。发展新质生产力必须具体问题具体分析，从各地资源禀赋、产业基础和人才条件出发选择发展路径。", "<li>矛盾具有普遍性，也具有特殊性。不同地区在资源禀赋、产业基础、人才和市场条件上各有特点，同一地区在不同发展阶段面临的主要问题也会变化。</li><li><strong>矛盾的普遍性寓于特殊性之中</strong>，并通过特殊性表现出来。各地都要推进高质量发展，但应结合自身条件选择产业方向、技术路径和推进节奏，把共同要求落实为具体措施。</li>"], ["备选二", "绿色转型中的发展与保护", "对立统一", "如何理解高水平保护与高质量发展可以相互促进？", "相制约，互促进", "矛盾双方既对立又统一，<strong>在一定条件下可以相互转化</strong>。环境容量制约粗放发展，生态保护又为持续发展提供基础。绿色技术创新能降低能耗和排放，把环保压力转化为产业升级动力。", "<li><strong>矛盾双方既对立又统一</strong>。生产活动消耗资源、排放污染物，生态环境容量又对粗放发展形成约束，两者相互制约。</li><li>矛盾双方相互依存，在一定条件下能够相互转化。生态保护为长期发展提供资源环境基础，绿色技术创新和产业升级又能降低能耗与排放。通过清洁生产、设备更新和资源循环利用，可以把环境约束转化为提高质量和效率的动力。</li>"], ["备选二", "绿色转型中的发展与保护", "量变与质变", "绿色转型为什么需要有步骤地推进？", "量积累，抓飞跃", "<strong>量变是质变的必要准备，质变是量变的必然结果</strong>。绿色转型要持续积累技术、资金和设施条件，循序推进节能改造。条件成熟时要抓住时机推广清洁技术，推动生产方式发生质变。", "<li><strong>量变是质变的必要准备，质变是量变的必然结果</strong>，质变又为新的量变开辟道路。绿色转型需要积累技术、资金、人才和基础设施等条件。</li><li>要持续推进节能改造、清洁能源替代和产业结构调整，使局部变化逐步积累。具备条件后及时推广成熟技术，推动生产方式整体转变，并在新的基础上继续提高绿色发展水平。</li>"], ["主押", "五中全会与党的自我革命", "全面从严治党", "为什么必须持之以恒推进全面从严治党？", "考验危险，先纯执政", "党长期面临四大考验、四种危险，改革发展稳定任务艰巨繁重。必须<strong>以党的自我革命引领社会革命</strong>，持续正风肃纪反腐，保持党的先进性和纯洁性，巩固长期执政地位，为中国式现代化提供坚强政治保证。", "<li>中国共产党是长期执政的马克思主义政党，必须始终保持解决大党独有难题的清醒和坚定。执政、改革开放、市场经济和外部环境<strong>四大考验</strong>将长期存在，精神懈怠、能力不足、脱离群众、消极腐败<strong>四种危险</strong>也将长期存在。</li><li>外部环境复杂严峻，改革发展稳定任务艰巨繁重。推进中国式现代化，要求党提高长期执政能力，保持先进性和纯洁性，保持同人民群众的血肉联系。</li><li>新时代的实践证明，勇于自我革命是我们党区别于其他政党的显著标志。必须健全全面从严治党体系，以党的政治建设为统领，持续正风肃纪反腐，确保党始终成为中国特色社会主义事业的坚强领导核心。</li>"], ["主押", "五中全会与党的自我革命", "历史周期率", "如何跳出治乱兴衰历史周期率？", "外靠监督，内靠革命", "跳出治乱兴衰历史周期率，第一个答案是<strong>让人民来监督政府</strong>，第二个答案是<strong>自我革命</strong>。人民监督推动权力公开运行，自我革命促使党发现和解决自身问题。内外结合，才能永葆党的生机活力。", "<li>第一个答案是<strong>让人民来监督政府</strong>。要畅通群众参与和监督渠道，推动权力在阳光下运行，及时发现和纠正损害群众利益的问题。</li><li>第二个答案是<strong>自我革命</strong>。要以党的政治建设为统领，健全全面从严治党体系，推进正风肃纪反腐，不断增强自我净化、自我完善、自我革新、自我提高能力。</li><li>人民监督有助于发现问题、检验整改成效，自我革命把发现的问题转化为纠偏和制度建设。二者相互促进，使党始终保持先进性和纯洁性，巩固长期执政根基。</li>"], ["备选一", "科技创新与产业创新深度融合", "科技与产业", "为什么要推动科技创新和产业创新深度融合？", "需求牵引，成果转化", "科技创新为产业升级提供技术，产业创新为科技攻关提供需求和应用场景。要<strong>强化企业科技创新主体地位</strong>，推动产学研深度融合，加快成果转化，改造传统产业、培育新兴产业和未来产业，发展新质生产力。", "<li>科技创新提供新技术和新工艺，产业发展提出技术需求并提供应用场景。两者深度融合，就能围绕生产中的关键问题组织攻关，并通过应用验证<strong>加快科技成果转化</strong>。</li><li>要发挥企业科技创新主体作用，推动产学研协同，使创新成果进入实际生产。以新技术改造传统产业、培育新兴产业和未来产业，能够提高生产效率、发展新质生产力，为高质量发展提供动力。</li>"], ["备选二", "投资于物与投资于人", "投资于物与人", "为什么扩大内需需要把投资于物和投资于人紧密结合？", "物强供给，人增能力", "投资于物完善设施、更新设备，投资于人通过教育培训、医疗保障提高劳动者素质、改善消费预期。设施靠人才发挥效益，需求升级又带动产业投资。二者结合能<strong>扩大有效需求、优化供给结构</strong>，增强国内大循环内生动力。", "<li>投资于物可以完善公共设施、推进设备更新，短期形成有效需求，长期改善供给条件。投资于人通过教育、就业培训、医疗和社会保障等投入，提高劳动者能力，改善居民收入和消费预期。</li><li>两类投资相互支撑。公共服务设施需要专业人才和服务投入才能发挥效益，人才能力提高和消费需求升级又为产业投资开辟空间。把两者结合起来，能够在<strong>扩大有效需求</strong>的同时<strong>优化供给结构</strong>，增强国内大循环的内生动力。</li>"], ["备选二", "投资于物与投资于人", "民生与消费", "为什么惠民生与促消费可以协同推进？", "能消费，敢消费，愿消费", "稳就业、增收入让居民有能力消费，完善医疗养老保障让居民敢消费，增加优质服务供给让居民愿消费。把<strong>惠民生和促消费紧密结合</strong>，既满足人民美好生活需要，又扩大内需、促进发展。", "<li>就业支持和收入增长能够提高居民的<strong>消费能力</strong>。完善医疗、养老等公共服务和社会保障，能够缓解居民对未来支出的担忧，增强<strong>消费意愿</strong>。</li><li>顺应群众对优质教育、医疗、养老等服务的需求，增加优质服务供给，既能改善民生，也能形成新的消费需求。</li>"], ["主押", "长征胜利与遵义会议", "遵义会议", "为什么遵义会议是生死攸关的转折点？", "军组，领导，三挽救，独立成熟", "遵义会议集中解决军事和组织问题，事实上确立了毛泽东在党中央和红军的领导地位，开始确立正确路线在党中央的领导地位。会议<strong>挽救了党、红军和中国革命</strong>，开启党独立自主解决中国革命实际问题的新阶段，标志着党在政治上开始走向成熟。", "<li>第五次反“围剿”失败和长征初期的严重损失，使党和红军面临生死存亡的危机。1935 年 1 月，遵义会议<strong>集中解决了当时具有决定意义的军事和组织问题</strong>，纠正了错误军事指挥。</li><li>会议事实上确立了毛泽东同志在党中央和红军的领导地位，开始确立以毛泽东同志为主要代表的马克思主义正确路线在党中央的领导地位。</li><li>会议在危急关头<strong>挽救了党、红军和中国革命</strong>，开启了党独立自主解决中国革命实际问题的新阶段，标志着党在政治上开始走向成熟。</li>"], ["主押", "长征胜利与遵义会议", "长征胜利", "如何理解长征胜利开启了中国革命新局面？", "保存骨干，北上抗日", "长征粉碎了国民党消灭红军的企图，保存了党和红军的革命骨干，为中国革命找到新的落脚点。党把长征同建立抗日前进阵地联系起来，推动<strong>由国内革命战争向抗日民族战争转变</strong>，为全民族抗战创造了条件。", "<li>长征胜利粉碎了国民党消灭红军的企图，<strong>保存了党和红军的革命骨干</strong>，使中国革命力量获得继续生存和发展的新落脚点。</li><li>党把长征的方向同建立抗日前进阵地联系起来，推动<strong>由国内革命战争向抗日民族战争转变</strong>，为此后开展全民族抗战、夺取新民主主义革命胜利创造了条件。</li>"], ["备选一", "孙中山与辛亥革命", "辛亥革命", "辛亥革命为何打开中国进步的闸门，却未完成反帝反封建任务？", "推清建民，纲群党", "辛亥革命推翻清王朝，结束君主专制制度，建立中华民国，传播民主共和观念。受民族资产阶级软弱性、妥协性制约，革命派缺少彻底的革命纲领、充分的群众动员和坚强的革命政党，<strong>未能改变中国半殖民地半封建社会的性质</strong>。", "<li>辛亥革命推翻了清王朝，<strong>结束了中国延续两千多年的君主专制制度</strong>，建立了中华民国，推动民主共和观念传播，促进了近代中国的思想解放和社会变革。</li><li>民族资产阶级具有<strong>软弱性和妥协性</strong>。革命派没有提出彻底的反帝反封建纲领，没有充分发动广大人民群众，也没有建立能够坚持革命的坚强组织。革命成果被袁世凯篡夺，中国半殖民地半封建社会的性质没有改变，民族独立和人民解放的历史任务仍未完成。</li>"], ["备选二", "建党 105 周年与历史选择", "历史和人民的选择", "为什么说历史和人民选择了中国共产党？", "旧路不通，马工结合，救国为民", "近代各种救国方案未能完成民族独立、人民解放的任务。<strong>马克思列宁主义同中国工人运动相结合</strong>，中国共产党应运而生。党代表最广大人民根本利益，团结带领人民取得新民主主义革命胜利，建立新中国，实现人民当家作主。", "<li>近代中国面临争取民族独立和人民解放、实现国家富强和人民幸福<strong>两大历史任务</strong>。此前的改良与革命探索未能改变中国半殖民地半封建社会的性质，救亡图存需要新的理论和政治力量。</li><li>马克思列宁主义传入中国，并同中国工人运动相结合，中国共产党由此诞生。党把为中国人民谋幸福、为中华民族谋复兴确立为初心使命，<strong>代表最广大人民的根本利益</strong>。</li><li>党团结带领人民取得新民主主义革命胜利，建立中华人民共和国，使中国人民成为国家的主人。</li>"], ["备选二", "建党 105 周年与历史选择", "中国式现代化", "怎样理解党的长期奋斗为中国式现代化创造了条件？", "社会条件，制度基础，体制物质，推进拓展", "新民主主义革命创造根本社会条件，社会主义革命和建设奠定根本政治前提和制度基础。改革开放提供充满新活力的体制保证和快速发展的物质条件。新时代党团结带领人民<strong>成功推进和拓展了中国式现代化</strong>。", "<li>新民主主义革命推翻三座大山的反动统治，建立中华人民共和国，为实现现代化创造了<strong>根本社会条件</strong>。</li><li>社会主义革命和建设确立社会主义基本制度，奠定了<strong>根本政治前提和制度基础</strong>，初步建立了独立的、比较完整的工业体系和国民经济体系。</li><li>改革开放把党和国家工作中心转移到经济建设上来，为中国式现代化提供了充满新的活力的<strong>体制保证和快速发展的物质条件</strong>。</li><li>中国特色社会主义进入新时代，党团结带领人民打赢脱贫攻坚战、全面建成小康社会，推进高质量发展和科技自立自强，成功<strong>推进和拓展了中国式现代化</strong>。</li>"], ["主押", "青年岗位建功与人生价值", "个人与社会理想", "青年为什么要把个人理想融入国家发展？", "社会指引，个人奋斗", "社会理想为个人理想指明方向，个人理想的实现离不开社会条件。社会理想又要靠全体社会成员共同奋斗来实现。青年要<strong>把个人理想融入社会理想</strong>，在国家发展和人民需要的岗位上贡献才智。", "<li><strong>个人理想以社会理想为指引</strong>。国家发展为个人成长和理想实现提供社会条件，个人理想同国家前途、民族命运和人民需要结合，才能获得更广阔的实现空间。</li><li>社会理想依靠全体社会成员共同奋斗实现。青年把个人选择落到科技创新、乡村振兴或基层服务等国家和人民需要的岗位，用实践把个人追求转化为对社会的实际贡献。</li>"], ["主押", "青年岗位建功与人生价值", "人生价值", "怎样在岗位实践中实现人生价值？", "自我社会，劳动贡献", "人生价值包括自我价值和社会价值，<strong>社会价值是实现自我价值的基础</strong>。评价人生价值，重要的是看一个人用劳动和才智为社会作出了什么贡献。青年要立足岗位、练就本领，在解决实际问题、服务群众中实现自我价值。", "<li>人生价值包含自我价值和社会价值，<strong>社会价值是实现自我价值的基础</strong>。衡量人生价值，重要的是看一个人能否用劳动和才智为国家、社会和人民作出贡献。</li><li>青年要从实际出发，把职业选择和社会需要联系起来，练就过硬本领，在岗位上解决具体问题。通过改进技术、提升服务或帮助他人创造社会价值，也在实践中提升能力、实现自我价值。</li>"], ["备选一", "生态环境法典与绿色生活", "法治与绿色生活", "法治怎样推动公众参与环保、形成绿色生活方式？", "权责，参与，法德", "法治以国家强制力保障实施。生态环境法典明确公民环保义务，通过信息公开、公众参与保障社会监督。<strong>法律为道德践行提供制度保障</strong>，要把法治约束与道德引导结合起来，让简约适度、绿色低碳成为生活习惯。", "<li>法治以国家强制力为后盾，明确环境保护中的权利、义务和责任。生态环境法典要求公民自觉履行环保义务，采取简约适度、绿色低碳的生活方式，并通过<strong>信息公开和公众参与制度</strong>为公众参与环境治理、开展监督提供制度保障。</li><li>道德为法律提供价值基础，法律为道德践行提供制度保障。把绿色生活的价值要求落实为明确的行为规范，同时弘扬勤俭节约和保护环境的社会公德，有助于推动公众把环保意识转化为日常行动。</li>"], ["备选二", "五一劳动奖与工匠精神", "工匠精神", "为什么工匠精神是职业道德的体现？", "敬业，精益，卓越", "职业道德是从业人员在职业活动中应当遵循的行为准则。工匠精神体现了<strong>爱岗敬业、精益求精、追求卓越</strong>。严格执行标准、主动改进工艺、消除质量隐患，体现了劳动者对本职工作、服务对象和社会的责任。", "<li>职业道德是从业人员在职业活动中应当遵循的行为准则。工匠精神体现为<strong>爱岗敬业、精益求精、追求卓越</strong>，反映劳动者对本职工作、服务对象和社会的责任。</li><li>在生产和服务中严格执行标准，主动改进工艺、消除质量隐患，既能提高工作质量，也能保障公众利益。工匠精神把职业道德要求落实为具体、可检验的职业行为。</li>"], ["备选二", "五一劳动奖与工匠精神", "劳动与奉献", "劳动者如何在普通岗位上创造有意义的人生？", "立足岗位，增才干，作贡献", "劳动创造物质财富和精神财富，是<strong>实现人生价值的重要途径</strong>。劳动者要立足本职、爱岗敬业，学习新知识、掌握新技能，在改进工艺、服务群众中创造社会价值，在劳动和奉献中成长，实现自我价值。", "<li><strong>劳动是创造物质财富和精神财富的基本实践</strong>，也是实现人生价值的重要途径。人生价值既体现在个人能力和素质的发展，也体现在通过劳动为社会和他人作出的贡献。</li><li>劳动者要立足本职、爱岗敬业，学习新知识、掌握新技能，在改进工艺、解决实际问题和服务群众中提高劳动质量。普通岗位上的持续创造与奉献能够形成社会价值，也使劳动者获得成长和自我实现。</li>"], ["主押", "亚太开放合作与中国行动", "亚太共同体", "为什么要建设开放融通、包容发展的亚太共同体？", "链相连，促开放，共受益", "亚太各经济体产业链供应链紧密相连，保护主义加剧市场分割、推高贸易成本。开放融通有利于<strong>贸易投资自由化便利化</strong>，促进互联互通。包容发展有利于缩小发展差距，让各经济体共享发展成果。", "<li>亚太各经济体的产业链、供应链和市场紧密相连。单边主义、保护主义和经济碎片化会提高贸易成本，破坏区域合作，损害共同发展利益。</li><li>建设开放融通的亚太共同体，有助于促进<strong>贸易投资自由化便利化</strong>和互联互通，使各方共享市场与创新机遇。坚持包容发展，有助于<strong>缩小发展差距</strong>，让不同发展阶段的经济体都能参与合作、分享成果，推动共同繁荣。</li>"], ["主押", "亚太开放合作与中国行动", "中国行动", "中国怎样把开放合作落实到行动？", "深圳展望，数字清能", "中国同亚太各经济体推动形成<strong>《深圳展望》</strong>，凝聚开放合作共识。设立中国—APEC 数字技术赋能中心、亚太清洁能源培训学院，通过技术交流和人才培训帮助各经济体参与数字化、绿色转型，共享发展机遇。", "<li>中国以深圳 APEC 为平台，同亚太各经济体推动形成关于建设亚太共同体的<strong>《深圳展望》</strong>，把开放融通、创新发展和共同繁荣的理念转化为区域合作共识。</li><li>中国设立<strong>中国—APEC 数字技术赋能中心、亚太清洁能源培训学院</strong>等合作机制，通过技术交流和能力建设帮助各经济体参与数字化、绿色转型。</li>"], ["备选一", "全球治理体系改革", "全球治理", "怎样推动全球治理体系更加公正合理？", "主权法治，多边为民，重行动", "坚持<strong>主权平等、国际法治、多边主义、以人为本、行动导向</strong>。维护以联合国为核心的国际体系，坚持共商共建共享，提高发展中国家的代表性和发言权，把治理共识落实到减贫、发展、气候等领域的具体合作中。", "<li>坚持<strong>主权平等和真正的多边主义</strong>，维护以联合国为核心的国际体系，以国际法和联合国宪章宗旨与原则为依据处理国际事务。</li><li>坚持<strong>共商共建共享</strong>，使各国平等参与规则制定和重大事项决策，提高发展中国家的代表性和发言权，使国际制度更充分反映世界力量格局的变化和各国共同利益。</li><li>推动务实合作，把治理共识落实到发展、气候、减贫等具体议题。中国提出全球治理倡议，通过国际合作平台提供公共产品。</li>"], ["备选二", "全球气候治理与绿色转型", "共同但有区别的责任", "为什么全球气候治理要坚持共同但有区别的责任原则？", "全球共担，排放阶段能力", "气候变化跨越国界，各国负有共同责任。各国<strong>历史排放、发展阶段和应对能力不同</strong>，承担的责任应有区别。发达国家应率先减排并提供资金、技术支持，发展中国家根据国情和能力采取行动，兼顾减排与发展权。", "<li>气候变化跨越国界，所有国家都负有应对气候变化的<strong>共同责任</strong>，需要在多边框架下协调减排、适应和技术合作。</li><li>各国的<strong>历史排放、发展阶段和应对能力不同</strong>，应按照公平原则承担有区别的责任。发达国家应当率先减排，并向发展中国家提供资金、技术和能力建设支持。发展中国家结合本国国情与能力采取行动，使全球减排和保障发展权相协调。</li>"], ["备选二", "全球气候治理与绿色转型", "公正绿色转型", "中国怎样推动公正合理的绿色转型？", "守协定，尊国情，促合作", "中国支持在《联合国气候变化框架公约》和《巴黎协定》下开展合作，坚持<strong>公平和共同但有区别的责任原则</strong>，尊重各国国情。通过绿色技术交流、可再生能源合作和人才培训，帮助发展中国家增强自主转型能力。", "<li>中国支持在《联合国气候变化框架公约》和《巴黎协定》下开展合作，坚持<strong>公平和共同但有区别的责任原则</strong>，尊重各国国情和不同发展阶段。</li><li>中国推动绿色技术与产品交流，开展可再生能源、节能减排和能力建设合作，支持发展中国家获得适用技术、<strong>增强自主转型能力</strong>。通过开放合作共享绿色发展机遇，能够把应对气候变化与促进共同发展结合起来。</li>"]]
+const backButton='<button id="back" onclick="previous()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>上一问</button>'
+const nextButton='<button id="next" onclick="nextQuestion()">下一问<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
+function nextQuestion(){if(pos<q.length){pos++;show()}}
+function actions(html){
+  $('actions').innerHTML=backButton+html+(pos<q.length?nextButton:"")
+  $('back').disabled=!pos
+}
+function previous(){if(pos){pos--;show()}}
+function fit(){
+  let area=$('scroll')
+  area.className=''
+  if(!open)return
+  if(area.scrollHeight>area.clientHeight)area.className='tight'
+  if(area.scrollHeight>area.clientHeight)area.className='tight compact'
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(document.getElementById('scroll'))
+function reveal(){
+  open=true;$('answer').innerHTML=Q[q[pos]][5];$('hint').textContent=Q[q[pos]][4];cue=true
+  actions('<button id="rateBad" onclick="rate(1)">卡住了</button><button class="primary" onclick="rate(2)">能背了</button>')
+  fit();$('scroll').scrollTop=0
+}
+const $=id=>document.getElementById(id),subjects=['马原','新思想','史纲','思修法基','当代'],key='politics-predictions25-v1'
+const group=n=>Array.from({length:5},(_,j)=>5*n+j)
+let S={marks:{},last:{}},q=[],pos=0,n=0,review=false,open=false,cue=false
+try{S=JSON.parse(localStorage.getItem(key))||S}catch{}
+const weak=()=>Q.map((_,i)=>i).filter(i=>S.marks[i]===1)
+const status=i=>S.marks[i]===1?'卡住':S.marks[i]===2?'能背':''
+function select(j,index=S.last[j]??0){
+ review=false;n=j;q=group(j);pos=index;show()
+}
+function pick(i){$('directory').close();select(Math.floor(i/5),i%5)}
+function restore(){
+ let m=location.hash.match(/^#(?:q|question-)(3[4-8])$/)
+ let j=m?Number(m[1])-34:S.subject??0
+ if(j===S.subject&&S.retry?.length&&S.retry[S.cursor]!==undefined){review=true;q=S.retry;pos=S.cursor;show()}
+ else select(j)
+}
+function show(){
+ open=cue=false
+ const i=q[pos],end=i===undefined
+ if(!end)n=Math.floor(i/5)
+ if(!review&&!end)S.last[n]=pos
+ S.subject=n;S.retry=review&&!end?q:null;S.cursor=pos
+ try{localStorage.setItem(key,JSON.stringify(S))}catch{$('save').textContent='进度无法保存'}
+ const hash='#q'+(34+n)
+ if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{location.hash=hash}
+ $('days').innerHTML=subjects.map((v,j)=>'<button aria-pressed="'+(j===n)+'" class="'+(j===n?'on':'')+'" onclick="select('+j+')"><b>'+(34+j)+'</b><small>'+v+'</small></button>').join('')
+ $('blocks').innerHTML=group(n).map(j=>'<button class="'+(j===i?'on':'')+'" onclick="pick('+j+')"><span>'+Q[j][2]+'<small>'+Q[j][0]+' · '+Q[j][1]+'</small></span><span>'+status(j)+'</span></button>').join('')
+ $('task').innerHTML=(end?'<option disabled selected>本组结束</option>':'')+group(n).map(j=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+Q[j][0]+' · '+Q[j][2]+'　'+status(j)+'</option>').join('')
+ let w=weak().length,total=Object.keys(S.marks).length
+ $('budget').textContent=group(n).filter(status).length+' / 5'
+ $('count').innerHTML='已评 <b>'+total+'</b> / 25<span>　能背 '+(total-w)+'</span>'
+ $('retry').textContent='卡题 '+w;$('retry').disabled=!w
+ $('bar').max=q.length;$('bar').value=pos
+ $('number').textContent=Math.min(pos+1,q.length)+' / '+q.length
+ $('answer').textContent='';$('scroll').className='';$('scroll').scrollTop=0;$('hint').hidden=end
+ $('refs').style.display=end?'none':'flex'
+ if(end){
+ $('meta').textContent=review?'卡题':subjects[n]
+ $('name').textContent='已翻到末尾'
+ actions('<button onclick="select('+n+',0)">再看本题</button><button class="primary" onclick="select('+((n+1)%5)+',0)">'+subjects[(n+1)%5]+' →</button>')
+ return
+ }
+ const [role,title,,question]=Q[i]
+ $('meta').textContent=(review?'卡题 · ':'')+role+' · '+title
+ $('name').textContent=question;$('hint').textContent='看口诀'
+ actions('<button class="primary" onclick="reveal()">核对答案</button>')
+}
+function rate(v){if(!open)return;S.marks[q[pos]]=v;pos++;show()}
+function reference(k){
+ $('rt').textContent=[subjects[n]+' · 命题依据',subjects[n]+' · 大李子必背',Q[q[pos]][2]][k]
+ $('copy').innerHTML=k===2?'<h4>'+Q[q[pos]][3]+'</h4><ol>'+Q[q[pos]][6]+'</ol>':$('ref'+n+'-'+k).innerHTML
+ $('reader').showModal();$('copy').scrollTop=0
+}
+function subjectsFor(j){
+ $('subjects').innerHTML=subjects.map((s,k)=>'<button class="'+(k===j?'on':'')+'" onclick="subjectsFor('+k+')">'+s+'</button>').join('')
+ $('list').innerHTML=group(j).map(i=>'<button onclick="pick('+i+')"><small>'+Q[i][0]+'</small>'+Q[i][3]+'<span class="mark '+(S.marks[i]===1?'bad':'ok')+'">'+status(i)+'</span></button>').join('')
+ $('list').scrollTop=0
+}
+function directoryOpen(){subjectsFor(n);$('directory').showModal()}
+$('hint').onclick=()=>{cue=!cue;$('hint').textContent=cue?Q[q[pos]][4]:'看口诀';fit()}
+$('retry').onclick=()=>{review=true;q=weak();pos=0;show()}
+addEventListener('hashchange',restore)
+restore()
+</script></html>
