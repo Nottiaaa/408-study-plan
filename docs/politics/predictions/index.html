@@ -119,7 +119,52 @@ section>article{grid-template-rows:auto auto minmax(0,1fr) auto auto}
 #scroll.compact #name{font-size:18px}
 @media(max-width:430px){#count{display:none}#refs button{padding:4px 6px;font-size:13px}#meta{font-size:12px}#actions button{padding-inline:2px;font-size:14px}}
 @media(max-height:620px){#scroll.compact #answer{font-size:16px;line-height:1.4}#scroll.compact #name{font-size:16px}#refs button{padding-block:2px}}
+#tools{white-space:nowrap}
+#mode{display:flex;align-items:center;gap:8px;font-size:15px;padding:7px 9px}
+#mode::after{content:"";display:block;width:32px;height:18px;border-radius:12px;background:radial-gradient(circle at 9px 50%,white 6px,transparent 7px),#87958f}
+#mode[aria-pressed=true]{color:var(--teal);font-weight:600}
+#mode[aria-pressed=true]::after{background:radial-gradient(circle at 23px 50%,white 6px,transparent 7px),var(--teal)}
+#keys{display:flex;align-items:center;padding:7px;color:var(--muted)}
+#keys svg{width:24px;height:21px}
+#next{display:flex;align-items:center}
+body.reading #actions #next{background:var(--teal);color:white;flex:1}
+body.reading #actions #rateBad,body.reading #actions #rateGood{flex:0 0 auto;padding-inline:15px}
+body.reading #actions #rateGood{background:var(--tint);color:var(--teal)}
+@media(max-width:920px){#tools{gap:5px}#count span{display:none}}
+@media(max-width:760px){#mode{font-size:13px;padding:7px 4px;gap:5px}#keys{display:none}}
+@media(max-width:620px){h1 span{display:none}}
+@media(max-width:405px){#count{display:none}}
+@media(max-width:510px){body.reading #actions :is(#rateBad,#rateGood){padding-inline:7px}}
+@media(max-width:355px){body.reading #actions :is(#rateBad,#rateGood){padding-inline:5px}#mode{gap:3px}}
 
+#keys{display:flex;gap:6px;font-size:14px;color:var(--teal)}
+#shortcuts{width:min(94vw,820px);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#shortcuts .row button{font-size:22px;padding:2px 10px}
+#keyboard{display:grid;gap:8px;padding:14px 12px 17px;border:1px solid #dbe1da;border-radius:16px;background:#edf0eb}
+.keyrow{display:flex;gap:7px;justify-content:center}
+.keyrow:nth-child(3){padding-left:4%}
+.keyrow:nth-child(4){padding-left:10%}
+.keyrow:last-child{padding-left:12%;padding-right:2%}
+#keyboard kbd{font:600 16px/1.2 system-ui}
+.keyrow>span,#keyboard .cap{display:flex;align-items:center;justify-content:center;border-radius:8px;min-width:0;height:54px;flex:1 1 0;border:1px solid #d9dfd8;background:#f8faf6;color:#9daaa4;box-shadow:0 2px 0 #cbd3ca}
+#keyboard .cap{flex:1.32 1 0;flex-direction:column;padding:0;gap:3px;color:#fff;background:#146456;border-color:#12594f;box-shadow:0 3px 0 #0b453d}
+#keyboard .cap small{font:500 12px/1.2 system-ui;color:inherit;white-space:nowrap}
+#keyboard .cap:hover,#keyboard .cap:focus-visible{background:#217c6b}
+#keyboard .cap:active{transform:translateY(2px);box-shadow:none}
+#keyboard .cap[data-k="Space"]{flex:4}
+#keyboard .cap[data-k="?"],#keyboard .cap[data-k="Esc"]{background:#fff2d8;color:#885116;border-color:#e3c58d;box-shadow:0 3px 0 #d7b97c}
+@media(max-width:1030px){#keys span{display:none}#tools{gap:6px}}
+@media(max-width:980px){#count span,.review-start .review-home span{display:none}}
+@media(max-width:760px){#keys{padding:5px}#keys svg{width:20px}#count{display:none}}
+@media(max-width:780px){
+#keyboard{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}
+.keyrow{display:contents}
+.keyrow>span{display:none}
+#keyboard .cap{height:54px}
+#keyboard .cap[data-k="Space"]{grid-column:span 2}
+}
+@media(max-width:420px){h1 svg{display:none}#tools{gap:3px}header{gap:4px}.review-start h1{display:none}}
+@media(max-width:365px){#tools{gap:2px}#mode{padding-inline:2px}#mode::after{display:none}#mode[aria-pressed=true]{background:var(--tint)}#mode[aria-pressed=false]{color:var(--muted);text-decoration:line-through}}
 a.review-home{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;min-width:36px;padding:0 8px;flex:none;white-space:nowrap;color:var(--accent,var(--teal,var(--green,#265c48)));background:transparent;border-radius:7px;text-decoration:none;font:500 14px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
 a.review-home svg{display:block;flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 a.review-home:hover{background:rgba(110,150,125,.14);text-decoration:none}
@@ -128,11 +173,12 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 @media(max-width:760px){a.review-home{padding:0;min-height:34px;min-width:34px}.review-start{gap:5px}a.review-home span{display:none}}
 @media print{a.review-home{display:none!important}}
 @media(max-width:950px){a.review-home{padding:0}a.review-home span{display:none}.review-start{gap:4px}}@media(max-width:630px){h1 span,#count span{display:none}}@media(max-width:380px){header{gap:4px}#tools{gap:3px}.review-start{gap:0}}
+
 </style>
 <main>
 <header>
 <div class="review-start"><a class="review-home" href="../../english/" aria-label="返回考前复习目录" title="返回考前复习目录"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></svg><span>复习目录</span></a><h1>政治<span> · 大题研判</span></h1></div>
-<div id="tools"><div id="count"></div><button id="retry"></button><button id="browse" onclick="directoryOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录</button></div>
+<div id="tools"><div id="count"></div><button id="mode" onclick="toggleMode()" aria-pressed="true" aria-label="浏览模式" aria-keyshortcuts="B" title="浏览模式（B）"><span>浏览模式</span></button><button id="keys" title="快捷键（?）" aria-label="快捷键" onclick="$('shortcuts').showModal()"><svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="3" width="22" height="14" rx="3"/><path d="M5 7h.2M9.5 7h.2M14 7h.2M18.5 7h.2M5 10h.2M9.5 10h.2M14 10h.2M18.5 10h.2M8 13h8"/></svg><span>快捷键</span></button><button id="retry"></button><button id="browse" onclick="directoryOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录</button></div>
 </header>
 <nav id="days" aria-label="题号"></nav>
 <section>
@@ -150,6 +196,15 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 <div class="row"><h3 id="dirTitle">全部 25 问</h3><button id="close" aria-label="关闭" onclick="$('directory').close()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div id="subjects"></div><div id="list"></div>
 </dialog>
+<dialog id="shortcuts" aria-labelledby="keyTitle">
+<div class="row"><h3 id="keyTitle">快捷键</h3><button onclick="$('shortcuts').close()" aria-label="关闭">×</button></div>
+<div id="keyboard">
+<div class="keyrow"><button class="cap" data-k="Esc"><kbd>Esc</kbd><small>关闭</small></button><button class="cap" data-k="1"><kbd>1</kbd><small>详答</small></button><button class="cap" data-k="2"><kbd>2</kbd><small>命题依据</small></button><button class="cap" data-k="3"><kbd>3</kbd><small>大李子必背</small></button><span aria-hidden="true"><kbd>4</kbd></span><span aria-hidden="true"><kbd>5</kbd></span><span aria-hidden="true"><kbd>6</kbd></span><span aria-hidden="true"><kbd>7</kbd></span><span aria-hidden="true"><kbd>8</kbd></span><span aria-hidden="true"><kbd>9</kbd></span><span aria-hidden="true"><kbd>0</kbd></span></div>
+<div class="keyrow"><span aria-hidden="true"><kbd>Q</kbd></span><span aria-hidden="true"><kbd>W</kbd></span><span aria-hidden="true"><kbd>E</kbd></span><span aria-hidden="true"><kbd>R</kbd></span><span aria-hidden="true"><kbd>T</kbd></span><span aria-hidden="true"><kbd>Y</kbd></span><span aria-hidden="true"><kbd>U</kbd></span><span aria-hidden="true"><kbd>I</kbd></span><span aria-hidden="true"><kbd>O</kbd></span><span aria-hidden="true"><kbd>P</kbd></span></div>
+<div class="keyrow"><span aria-hidden="true"><kbd>A</kbd></span><span aria-hidden="true"><kbd>S</kbd></span><button class="cap" data-k="D"><kbd>D</kbd><small>目录</small></button><span aria-hidden="true"><kbd>F</kbd></span><span aria-hidden="true"><kbd>G</kbd></span><button class="cap" data-k="H"><kbd>H</kbd><small>口诀</small></button><span aria-hidden="true"><kbd>J</kbd></span><span aria-hidden="true"><kbd>K</kbd></span><span aria-hidden="true"><kbd>L</kbd></span></div>
+<div class="keyrow"><span aria-hidden="true"><kbd>Z</kbd></span><span aria-hidden="true"><kbd>X</kbd></span><span aria-hidden="true"><kbd>C</kbd></span><span aria-hidden="true"><kbd>V</kbd></span><button class="cap" data-k="B"><kbd>B</kbd><small>浏览模式</small></button><span aria-hidden="true"><kbd>N</kbd></span><span aria-hidden="true"><kbd>M</kbd></span><span aria-hidden="true"><kbd>,</kbd></span><span aria-hidden="true"><kbd>。</kbd></span><button class="cap" data-k="?"><kbd>?</kbd><small>快捷键</small></button></div>
+<div class="keyrow"><button class="cap" data-k="Space"><kbd>空格</kbd><small>显隐答案</small></button><button class="cap" data-k="←"><kbd>←</kbd><small>上一问</small></button><button class="cap" data-k="→"><kbd>→</kbd><small>下一问</small></button></div>
+</div></dialog>
 <span id="save" role="status"></span>
 <template id="ref0-0">
 <div class="evidence-grid">
@@ -428,13 +483,15 @@ function fit(){
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(document.getElementById('scroll'))
 function reveal(){
   open=true;$('answer').innerHTML=Q[q[pos]][5];$('hint').textContent=Q[q[pos]][4];cue=true
-  actions('<button id="rateBad" onclick="rate(1)">卡住了</button><button class="primary" onclick="rate(2)">能背了</button>')
+  actions('<button id="rateBad" onclick="rate(1)">卡住了</button><button id="rateGood" class="primary" onclick="rate(2)">能背了</button>')
   fit();$('scroll').scrollTop=0
 }
 const $=id=>document.getElementById(id),subjects=['马原','新思想','史纲','思修法基','当代'],key='politics-predictions25-v1'
 const group=n=>Array.from({length:5},(_,j)=>5*n+j)
 let S={marks:{},last:{}},q=[],pos=0,n=0,review=false,open=false,cue=false
 try{S=JSON.parse(localStorage.getItem(key))||S}catch{}
+S.browsing??=true
+function toggleMode(){S.browsing=!S.browsing;show()}
 const weak=()=>Q.map((_,i)=>i).filter(i=>S.marks[i]===1)
 const status=i=>S.marks[i]===1?'卡住':S.marks[i]===2?'能背':''
 function select(j,index=S.last[j]??0){
@@ -448,6 +505,8 @@ function restore(){
  else select(j)
 }
 function show(){
+ document.body.classList.toggle('reading',S.browsing)
+ $('mode').setAttribute('aria-pressed',String(S.browsing))
  open=cue=false
  const i=q[pos],end=i===undefined
  if(!end)n=Math.floor(i/5)
@@ -476,7 +535,14 @@ function show(){
  const [role,title,,question]=Q[i]
  $('meta').textContent=(review?'卡题 · ':'')+role+' · '+title
  $('name').textContent=question;$('hint').textContent='看口诀'
- actions('<button class="primary" onclick="reveal()">核对答案</button>')
+ if(S.browsing)reveal();else conceal()
+}
+function conceal(){
+  open=false;cue=false
+  $('hint').textContent='看口诀';$('answer').textContent=''
+  actions('<button class="primary" onclick="reveal()">核对答案</button>')
+  fit();$('scroll').scrollTop=0
+
 }
 function rate(v){if(!open)return;S.marks[q[pos]]=v;pos++;show()}
 function reference(k){
@@ -492,6 +558,34 @@ function subjectsFor(j){
 function directoryOpen(){subjectsFor(n);$('directory').showModal()}
 $('hint').onclick=()=>{cue=!cue;$('hint').textContent=cue?Q[q[pos]][4]:'看口诀';fit()}
 $('retry').onclick=()=>{review=true;q=weak();pos=0;show()}
+
+function shortcut(k){
+  if(k==='arrowleft')previous()
+  else if(k==='arrowright')nextQuestion()
+  else if(k==='b')toggleMode()
+  else if(k==='d')directoryOpen()
+  else if(k==='?')$('shortcuts').showModal()
+  else if(k===' '&&pos<q.length){if(open)conceal();else reveal()}
+  else if(k==='h'&&pos<q.length)$('hint').click()
+  else if(['1','2','3'].includes(k)&&pos<q.length)reference([2,0,1][Number(k)-1])
+  else return false
+  return true
+}
+$('keyboard').onclick=e=>{
+  const cap=e.target.closest('button[data-k]')
+  if(!cap)return
+  const k=cap.dataset.k
+  $('shortcuts').close()
+  if(k!=='Esc'&&k!=='?')shortcut(({Space:' ','←':'arrowleft','→':'arrowright'})[k]||k.toLowerCase())
+}
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target.isContentEditable||e.target.matches('select,input,textarea'))return
+  const k=e.key==='？'?'?':e.key.toLowerCase()
+  if($('shortcuts').open&&k==='?'){e.preventDefault();if(!e.repeat)$('shortcuts').close();return}
+  if(document.querySelector('dialog[open]'))return
+  if(e.repeat&&!['arrowleft','arrowright'].includes(k))return
+  if(shortcut(k))e.preventDefault()
+})
 addEventListener('hashchange',restore)
 restore()
 </script></html>
