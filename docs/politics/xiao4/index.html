@@ -58,10 +58,10 @@ progress::-webkit-progress-value{background:#348979;border-radius:8px}
 progress::-moz-progress-bar{background:#348979}
 #scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:12px 0}
 #inner{flex:none;margin:auto 0;text-align:center;padding:6px 0}
-h2{font-size:clamp(26px,3vw,36px);line-height:1.4;letter-spacing:.02em}
-#hint{margin-top:18px;padding:7px 17px;font-weight:600;background:#fbefd5;color:#86561c;border-radius:24px;max-width:100%}
-#answer{font:clamp(22px,2.3vw,26px)/1.8 "Kaiti SC",STKaiti,KaiTi,serif;text-align:justify}
-#answer:not(:empty){margin:22px auto 0;max-width:29em}
+h2{font-size:clamp(24px,2.6vw,28px);line-height:1.35;letter-spacing:.02em}
+#hint{margin-top:18px;padding:7px 17px;font-size:15px;font-weight:600;background:#fbefd5;color:#86561c;border-radius:24px;max-width:100%}
+#answer{font:clamp(21px,2.1vw,23px)/1.65 "Kaiti SC",STKaiti,KaiTi,serif;text-align:justify}
+#answer:not(:empty){margin:22px auto 0;max-width:30em}
 strong,.bad{color:var(--red)}
 #actions{padding-top:14px;border-top:1px solid #e6e9e2;gap:12px}
 #actions button{flex:1;font-weight:600;padding:12px 8px}
@@ -101,6 +101,11 @@ dialog{padding:14px;gap:10px}#subjects button{font-size:14px}#list button{font-s
 #scroll.tight #hint{margin-top:5px;padding:4px 12px;font-size:14px}
 #scroll.tight #answer{margin-top:8px;font-size:19px;line-height:1.55}
 #scroll.compact #answer{font-size:18px;line-height:1.5}
+@media(min-width:761px) and (min-height:591px){
+#scroll.tight h2{font-size:24px}
+#scroll.tight #answer{font-size:21px;line-height:1.6}
+#scroll.compact #answer{font-size:19px;line-height:1.5}
+}
 @media(max-width:355px) and (max-height:620px){
 :root{--gap:6px}article{padding:8px}#scroll.compact #answer{font-size:17px;line-height:1.45}
 }
