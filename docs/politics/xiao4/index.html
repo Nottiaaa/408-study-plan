@@ -173,7 +173,7 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 <aside><h3 class="row"><b>背诵安排</b><span id="budget"></span></h3><div id="blocks"></div><div id="extra" class="row" hidden>选择题错项<span>90 分</span></div></aside>
 <select id="task" aria-label="切换背诵任务" onchange="start(Number(this.value))"></select>
 <article>
-<div class="row" id="top"><span id="meta"></span><span id="number"></span></div>
+<div class="row" id="top"><span id="meta"></span><span id="number"></span><button id="speak" title="语音背诵 V" onclick="openVoice()"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>语音背诵</button></div>
 <progress id="bar" aria-label="本组进度"></progress>
 <div id="scroll"><div id="inner"><h2 id="name"></h2><button id="hint"></button><div id="answer" aria-live="polite"></div></div></div>
 <div id="actions"></div>
@@ -190,7 +190,7 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 <div class="keyrow"><button class="cap" data-k="Esc"><kbd>Esc</kbd><small>关闭</small></button><span aria-hidden="true"><kbd>1</kbd></span><span aria-hidden="true"><kbd>2</kbd></span><span aria-hidden="true"><kbd>3</kbd></span><span aria-hidden="true"><kbd>4</kbd></span><span aria-hidden="true"><kbd>5</kbd></span><span aria-hidden="true"><kbd>6</kbd></span><span aria-hidden="true"><kbd>7</kbd></span><span aria-hidden="true"><kbd>8</kbd></span><span aria-hidden="true"><kbd>9</kbd></span><span aria-hidden="true"><kbd>0</kbd></span></div>
 <div class="keyrow"><span aria-hidden="true"><kbd>Q</kbd></span><span aria-hidden="true"><kbd>W</kbd></span><span aria-hidden="true"><kbd>E</kbd></span><span aria-hidden="true"><kbd>R</kbd></span><span aria-hidden="true"><kbd>T</kbd></span><span aria-hidden="true"><kbd>Y</kbd></span><span aria-hidden="true"><kbd>U</kbd></span><span aria-hidden="true"><kbd>I</kbd></span><span aria-hidden="true"><kbd>O</kbd></span><span aria-hidden="true"><kbd>P</kbd></span></div>
 <div class="keyrow"><span aria-hidden="true"><kbd>A</kbd></span><span aria-hidden="true"><kbd>S</kbd></span><button class="cap" data-k="D"><kbd>D</kbd><small>目录</small></button><span aria-hidden="true"><kbd>F</kbd></span><span aria-hidden="true"><kbd>G</kbd></span><button class="cap" data-k="H"><kbd>H</kbd><small>口诀</small></button><span aria-hidden="true"><kbd>J</kbd></span><span aria-hidden="true"><kbd>K</kbd></span><span aria-hidden="true"><kbd>L</kbd></span></div>
-<div class="keyrow"><span aria-hidden="true"><kbd>Z</kbd></span><span aria-hidden="true"><kbd>X</kbd></span><span aria-hidden="true"><kbd>C</kbd></span><span aria-hidden="true"><kbd>V</kbd></span><button class="cap" data-k="B"><kbd>B</kbd><small>浏览模式</small></button><span aria-hidden="true"><kbd>N</kbd></span><span aria-hidden="true"><kbd>M</kbd></span><span aria-hidden="true"><kbd>,</kbd></span><span aria-hidden="true"><kbd>。</kbd></span><button class="cap" data-k="?"><kbd>?</kbd><small>快捷键</small></button></div>
+<div class="keyrow"><span aria-hidden="true"><kbd>Z</kbd></span><span aria-hidden="true"><kbd>X</kbd></span><span aria-hidden="true"><kbd>C</kbd></span><button class="cap" data-k="V"><kbd>V</kbd><small>语音背诵</small></button><button class="cap" data-k="B"><kbd>B</kbd><small>浏览模式</small></button><span aria-hidden="true"><kbd>N</kbd></span><span aria-hidden="true"><kbd>M</kbd></span><span aria-hidden="true"><kbd>,</kbd></span><span aria-hidden="true"><kbd>。</kbd></span><button class="cap" data-k="?"><kbd>?</kbd><small>快捷键</small></button></div>
 <div class="keyrow"><button class="cap" data-k="Space"><kbd>空格</kbd><small>显隐答案</small></button><button class="cap" data-k="←"><kbd>←</kbd><small>上一问</small></button><button class="cap" data-k="→"><kbd>→</kbd><small>下一问</small></button></div>
 </div></dialog>
 <span id="save" role="status"></span>
@@ -248,7 +248,7 @@ function show(){
   $('count').innerHTML='已评 <b>'+n+'</b> / 40<span>　能背 '+(n-w)+'</span>'
   $('retry').textContent='卡题 '+w;$('retry').disabled=!w
   let i=q[pos],end=i===undefined
-  $('bar').max=q.length||1;$('bar').value=pos;$('hint').hidden=end
+  $('bar').max=q.length||1;$('bar').value=pos;$('speak').hidden=$('hint').hidden=end
   $('number').innerHTML='<b>'+Math.min(pos+1,q.length)+'</b> / '+q.length
   $('answer').textContent='';$('scroll').scrollTop=0
   if(end){
@@ -305,6 +305,7 @@ $('retry').onclick=()=>start(-1)
 function shortcut(k){
   if(k==='arrowleft')previous()
   else if(k==='arrowright')nextQuestion()
+  else if(k==='v')openVoice()
   else if(k==='b')toggleMode()
   else if(k==='d')directoryOpen()
   else if(k==='?')$('shortcuts').showModal()
@@ -331,4 +332,130 @@ document.addEventListener('keydown',e=>{
 })
 
 jump(d)
-</script></html>
+</script>
+<style>
+#speak{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 10px;background:#e3efe9;color:#105b50;font-size:14px;font-weight:600}
+#speak[hidden]{display:none}
+#number{margin-left:auto}
+#voice{width:min(94vw,680px);overflow:auto;gap:12px}
+#voice::backdrop{background:#18362f;backdrop-filter:none}
+#voice h3{font-size:20px}#voice textarea{width:100%;min-height:105px;font:18px/1.6 system-ui;resize:vertical;background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
+#voice .row{flex-wrap:wrap}#voice button{font-size:15px}
+#voice .vbtn{border:1px solid var(--line)}
+#voice #listen.live{background:#ac3929}
+#vscore{font-size:26px;color:var(--teal)}
+#vbar{margin:0;height:7px;flex:none}
+#vref{font:20px/1.7 "Kaiti SC",KaiTi,serif}
+#miss{color:#9e4228;font-size:15px}
+#voice [hidden]{display:none}#vstate{font-size:14px;color:var(--teal)}
+#voice small{font-size:13px}
+@media(max-width:540px){#speak{font-size:13px;padding:5px 7px}#speak svg{display:none}#top{gap:5px}#meta{font-size:12px;line-height:1.3}#voice textarea{min-height:85px}#voice button{font-size:14px;padding:8px}}
+</style>
+<dialog id="voice" aria-labelledby="vtitle">
+<div class="row"><b>语音背诵</b><button aria-label="关闭" onclick="closeVoice()">✕</button></div>
+<h3 id="vtitle"></h3>
+<div class="row"><span>要点覆盖率　<b id="vscore">—</b></span><small id="hits"></small></div>
+<progress id="vbar" max="100" value="0"></progress>
+<div id="vstate" role="status"></div>
+<textarea id="words" rows="3" aria-label="背诵转写" placeholder="开始背诵，或在这里用系统听写、输入文字"></textarea>
+<div class="row"><button id="listen" class="primary">开始背诵</button><button id="vreset" class="vbtn">重背</button><button id="vcheck" class="vbtn">查看漏点</button></div>
+<div id="miss" hidden></div>
+<div id="vref" hidden></div>
+<div class="row"><small>浏览器可能在线转写，本站不保存录音或转写。按关键词等权计分。</small><button class="primary" id="vnext">下一问 →</button></div>
+</dialog>
+<script>
+const terms=["普遍性 特殊性 决定事物的不同性质/决定性质 共性寓于个性/普遍性寓于特殊性 具体问题具体分析/因地制宜", "系统观念/系统思维 全局 局部/一域 物质财富/物质和精神财富 精神财富 社会变革的决定力量/决定社会变革 群众路线 首创精神", "尊重客观规律/尊重规律 主观能动性 前提/先决条件 认识和利用规律/认识和利用客观规律 实践 根本途径/根本路径 实际出发/实事求是 需要与可能/需要和可能", "实践 来源/源泉 动力 目的 唯一标准/唯一尺度 能动反映 指导实践 感性认识 理性认识 循环往复/再认识", "自然环境/自然地理环境 必要条件/必要的条件 实践 分化与统一/分化和统一 自然规律 合理开发/合理利用 生态平衡", "普遍性 条件性 创新思维 客观规律 创造条件 固有联系/固有的联系 新联系/新的联系", "有利也有弊/双刃剑/消极后果 社会制度 利益关系 认识水平 科技向善/造福人类 真理尺度 价值尺度 合规律 合目的", "同一性 斗争性 相辅相成/相互联结 推动事物发展/推动发展 对立 统一 相互吸取/相互吸收 联系 发展 全面", "国家安全/主权 改革发展/改革 稳定 先进性 纯洁性 从严治党 长期执政 党心军心民心 历史使命", "人民谋幸福 民族谋复兴 围绕中心 服务大局 管党治党 兴党强党 强国建设 民族复兴", "创新 质优 先进生产力 全要素生产率 大幅提升/大幅提高 因地制宜 高质量发展 国际竞争力/经济竞争力", "文化融入/融入经济 价值引领/价值取向 方法指导/方法论 良好环境/良好社会环境 创造活力/创造潜能 物质文明 精神文明 协调", "过程与成果/过程民主 程序与实质/程序民主 直接民主 间接民主 人民民主 国家意志 人大制度/人民代表大会制度 协商民主 基层民主 人民当家作主 最广泛 最真实 最管用", "党的领导/中国共产党领导 最本质的特征/最本质特征 最大优势 最高政治领导力量 集中统一领导 最高政治原则 全面 系统 整体", "党的领导 政治保障 政治优势 全国一盘棋 集中力量办大事 制度优势 治理效能", "民生福祉 根本目的 总钥匙 指南针 人民为中心 实惠 改善 保障", "军事突围 思想突围 教条主义 独立自主 实事求是 马克思主义 中国具体实际/中国实际", "主要矛盾 中心任务 反帝反封建 新中国 社会主义改造 社会主义制度 四个现代化/四化 改革开放 经济建设为中心 美好生活 不平衡不充分 中国式现代化 民族复兴", "民族独立 人民解放 社会条件 政治前提 制度基础 改革开放 现代化 中国式现代化 唯一正确道路/唯一正确的道路", "党要管党 从严治党 党建思想 长期执政 马克思主义政党 实践 党内法规 中国共产党之治 中国之治", "历史周期率/历史周期律 人民民主 人民监督政府/人民来监督政府 从严治党 自我革命 长期执政规律/长期执政的规律 鲜明的品格/鲜明品格", "党要管党 从严治党 思想上建党/思想建党 民主集中制 改革开放 伟大工程 四个全面", "革命火种/革命的火种 战略基地 北上抗日 战略转移 政治 思想 成熟 抗日民族统一战线 西安事变 和平解决 内战基本结束/内战局面基本结束", "强国必须强军 军强才能国安 国防 人民军队 战略支撑 世界一流军队 主权 安全 发展利益", "爱国 爱党 爱社会主义 高度统一/相统一 祖国统一 民族团结 历史文化 立足中国 面向世界 为国奉献 为民服务", "长期性 艰巨性 曲折性 艰苦奋斗 得失 顺境 逆境 两面性/双面 压力 动力", "理想指引方向/理想指明方向 信念决定成败 奋斗目标 前进动力 精神支柱 精神境界 信仰", "革命道德 红色基因 社会主义 共产主义 理想信念 灵魂 全心全意为人民服务 红线 核心价值观 道德观 风尚", "个人理想 社会理想 社会需要/社会的需要 现实可能/现实的可能 服务人民 奉献社会 社会发展规律/社会发展的客观规律 历史进步/历史的进步", "诚信 立身 职业道德 社会发展/社会存续 信守承诺/言必信 艰苦奋斗/奋斗精神 友善 中国精神 和谐共处", "公共秩序 社会生产 生活质量 社会文明 法定限度/法律规定的限度 公共纪律/纪律规定 不得损害/不能损害 国家社会集体 合法自由与权利/合法的自由和权利", "固根本 稳预期 利长远 中国式现代化 良法 善治 科学立法 全面依法治国 前提 民意/人民群众 于法有据 高质量发展", "参与者 贡献者 引领者 上海 全球化 北京 区域合作 深圳 亚太共同体 路线图 入世承诺 扩大开放 开放包容 普惠平衡共赢", "全球战略稳定 多极化 平等参与 势力范围 和平共处 总体稳定 均衡发展", "国际规则 基石 国际法治 多边主义 联合国为核心 国际体系 国际法为基础 国际秩序 联合国宪章 宗旨和原则 基本准则", "高水平开放/高水平对外开放 促改革 促发展 生产要素 市场 规模经济 高质量发展 超大规模 共享发展机遇/共享机遇 人类命运共同体", "建设性战略稳定关系 合作为主 竞争有度 分歧可控 和平可期 相互尊重 和平共处 合作共赢 战略指引 世界和平与发展", "元首外交 定盘星 战略引领 民间外交 多领域 多渠道 多层次 民心相通 持久动能", "开源开放 协作共享/合作共享 创新活力 多边主义 共商共建共享 技术成果/技术产品 国际公共产品 发展能力 赋能型大国", "文明多样性/文明的多样性 动力 平等互鉴 对话包容 交流超越隔阂/交流超越文明隔阂 互鉴超越冲突/互鉴超越文明冲突 文明共存 共同价值 公约数 共识 人类命运共同体"]
+const speechAPI=window.SpeechRecognition||window.webkitSpeechRecognition
+let session=null,stopping=false,check=false,waitTimer
+function norm(t){return t.toLowerCase().replace(/[^a-z0-9一-龥]/g,'').replace(/4/g,'四').replace(/唯1/g,'唯一').replace(/周期律/g,'周期率')}
+function assess(i,value){
+ const t=norm(value),points=terms[i].split(' ')
+ const missed=points.filter(p=>!p.split('/').some(a=>{
+   let k=t.indexOf(a)
+   while(k>=0){
+     if(!/(不是|并非|不需要|不必|无需|不能|没有|否定|不应|不应该|反对|不具有|不要|不)$/.test(t.slice(0,k))||a.startsWith('不'))return true
+     k=t.indexOf(a,k+1)
+   }
+   return false
+ })).map(p=>p.split('/')[0])
+ return {total:points.length,missed,score:Math.round(100*(points.length-missed.length)/points.length)}
+}
+function scoreVoice(){
+ const i=q[pos],v=$('words').value.trim(),a=assess(i,v)
+ $('vscore').textContent=v?a.score+'%':'—'
+ $('hits').textContent=(a.total-a.missed.length)+' / '+a.total+' 项'
+ $('vbar').value=a.score
+ $('miss').hidden=$('vref').hidden=!check
+ $('vcheck').textContent=check?'收起对照':'查看漏点'
+ if(check){
+   $('miss').textContent=a.missed.length?'未匹配　'+a.missed.join('、'):'关键词已全部覆盖，请核对原理和逻辑。'
+   $('vref').innerHTML=Q[i][4]
+ }
+}
+function voiceUI(msg){
+ $('vstate').textContent=msg
+ $('words').readOnly=!!session
+ $('listen').disabled=!speechAPI||stopping
+ $('listen').classList.toggle('live',!!session)
+ $('listen').textContent=stopping?'收尾中…':session?'结束评估':$('words').value.trim()?'继续背诵':'开始背诵'
+ $('vcheck').disabled=!!session
+ scoreVoice()
+}
+function discard(){
+ clearTimeout(waitTimer)
+ let old=session;session=null;stopping=false
+ try{old?.abort()}catch{}
+}
+function resetVoice(){
+ discard();check=false;$('words').value=''
+ $('vtitle').textContent=Q[q[pos]][2]
+ $('vref').textContent=$('miss').textContent=''
+ $('vnext').textContent=pos+1<q.length?'下一问 →':'结束本组'
+ voiceUI(speechAPI?'普通话 · 可手动修正转写':'当前浏览器不支持语音识别，请用系统听写或输入文字。')
+ $('voice').scrollTop=0
+}
+function startVoice(){
+ if(!speechAPI||session)return
+ let r,base=$('words').value.trim()
+ check=false
+ function finish(msg){
+   if(!r||session!==r)return
+   clearTimeout(waitTimer);session=null;stopping=false
+   check=!!$('words').value.trim()
+   voiceUI(msg||(check?'已结束 · 修改转写可重新计分':'未听清，请重试或使用系统听写。'))
+ }
+ try{
+  r=new speechAPI();session=r
+  r.lang='zh-CN';r.continuous=true;r.interimResults=true
+  r.onstart=()=>{if(session===r&&!stopping)voiceUI('正在听…')}
+  r.onresult=e=>{
+    if(session!==r)return
+    let lines=[]
+    for(let j=0;j<e.results.length;j++)lines.push(e.results[j][0].transcript)
+    $('words').value=[base,...lines].filter(Boolean).join(' ')
+    $('words').scrollTop=$('words').scrollHeight;scoreVoice()
+  }
+  r.onerror=e=>finish(({'not-allowed':'未获麦克风权限','audio-capture':'麦克风不可用','service-not-allowed':'语音服务不可用','network':'语音服务连接失败','no-speech':'未听清'}[e.error]||'识别中断')+'，可重试或使用系统听写。')
+  r.onend=()=>finish()
+  voiceUI('正在启动麦克风…');r.start()
+ }catch{discard();voiceUI('无法启动识别，请使用系统听写。')}
+}
+function stopVoice(){
+ const r=session;if(!r||stopping)return
+ stopping=true;voiceUI('正在确认最后一句…')
+ waitTimer=setTimeout(()=>{if(session===r){discard();check=true;voiceUI('已停止，请核对最后一句。')}},3000)
+ try{r.stop()}catch{r.onend()}
+}
+function closeVoice(){discard();$('words').value='';$('voice').close()}
+function openVoice(){if(q[pos]===undefined)return;resetVoice();$('voice').showModal()}
+$('voice').oncancel=e=>{e.preventDefault();closeVoice()}
+$('listen').onclick=()=>session?stopVoice():startVoice()
+$('words').oninput=()=>{if(!session)voiceUI('文字评估 · 实时更新')}
+$('vreset').onclick=resetVoice
+$('vcheck').onclick=()=>{check=!check;scoreVoice()}
+$('vnext').onclick=()=>{discard();nextQuestion();if(q[pos]===undefined)closeVoice();else resetVoice()}
+window.addEventListener('pagehide',discard)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stopVoice()})
+window.addEventListener('hashchange',()=>{if($('voice').open)closeVoice()})
+</script>
+</html>
