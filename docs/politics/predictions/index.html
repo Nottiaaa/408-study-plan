@@ -178,6 +178,23 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 @media print{a.review-home{display:none!important}}
 @media(max-width:950px){a.review-home{padding:0}a.review-home span{display:none}.review-start{gap:4px}}@media(max-width:630px){h1 span,#count span{display:none}}@media(max-width:380px){header{gap:4px}#tools{gap:3px}.review-start{gap:0}}
 
+#number{margin-left:auto}
+#speak{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;color:var(--teal);background:var(--tint);border-radius:50%}
+#speak[hidden],#speak .stopIcon,#speak.live svg:first-child{display:none}
+#speak.live .stopIcon{display:block}
+#speak.live{color:white;background:#b43626;box-shadow:0 0 0 4px #fae4df}
+#voice{margin:16px auto 0;text-align:left;max-width:600px}
+#voice .row{gap:6px;flex-wrap:wrap}
+#voice small,#vstate{font-size:13px;color:var(--muted)}
+#vscore{font-size:20px;color:var(--teal)}
+#vbar{margin:6px 0;height:5px;display:block}
+#words{display:block;color:inherit;background:#f6f7f2;border:1px solid #d9e2d9;border-radius:9px;font:16px/1.5 system-ui;width:100%;resize:none;padding:8px 10px;margin:8px 0}
+#miss{color:#a23b27;font-size:15px}
+#voice [hidden]{display:none}
+body.voicing #name{font-size:clamp(18px,2vw,25px)}
+body.voicing #hint{margin-top:7px;padding:4px 12px}
+body.voicing #answer:not(:empty){font-size:20px;line-height:1.55;margin-top:12px}
+@media(max-width:500px),(max-height:620px){#speak{width:31px;height:31px}#top{gap:5px}#meta{font-size:12px}#voice{margin-top:8px}#words{padding:4px 7px;height:55px}body.voicing #answer:not(:empty){font-size:17px}}
 </style>
 <main>
 <header>
@@ -189,9 +206,14 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 <aside><h3 class="row"><b>本题考点</b><span id="budget"></span></h3><div id="blocks"></div></aside>
 <select id="task" aria-label="切换背诵任务" onchange="pick(Number(this.value))"></select>
 <article>
-<div class="row" id="top"><span id="meta"></span><span id="number"></span><button id="speak" title="语音背诵 V" onclick="openVoice()"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>语音背诵</button></div>
+<div class="row" id="top"><span id="meta"></span><span id="number"></span><button id="speak" title="点击背诵，再点停止评分（V）· 浏览器可能在线转写" aria-label="开始语音背诵" aria-pressed="false" onclick="openVoice()"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg><svg class="stopIcon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg></button></div>
 <progress id="bar" aria-label="本组进度"></progress>
-<div id="scroll"><div id="inner"><h2 id="name"></h2><button id="hint"></button><div id="answer" aria-live="polite"></div></div></div>
+<div id="scroll"><div id="inner"><h2 id="name"></h2><button id="hint"></button><div id="voice" hidden>
+<div class="row"><span id="vstate" role="status"></span><small>覆盖率 <b id="vscore">—</b> · <span id="hits"></span></small></div>
+<progress id="vbar" max="100" value="0"></progress>
+<textarea id="words" rows="2" aria-label="背诵转写" placeholder="可用系统听写或输入文字"></textarea>
+<div id="miss" hidden></div>
+</div><div id="answer" aria-live="polite"></div></div></div>
 <div id="refs"><button onclick="reference(2)">详答</button><button onclick="reference(0)">命题依据</button><button onclick="reference(1)">大李子必背</button></div><div id="actions"></div>
 </article>
 </section>
@@ -486,6 +508,7 @@ function fit(){
 }
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(document.getElementById('scroll'))
 function reveal(){
+  if(!$('voice').hidden&&!check){if(session)return;check=true;scoreVoice()}
   open=true;$('answer').innerHTML=Q[q[pos]][5];$('hint').textContent=Q[q[pos]][4];cue=true
   actions('<button id="rateBad" onclick="rate(1)">卡住了</button><button id="rateGood" class="primary" onclick="rate(2)">能背了</button>')
   fit();$('scroll').scrollTop=0
@@ -509,6 +532,7 @@ function restore(){
  else select(j)
 }
 function show(){
+  if(!$('voice').hidden)clearVoice()
  document.body.classList.toggle('reading',S.browsing)
  $('mode').setAttribute('aria-pressed',String(S.browsing))
  open=cue=false
@@ -594,36 +618,6 @@ document.addEventListener('keydown',e=>{
 addEventListener('hashchange',restore)
 restore()
 </script>
-<style>
-#speak{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 10px;background:#e3efe9;color:#105b50;font-size:14px;font-weight:600}
-#speak[hidden]{display:none}
-#number{margin-left:auto}
-#voice{width:min(94vw,680px);overflow:auto;gap:12px}
-#voice::backdrop{background:#18362f;backdrop-filter:none}
-#voice h3{font-size:20px}#voice textarea{width:100%;min-height:105px;font:18px/1.6 system-ui;resize:vertical;background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
-#voice .row{flex-wrap:wrap}#voice button{font-size:15px}
-#voice .vbtn{border:1px solid var(--line)}
-#voice #listen.live{background:#ac3929}
-#vscore{font-size:26px;color:var(--teal)}
-#vbar{margin:0;height:7px;flex:none}
-#vref{font:20px/1.7 "Kaiti SC",KaiTi,serif}
-#miss{color:#9e4228;font-size:15px}
-#voice [hidden]{display:none}#vstate{font-size:14px;color:var(--teal)}
-#voice small{font-size:13px}
-@media(max-width:540px){#speak{font-size:13px;padding:5px 7px}#speak svg{display:none}#top{gap:5px}#meta{font-size:12px;line-height:1.3}#voice textarea{min-height:85px}#voice button{font-size:14px;padding:8px}}
-</style>
-<dialog id="voice" aria-labelledby="vtitle">
-<div class="row"><b>语音背诵</b><button aria-label="关闭" onclick="closeVoice()">✕</button></div>
-<h3 id="vtitle"></h3>
-<div class="row"><span>要点覆盖率　<b id="vscore">—</b></span><small id="hits"></small></div>
-<progress id="vbar" max="100" value="0"></progress>
-<div id="vstate" role="status"></div>
-<textarea id="words" rows="3" aria-label="背诵转写" placeholder="开始背诵，或在这里用系统听写、输入文字"></textarea>
-<div class="row"><button id="listen" class="primary">开始背诵</button><button id="vreset" class="vbtn">重背</button><button id="vcheck" class="vbtn">查看漏点</button></div>
-<div id="miss" hidden></div>
-<div id="vref" hidden></div>
-<div class="row"><small>浏览器可能在线转写，本站不保存录音或转写。按关键词等权计分。</small><button class="primary" id="vnext">下一问 →</button></div>
-</dialog>
 <script>
 const terms=["实践 来源/源泉 动力 目的 唯一标准/唯一尺度 实际成效/实效 群众获得感/人民获得感 修正认识/纠正错误 指导", "人民群众 历史的创造者/创造历史 物质财富 精神财富 社会变革的决定力量 为了群众 依靠群众 从群众中来 到群众中去 急难愁盼", "普遍性 特殊性 共性寓于个性/普遍性寓于特殊性 具体问题具体分析/因地制宜 资源禀赋 产业基础 人才条件", "对立 统一 一定条件 相互转化 环境容量 制约 生态保护 绿色技术 能耗 排放 产业升级", "量变 质变 必要准备 必然结果 持续积累/逐步积累 节能改造 抓住时机 清洁技术", "四大考验 四种危险 改革发展稳定 自我革命 社会革命 正风肃纪 反腐 先进性 纯洁性 长期执政 政治保证/政治保障", "历史周期率/历史周期律 人民来监督政府/人民监督政府 自我革命 权力公开 自身问题 内外结合 生机活力", "科技创新 产业升级 产业创新 需求 应用场景 企业 主体地位 产学研 成果转化 传统产业 新兴产业 未来产业 新质生产力", "投资于物 设施 设备 投资于人 教育 医疗 劳动者素质 消费预期 有效需求 供给结构 国内大循环", "稳就业/就业 增收入/收入 能力消费/能消费 医疗养老/社会保障 敢消费 优质服务 愿消费 惠民生 促消费 扩大内需", "军事 组织 事实上 毛泽东 领导地位 正确路线 挽救 红军 中国革命 独立自主 开始走向成熟/开始成熟", "国民党 红军 革命骨干 落脚点 抗日前进阵地 国内革命战争 抗日民族战争 全民族抗战", "推翻清王朝/推翻清政府 君主专制 中华民国 民主共和 软弱性 妥协性 革命纲领 群众动员 革命政党 半殖民地半封建", "救国方案 民族独立 人民解放 马克思列宁主义/马克思主义 工人运动 中国共产党 根本利益 新民主主义革命 新中国 当家作主", "新民主主义革命 社会条件 社会主义革命 政治前提 制度基础 改革开放 体制保证/体制保障 物质条件 新时代 推进和拓展 中国式现代化", "社会理想 个人理想 指明方向/指引方向 社会条件 共同奋斗 融入 国家发展 人民需要 贡献", "自我价值 社会价值 基础 劳动 才智 贡献 立足岗位 练就本领 服务群众/服务人民", "强制力 环保义务 信息公开 公众参与 社会监督 制度保障 法治约束 道德引导 绿色低碳", "职业道德 行为准则 爱岗敬业 精益求精 追求卓越 标准 工艺 质量 责任", "物质财富 精神财富 人生价值 立足本职/立足岗位 爱岗敬业 新知识 新技能 服务群众 社会价值 奉献 自我价值", "产业链 供应链 保护主义 市场分割 贸易成本 开放融通 自由化 便利化 互联互通 包容发展 发展差距 共享", "深圳展望 开放合作 数字技术赋能中心 清洁能源培训学院 技术交流 人才培训 数字化 绿色转型 共享", "主权平等 国际法治 多边主义 以人为本 行动导向 联合国 共商共建共享 发展中国家 代表性 发言权 具体合作", "共同责任 历史排放 发展阶段 应对能力 区别 发达国家 率先减排 资金 技术支持 发展中国家 国情 发展权", "气候变化框架公约 巴黎协定 公平 共同但有区别 国情 绿色技术 可再生能源 人才培训 发展中国家 自主转型"]
 const speechAPI=window.SpeechRecognition||window.webkitSpeechRecognition
@@ -646,20 +640,22 @@ function scoreVoice(){
  $('vscore').textContent=v?a.score+'%':'—'
  $('hits').textContent=(a.total-a.missed.length)+' / '+a.total+' 项'
  $('vbar').value=a.score
- $('miss').hidden=$('vref').hidden=!check
- $('vcheck').textContent=check?'收起对照':'查看漏点'
+ $('miss').hidden=!check||!v
+
  if(check){
    $('miss').textContent=a.missed.length?'未匹配　'+a.missed.join('、'):'关键词已全部覆盖，请核对原理和逻辑。'
-   $('vref').innerHTML=Q[i][5]
+
  }
 }
 function voiceUI(msg){
+ const mic=$('speak')
  $('vstate').textContent=msg
  $('words').readOnly=!!session
- $('listen').disabled=!speechAPI||stopping
- $('listen').classList.toggle('live',!!session)
- $('listen').textContent=stopping?'收尾中…':session?'结束评估':$('words').value.trim()?'继续背诵':'开始背诵'
- $('vcheck').disabled=!!session
+ mic.disabled=stopping
+ mic.classList.toggle('live',!!session)
+ mic.setAttribute('aria-pressed',String(!!session))
+ mic.setAttribute('aria-label',session?'停止并评分':'开始语音背诵')
+ mic.title=session?'停止并评分（V）':'点击背诵，再点停止评分（V）· 浏览器可能在线转写'
  scoreVoice()
 }
 function discard(){
@@ -667,13 +663,24 @@ function discard(){
  let old=session;session=null;stopping=false
  try{old?.abort()}catch{}
 }
-function resetVoice(){
+function clearVoice(){
  discard();check=false;$('words').value=''
- $('vtitle').textContent=Q[q[pos]][3]
- $('vref').textContent=$('miss').textContent=''
- $('vnext').textContent=pos+1<q.length?'下一问 →':'结束本组'
- voiceUI(speechAPI?'普通话 · 可手动修正转写':'当前浏览器不支持语音识别，请用系统听写或输入文字。')
- $('voice').scrollTop=0
+ $('voice').hidden=true;document.body.classList.remove('voicing')
+ voiceUI('')
+}
+function openVoice(){
+ if(q[pos]===undefined)return
+ if(session){stopVoice();return}
+ clearVoice()
+ document.body.classList.add('voicing');$('voice').hidden=false
+ conceal()
+ if(!speechAPI){voiceUI('浏览器不支持识别，可用系统听写');return}
+ startVoice()
+}
+function resultVoice(msg){
+ check=!!$('words').value.trim()
+ voiceUI(msg||(check?'已评估 · 可修改转写':'未听清，可重试或用系统听写'))
+ if(check)reveal()
 }
 function startVoice(){
  if(!speechAPI||session)return
@@ -683,12 +690,12 @@ function startVoice(){
    if(!r||session!==r)return
    clearTimeout(waitTimer);session=null;stopping=false
    check=!!$('words').value.trim()
-   voiceUI(msg||(check?'已结束 · 修改转写可重新计分':'未听清，请重试或使用系统听写。'))
+   resultVoice(msg)
  }
  try{
   r=new speechAPI();session=r
   r.lang='zh-CN';r.continuous=true;r.interimResults=true
-  r.onstart=()=>{if(session===r&&!stopping)voiceUI('正在听…')}
+  r.onstart=()=>{if(session===r&&!stopping)voiceUI('正在听 · 再点停止评分')}
   r.onresult=e=>{
     if(session!==r)return
     let lines=[]
@@ -704,19 +711,22 @@ function startVoice(){
 function stopVoice(){
  const r=session;if(!r||stopping)return
  stopping=true;voiceUI('正在确认最后一句…')
- waitTimer=setTimeout(()=>{if(session===r){discard();check=true;voiceUI('已停止，请核对最后一句。')}},3000)
+ waitTimer=setTimeout(()=>{if(session===r){discard();resultVoice('已停止，请核对最后一句。')}},3000)
  try{r.stop()}catch{r.onend()}
 }
-function closeVoice(){discard();$('words').value='';$('voice').close()}
-function openVoice(){if(q[pos]===undefined)return;resetVoice();$('voice').showModal()}
-$('voice').oncancel=e=>{e.preventDefault();closeVoice()}
-$('listen').onclick=()=>session?stopVoice():startVoice()
-$('words').oninput=()=>{if(!session)voiceUI('文字评估 · 实时更新')}
-$('vreset').onclick=resetVoice
-$('vcheck').onclick=()=>{check=!check;scoreVoice()}
-$('vnext').onclick=()=>{discard();nextQuestion();if(q[pos]===undefined)closeVoice();else resetVoice()}
-window.addEventListener('pagehide',discard)
+$('words').oninput=()=>{
+ if(session)return
+ const was=check
+ check=!!$('words').value.trim()
+ voiceUI('转写修正 · 实时计分')
+ if(check&&!was)reveal()
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('voice').hidden&&!document.querySelector('dialog[open]')){
+  e.preventDefault();clearVoice();if(S.browsing)reveal();else conceal()
+ }
+})
+window.addEventListener('pagehide',()=>{if(!$('voice').hidden)clearVoice()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stopVoice()})
-window.addEventListener('hashchange',()=>{if($('voice').open)closeVoice()})
 </script>
 </html>
