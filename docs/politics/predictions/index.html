@@ -189,7 +189,7 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 <aside><h3 class="row"><b>本题考点</b><span id="budget"></span></h3><div id="blocks"></div></aside>
 <select id="task" aria-label="切换背诵任务" onchange="pick(Number(this.value))"></select>
 <article>
-<div class="row" id="top"><span id="meta"></span><span id="number"></span></div>
+<div class="row" id="top"><span id="meta"></span><span id="number"></span><button id="speak" title="语音背诵 V" onclick="openVoice()"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>语音背诵</button></div>
 <progress id="bar" aria-label="本组进度"></progress>
 <div id="scroll"><div id="inner"><h2 id="name"></h2><button id="hint"></button><div id="answer" aria-live="polite"></div></div></div>
 <div id="refs"><button onclick="reference(2)">详答</button><button onclick="reference(0)">命题依据</button><button onclick="reference(1)">大李子必背</button></div><div id="actions"></div>
@@ -206,7 +206,7 @@ a.review-home:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 <div class="keyrow"><button class="cap" data-k="Esc"><kbd>Esc</kbd><small>关闭</small></button><button class="cap" data-k="1"><kbd>1</kbd><small>详答</small></button><button class="cap" data-k="2"><kbd>2</kbd><small>命题依据</small></button><button class="cap" data-k="3"><kbd>3</kbd><small>大李子必背</small></button><span aria-hidden="true"><kbd>4</kbd></span><span aria-hidden="true"><kbd>5</kbd></span><span aria-hidden="true"><kbd>6</kbd></span><span aria-hidden="true"><kbd>7</kbd></span><span aria-hidden="true"><kbd>8</kbd></span><span aria-hidden="true"><kbd>9</kbd></span><span aria-hidden="true"><kbd>0</kbd></span></div>
 <div class="keyrow"><span aria-hidden="true"><kbd>Q</kbd></span><span aria-hidden="true"><kbd>W</kbd></span><span aria-hidden="true"><kbd>E</kbd></span><span aria-hidden="true"><kbd>R</kbd></span><span aria-hidden="true"><kbd>T</kbd></span><span aria-hidden="true"><kbd>Y</kbd></span><span aria-hidden="true"><kbd>U</kbd></span><span aria-hidden="true"><kbd>I</kbd></span><span aria-hidden="true"><kbd>O</kbd></span><span aria-hidden="true"><kbd>P</kbd></span></div>
 <div class="keyrow"><span aria-hidden="true"><kbd>A</kbd></span><span aria-hidden="true"><kbd>S</kbd></span><button class="cap" data-k="D"><kbd>D</kbd><small>目录</small></button><span aria-hidden="true"><kbd>F</kbd></span><span aria-hidden="true"><kbd>G</kbd></span><button class="cap" data-k="H"><kbd>H</kbd><small>口诀</small></button><span aria-hidden="true"><kbd>J</kbd></span><span aria-hidden="true"><kbd>K</kbd></span><span aria-hidden="true"><kbd>L</kbd></span></div>
-<div class="keyrow"><span aria-hidden="true"><kbd>Z</kbd></span><span aria-hidden="true"><kbd>X</kbd></span><span aria-hidden="true"><kbd>C</kbd></span><span aria-hidden="true"><kbd>V</kbd></span><button class="cap" data-k="B"><kbd>B</kbd><small>浏览模式</small></button><span aria-hidden="true"><kbd>N</kbd></span><span aria-hidden="true"><kbd>M</kbd></span><span aria-hidden="true"><kbd>,</kbd></span><span aria-hidden="true"><kbd>。</kbd></span><button class="cap" data-k="?"><kbd>?</kbd><small>快捷键</small></button></div>
+<div class="keyrow"><span aria-hidden="true"><kbd>Z</kbd></span><span aria-hidden="true"><kbd>X</kbd></span><span aria-hidden="true"><kbd>C</kbd></span><button class="cap" data-k="V"><kbd>V</kbd><small>语音背诵</small></button><button class="cap" data-k="B"><kbd>B</kbd><small>浏览模式</small></button><span aria-hidden="true"><kbd>N</kbd></span><span aria-hidden="true"><kbd>M</kbd></span><span aria-hidden="true"><kbd>,</kbd></span><span aria-hidden="true"><kbd>。</kbd></span><button class="cap" data-k="?"><kbd>?</kbd><small>快捷键</small></button></div>
 <div class="keyrow"><button class="cap" data-k="Space"><kbd>空格</kbd><small>显隐答案</small></button><button class="cap" data-k="←"><kbd>←</kbd><small>上一问</small></button><button class="cap" data-k="→"><kbd>→</kbd><small>下一问</small></button></div>
 </div></dialog>
 <span id="save" role="status"></span>
@@ -528,7 +528,7 @@ function show(){
  $('retry').textContent='卡题 '+w;$('retry').disabled=!w
  $('bar').max=q.length;$('bar').value=pos
  $('number').textContent=Math.min(pos+1,q.length)+' / '+q.length
- $('answer').textContent='';$('scroll').className='';$('scroll').scrollTop=0;$('hint').hidden=end
+ $('answer').textContent='';$('scroll').className='';$('scroll').scrollTop=0;$('speak').hidden=$('hint').hidden=end
  $('refs').style.display=end?'none':'flex'
  if(end){
  $('meta').textContent=review?'卡题':subjects[n]
@@ -566,6 +566,7 @@ $('retry').onclick=()=>{review=true;q=weak();pos=0;show()}
 function shortcut(k){
   if(k==='arrowleft')previous()
   else if(k==='arrowright')nextQuestion()
+  else if(k==='v')openVoice()
   else if(k==='b')toggleMode()
   else if(k==='d')directoryOpen()
   else if(k==='?')$('shortcuts').showModal()
@@ -592,4 +593,130 @@ document.addEventListener('keydown',e=>{
 })
 addEventListener('hashchange',restore)
 restore()
-</script></html>
+</script>
+<style>
+#speak{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 10px;background:#e3efe9;color:#105b50;font-size:14px;font-weight:600}
+#speak[hidden]{display:none}
+#number{margin-left:auto}
+#voice{width:min(94vw,680px);overflow:auto;gap:12px}
+#voice::backdrop{background:#18362f;backdrop-filter:none}
+#voice h3{font-size:20px}#voice textarea{width:100%;min-height:105px;font:18px/1.6 system-ui;resize:vertical;background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
+#voice .row{flex-wrap:wrap}#voice button{font-size:15px}
+#voice .vbtn{border:1px solid var(--line)}
+#voice #listen.live{background:#ac3929}
+#vscore{font-size:26px;color:var(--teal)}
+#vbar{margin:0;height:7px;flex:none}
+#vref{font:20px/1.7 "Kaiti SC",KaiTi,serif}
+#miss{color:#9e4228;font-size:15px}
+#voice [hidden]{display:none}#vstate{font-size:14px;color:var(--teal)}
+#voice small{font-size:13px}
+@media(max-width:540px){#speak{font-size:13px;padding:5px 7px}#speak svg{display:none}#top{gap:5px}#meta{font-size:12px;line-height:1.3}#voice textarea{min-height:85px}#voice button{font-size:14px;padding:8px}}
+</style>
+<dialog id="voice" aria-labelledby="vtitle">
+<div class="row"><b>语音背诵</b><button aria-label="关闭" onclick="closeVoice()">✕</button></div>
+<h3 id="vtitle"></h3>
+<div class="row"><span>要点覆盖率　<b id="vscore">—</b></span><small id="hits"></small></div>
+<progress id="vbar" max="100" value="0"></progress>
+<div id="vstate" role="status"></div>
+<textarea id="words" rows="3" aria-label="背诵转写" placeholder="开始背诵，或在这里用系统听写、输入文字"></textarea>
+<div class="row"><button id="listen" class="primary">开始背诵</button><button id="vreset" class="vbtn">重背</button><button id="vcheck" class="vbtn">查看漏点</button></div>
+<div id="miss" hidden></div>
+<div id="vref" hidden></div>
+<div class="row"><small>浏览器可能在线转写，本站不保存录音或转写。按关键词等权计分。</small><button class="primary" id="vnext">下一问 →</button></div>
+</dialog>
+<script>
+const terms=["实践 来源/源泉 动力 目的 唯一标准/唯一尺度 实际成效/实效 群众获得感/人民获得感 修正认识/纠正错误 指导", "人民群众 历史的创造者/创造历史 物质财富 精神财富 社会变革的决定力量 为了群众 依靠群众 从群众中来 到群众中去 急难愁盼", "普遍性 特殊性 共性寓于个性/普遍性寓于特殊性 具体问题具体分析/因地制宜 资源禀赋 产业基础 人才条件", "对立 统一 一定条件 相互转化 环境容量 制约 生态保护 绿色技术 能耗 排放 产业升级", "量变 质变 必要准备 必然结果 持续积累/逐步积累 节能改造 抓住时机 清洁技术", "四大考验 四种危险 改革发展稳定 自我革命 社会革命 正风肃纪 反腐 先进性 纯洁性 长期执政 政治保证/政治保障", "历史周期率/历史周期律 人民来监督政府/人民监督政府 自我革命 权力公开 自身问题 内外结合 生机活力", "科技创新 产业升级 产业创新 需求 应用场景 企业 主体地位 产学研 成果转化 传统产业 新兴产业 未来产业 新质生产力", "投资于物 设施 设备 投资于人 教育 医疗 劳动者素质 消费预期 有效需求 供给结构 国内大循环", "稳就业/就业 增收入/收入 能力消费/能消费 医疗养老/社会保障 敢消费 优质服务 愿消费 惠民生 促消费 扩大内需", "军事 组织 事实上 毛泽东 领导地位 正确路线 挽救 红军 中国革命 独立自主 开始走向成熟/开始成熟", "国民党 红军 革命骨干 落脚点 抗日前进阵地 国内革命战争 抗日民族战争 全民族抗战", "推翻清王朝/推翻清政府 君主专制 中华民国 民主共和 软弱性 妥协性 革命纲领 群众动员 革命政党 半殖民地半封建", "救国方案 民族独立 人民解放 马克思列宁主义/马克思主义 工人运动 中国共产党 根本利益 新民主主义革命 新中国 当家作主", "新民主主义革命 社会条件 社会主义革命 政治前提 制度基础 改革开放 体制保证/体制保障 物质条件 新时代 推进和拓展 中国式现代化", "社会理想 个人理想 指明方向/指引方向 社会条件 共同奋斗 融入 国家发展 人民需要 贡献", "自我价值 社会价值 基础 劳动 才智 贡献 立足岗位 练就本领 服务群众/服务人民", "强制力 环保义务 信息公开 公众参与 社会监督 制度保障 法治约束 道德引导 绿色低碳", "职业道德 行为准则 爱岗敬业 精益求精 追求卓越 标准 工艺 质量 责任", "物质财富 精神财富 人生价值 立足本职/立足岗位 爱岗敬业 新知识 新技能 服务群众 社会价值 奉献 自我价值", "产业链 供应链 保护主义 市场分割 贸易成本 开放融通 自由化 便利化 互联互通 包容发展 发展差距 共享", "深圳展望 开放合作 数字技术赋能中心 清洁能源培训学院 技术交流 人才培训 数字化 绿色转型 共享", "主权平等 国际法治 多边主义 以人为本 行动导向 联合国 共商共建共享 发展中国家 代表性 发言权 具体合作", "共同责任 历史排放 发展阶段 应对能力 区别 发达国家 率先减排 资金 技术支持 发展中国家 国情 发展权", "气候变化框架公约 巴黎协定 公平 共同但有区别 国情 绿色技术 可再生能源 人才培训 发展中国家 自主转型"]
+const speechAPI=window.SpeechRecognition||window.webkitSpeechRecognition
+let session=null,stopping=false,check=false,waitTimer
+function norm(t){return t.toLowerCase().replace(/[^a-z0-9一-龥]/g,'').replace(/4/g,'四').replace(/唯1/g,'唯一').replace(/周期律/g,'周期率')}
+function assess(i,value){
+ const t=norm(value),points=terms[i].split(' ')
+ const missed=points.filter(p=>!p.split('/').some(a=>{
+   let k=t.indexOf(a)
+   while(k>=0){
+     if(!/(不是|并非|不需要|不必|无需|不能|没有|否定|不应|不应该|反对|不具有|不要|不)$/.test(t.slice(0,k))||a.startsWith('不'))return true
+     k=t.indexOf(a,k+1)
+   }
+   return false
+ })).map(p=>p.split('/')[0])
+ return {total:points.length,missed,score:Math.round(100*(points.length-missed.length)/points.length)}
+}
+function scoreVoice(){
+ const i=q[pos],v=$('words').value.trim(),a=assess(i,v)
+ $('vscore').textContent=v?a.score+'%':'—'
+ $('hits').textContent=(a.total-a.missed.length)+' / '+a.total+' 项'
+ $('vbar').value=a.score
+ $('miss').hidden=$('vref').hidden=!check
+ $('vcheck').textContent=check?'收起对照':'查看漏点'
+ if(check){
+   $('miss').textContent=a.missed.length?'未匹配　'+a.missed.join('、'):'关键词已全部覆盖，请核对原理和逻辑。'
+   $('vref').innerHTML=Q[i][5]
+ }
+}
+function voiceUI(msg){
+ $('vstate').textContent=msg
+ $('words').readOnly=!!session
+ $('listen').disabled=!speechAPI||stopping
+ $('listen').classList.toggle('live',!!session)
+ $('listen').textContent=stopping?'收尾中…':session?'结束评估':$('words').value.trim()?'继续背诵':'开始背诵'
+ $('vcheck').disabled=!!session
+ scoreVoice()
+}
+function discard(){
+ clearTimeout(waitTimer)
+ let old=session;session=null;stopping=false
+ try{old?.abort()}catch{}
+}
+function resetVoice(){
+ discard();check=false;$('words').value=''
+ $('vtitle').textContent=Q[q[pos]][3]
+ $('vref').textContent=$('miss').textContent=''
+ $('vnext').textContent=pos+1<q.length?'下一问 →':'结束本组'
+ voiceUI(speechAPI?'普通话 · 可手动修正转写':'当前浏览器不支持语音识别，请用系统听写或输入文字。')
+ $('voice').scrollTop=0
+}
+function startVoice(){
+ if(!speechAPI||session)return
+ let r,base=$('words').value.trim()
+ check=false
+ function finish(msg){
+   if(!r||session!==r)return
+   clearTimeout(waitTimer);session=null;stopping=false
+   check=!!$('words').value.trim()
+   voiceUI(msg||(check?'已结束 · 修改转写可重新计分':'未听清，请重试或使用系统听写。'))
+ }
+ try{
+  r=new speechAPI();session=r
+  r.lang='zh-CN';r.continuous=true;r.interimResults=true
+  r.onstart=()=>{if(session===r&&!stopping)voiceUI('正在听…')}
+  r.onresult=e=>{
+    if(session!==r)return
+    let lines=[]
+    for(let j=0;j<e.results.length;j++)lines.push(e.results[j][0].transcript)
+    $('words').value=[base,...lines].filter(Boolean).join(' ')
+    $('words').scrollTop=$('words').scrollHeight;scoreVoice()
+  }
+  r.onerror=e=>finish(({'not-allowed':'未获麦克风权限','audio-capture':'麦克风不可用','service-not-allowed':'语音服务不可用','network':'语音服务连接失败','no-speech':'未听清'}[e.error]||'识别中断')+'，可重试或使用系统听写。')
+  r.onend=()=>finish()
+  voiceUI('正在启动麦克风…');r.start()
+ }catch{discard();voiceUI('无法启动识别，请使用系统听写。')}
+}
+function stopVoice(){
+ const r=session;if(!r||stopping)return
+ stopping=true;voiceUI('正在确认最后一句…')
+ waitTimer=setTimeout(()=>{if(session===r){discard();check=true;voiceUI('已停止，请核对最后一句。')}},3000)
+ try{r.stop()}catch{r.onend()}
+}
+function closeVoice(){discard();$('words').value='';$('voice').close()}
+function openVoice(){if(q[pos]===undefined)return;resetVoice();$('voice').showModal()}
+$('voice').oncancel=e=>{e.preventDefault();closeVoice()}
+$('listen').onclick=()=>session?stopVoice():startVoice()
+$('words').oninput=()=>{if(!session)voiceUI('文字评估 · 实时更新')}
+$('vreset').onclick=resetVoice
+$('vcheck').onclick=()=>{check=!check;scoreVoice()}
+$('vnext').onclick=()=>{discard();nextQuestion();if(q[pos]===undefined)closeVoice();else resetVoice()}
+window.addEventListener('pagehide',discard)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stopVoice()})
+window.addEventListener('hashchange',()=>{if($('voice').open)closeVoice()})
+</script>
+</html>
