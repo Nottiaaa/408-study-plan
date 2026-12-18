@@ -829,7 +829,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){i
  function settings(on){
   input.value='';panel.hidden=!on
   $('dsbutton').setAttribute('aria-expanded',String(on))
-  $('dsnote').textContent=token?'V4 Pro 高强度思考 · 已启用':'启用后，停止或满 118 秒将录音发给 DeepSeek 转写，再发送题目、参考答案和转写评分。V4 Pro 高强度思考，转写与评分分别计费，空响应或连接异常最多重试一次，可能额外计费。刷新清空密钥。'
+  $('dsnote').textContent=token?'V4 Pro 快速评测 · 已启用':'启用后，停止或满 118 秒将录音发给 DeepSeek 转写，再发送题目、参考答案和转写评分。V4 Pro 快速评测，转写与评分分别计费，空响应或连接异常最多重试一次，可能额外计费。刷新清空密钥。'
   $('dsdisable').hidden=!token
   if(on&&!token)input.focus({preventScroll:true})
  }
@@ -909,7 +909,7 @@ rewrite沿学生思路把已答对的意思转译为一两句可写上考卷的�
    }
    document.body.classList.add('coached')
   }
-  notice('DeepSeek V4 Pro · 思考中…')
+  notice('DeepSeek V4 Pro · 评测中…')
   try{
    for(let attempt=0;attempt<2;attempt++){
     if(attempt){
@@ -919,7 +919,7 @@ rewrite沿学生思路把已答对的意思转译为一两句可写上考卷的�
     }
     let r,body
     try{
-     r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({model:'deepseek-v4-pro',thinking:{type:'enabled'},reasoning_effort:'high',response_format:{type:'json_object'},max_tokens:6144,messages:[{role:'system',content:prompt},{role:'user',content:JSON.stringify(data)}]})})
+     r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({model:'deepseek-v4-pro',thinking:{type:'disabled'},response_format:{type:'json_object'},max_tokens:6144,messages:[{role:'system',content:prompt},{role:'user',content:JSON.stringify(data)}]})})
      if(v!==version)return
      if(!r.ok){
       if(!attempt&&[502,503,504].includes(r.status))continue
